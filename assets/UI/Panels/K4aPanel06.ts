@@ -396,11 +396,11 @@ export default class SettingPanel extends Component {
         messageG.roundRect(-messageW / 2, -messageH / 2, messageW, messageH, 28);
         messageG.fill();
 
-        const question = createLabel('SurvivalExitQuestion', messageBox, '确定先离开这局找猫吗？', 28, SETTING_TEXT, true);
+        const question = createLabel('SurvivalExitQuestion', messageBox, '确定先离开这局挑战吗？', 28, SETTING_TEXT, true);
         question.node.getComponent(UITransform)!.setContentSize(new Size(messageW - 50, 44));
         question.node.setPosition(0, 26, 0);
 
-        const warning = createLabel('SurvivalExitWarning', messageBox, '主动退出会直接结算本次找猫挑战！', 25, new Color(214, 100, 73, 255), true);
+        const warning = createLabel('SurvivalExitWarning', messageBox, '主动退出会直接结算本次挑战！', 25, new Color(214, 100, 73, 255), true);
         warning.node.getComponent(UITransform)!.setContentSize(new Size(messageW - 44, 46));
         warning.node.setPosition(0, -22, 0);
         warning.overflow = Label.Overflow.SHRINK;

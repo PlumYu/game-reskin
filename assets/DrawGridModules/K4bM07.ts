@@ -474,7 +474,7 @@ export function installK4bM07(target: any): void {
         this.xAnimationProgress[index] = 0;
 
         if (this.targetPositions[index]) {
-            // 猫猫的出现动画
+            // 目标货件的出现动画
             this.targetsFound++;
             const remainingAfterReveal = Math.max(0, this.totalTargets - this.targetsFound);
             this.updateRemainingLabel();
@@ -490,7 +490,7 @@ export function installK4bM07(target: any): void {
                     : '锁定一个';
             this.showCellHideoutFeedback(successText, index, new Color(255, 238, 92, 255), true);
 
-            // 生存模式时间奖励要立即生效，避免等猫猫出现动画结束才跳时间。
+            // 生存模式时间奖励要立即生效，避免等目标货件出现动画结束才跳时间。
             if (GameApp.gameMode === GameMode.survival) {
                 const cdc = GameApp.countDownControl as CountdownController | null;
                 if (cdc) {
@@ -526,7 +526,7 @@ export function installK4bM07(target: any): void {
                 return;
             }
 
-            // 未藏猫猫的格子显示红 X
+            // 未藏目标货件的格子显示红 X
             SfxManager.instance.playEmptyHideout();
             SfxManager.instance.vibrateRevealCell();
             this.playJellyPressFeedback(index, 'mistake');

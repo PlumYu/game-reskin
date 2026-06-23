@@ -48,7 +48,7 @@ export class DrawGrid extends Component {
     private staticBoardSignature: string = '';
     private staticBoardDirty: boolean = true;
 
-    @property({ type: SpriteFrame, tooltip: '猫猫的图片' })
+    @property({ type: SpriteFrame, tooltip: '目标货件图片' })
     public targetSpriteFrame: SpriteFrame = null!;
 
     @property({ type: [SpriteFrame], tooltip: 'Current board target idle sequence frames' })
@@ -60,7 +60,7 @@ export class DrawGrid extends Component {
     @property({ type: [SpriteFrame], tooltip: 'Current board target found sequence frames' })
     public targetFoundFrames: SpriteFrame[] = [];
 
-    @property({ type: SpriteFrame, tooltip: '胜利过渡大图，不填则复用猫猫图片' })
+    @property({ type: SpriteFrame, tooltip: '胜利过渡大图，不填则复用目标货件图片' })
     public celebrationTargetSpriteFrame: SpriteFrame | null = null;
 
     @property({ type: SpriteFrame, tooltip: '胜利图片' })
@@ -78,7 +78,7 @@ export class DrawGrid extends Component {
     @property({ type: Label, tooltip: '金币数量标签' })
     public coinLabel: Label = null!;
 
-    @property({ type: Label, tooltip: '剩余猫猫数量标签' })
+    @property({ type: Label, tooltip: '剩余货件数量标签' })
     public remainingTargetsLabel: Label = null!;
 
     @property({ type: Node, tooltip: '提示面板节点（其下需有 Label 与「一键应用」按钮）' })
@@ -188,7 +188,7 @@ export class DrawGrid extends Component {
 
     // 游戏状态
     private targetsFound: number = 0;
-    /** 本关猫猫总数（配置按 targets 数量，随机生成时 = gridSize） */
+    /** 本关货件总数（配置按 targets 数量，随机生成时 = gridSize） */
     private totalTargets: number = 4;
     private mistakeCount: number = 0;
     private isGameOver: boolean = false;
@@ -215,13 +215,13 @@ export class DrawGrid extends Component {
     private gameplaySettingSprite: Sprite | null = null;
     private readonly hudLeftMargin: number = 28;
     private readonly hudTopMargin: number = 24;
-    /** 当前提示目标格下标，-1 表示无（提示1：可确定藏猫猫） */
+    /** 当前提示目标格下标，-1 表示无（提示1：可确定藏目标货件） */
     private hintTargetIndex: number = -1;
     /** 高亮显示的格下标，-1 表示不高亮 */
     private highlightIndex: number = -1;
-    /** 提示2：已翻开的猫猫下标，其行列未标×的格将高亮并一键标× */
+    /** 提示2：已翻开的目标货件下标，其行列未标×的格将高亮并一键标× */
     private hintExcludeTargetIndex: number = -1;
-    /** 提示3：已翻开的猫猫下标，其8邻未标×的格将高亮并一键标× */
+    /** 提示3：已翻开的目标货件下标，其8邻未标×的格将高亮并一键标× */
     private hintExcludeNeighborTargetIndex: number = -1;
     /** 提示4（规则F 行列内异色）：某色未知格全在同一行/列时，-1 表示无；否则为行号或列号 */
     private hintColorOccupiedRowOrCol: number = -1;
@@ -235,7 +235,7 @@ export class DrawGrid extends Component {
     private hintOccupiedLineIndices: number[] = [];
     private hintOccupiedIsCol: boolean = false;
     private hintOccupiedColors: string[] = [];
-    /** 提示7（邻居色仅在此邻域）：当前格子的邻居颜色仅存在于该邻居集合时，当前格不可能藏猫猫，可标× */
+    /** 提示7（邻居色仅在此邻域）：当前格子的邻居颜色仅存在于该邻居集合时，当前格不可能藏目标货件，可标× */
     private hintNeighborColorOnlyIndex: number = -1;
     /** 多格高亮（提示2/3/4/5/6 用） */
     private highlightIndices: number[] = [];
