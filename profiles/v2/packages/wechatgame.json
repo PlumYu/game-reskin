@@ -1,0 +1,300 @@
+{
+  "__version__": "1.0.4",
+  "builder": {
+    "common": {
+      "binGroupConfig": {
+        "threshold": 16,
+        "enable": false
+      },
+      "buildPath": "project://build",
+      "outputName": "wechatgame-mlddx",
+      "mainBundleCompressionType": "merge_dep",
+      "platform": "wechatgame",
+      "useSplashScreen": true,
+      "name": "mlddx"
+    },
+    "taskOptionsMap": {
+      "wechat-local-playable": {
+        "buildOpenDataContextTemplate": "",
+        "appid": "wx04d1fcb24982230f",
+        "orientation": "portrait",
+        "physX": {
+          "use": "project",
+          "notPackPhysXLibs": false,
+          "multiThread": false,
+          "subThreadCount": 1,
+          "epsilon": 0.001
+        },
+        "separateEngine": false,
+        "__version__": "1.0.3"
+      },
+      "1779432962143": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1779439616902": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1779447830302": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780471297519": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780471602369": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780474495483": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780475465285": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780476836780": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780478872193": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780480198584": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780480969575": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780482158942": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780483121022": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780484562682": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780484841369": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780811322333": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780819310097": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780820572784": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780911029663": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780911852656": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780912688746": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780968177758": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780972396869": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780974355274": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780974814093": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780975634178": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780985817446": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780987527283": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1780988385856": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1781056826248": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1781141715344": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      },
+      "1781142397799": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      }
+    },
+    "__version__": "1.3.9",
+    "options": {
+      "wechatgame": {
+        "orientation": "portrait",
+        "appid": "wx04d1fcb24982230f",
+        "buildOpenDataContextTemplate": "",
+        "separateEngine": false,
+        "highPerformanceMode": false,
+        "__version__": "1.0.4"
+      }
+    }
+  }
+}
