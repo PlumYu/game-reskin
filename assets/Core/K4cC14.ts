@@ -12,26 +12,26 @@ export const GAME_THEME_PROFILE = {
 } as const;
 
 export const THEME_ROUND_TITLES: readonly string[] = [
-    '纸箱午睡点',
-    '窗边小窝巡查',
-    '毛线球藏身处',
-    '沙发底下动静',
-    '猫爪印刚出现',
-    '鱼干香味线索',
-    '猫窝忽然安静',
-    '阳台纸箱排查',
-    '铃铛声在附近',
-    '毯子边角鼓起',
-    '玩具堆里找找',
-    '尾巴尖露出来',
-    '小脚印到这里',
-    '猫粮碗旁线索',
-    '爪爪挠门声',
-    '抱枕后面有声',
-    '窗帘轻轻晃动',
-    '空纸袋有动静',
-    '猫薄荷味道重',
-    '最后一只别躲',
+    '珍珠刚煮好',
+    '奶盖排队中',
+    '芋泥杯旁边',
+    '冰块轻轻响',
+    '吸管还没插',
+    '封口膜线索',
+    '柜台左上角',
+    '焦糖香气重',
+    '柠檬茶一排',
+    '小料台巡查',
+    '最后一杯茶',
+    '点单牌亮起',
+    '外卖袋旁边',
+    '杯套翻起来',
+    '快乐续一把',
+    '甜度确认',
+    '少冰也稳',
+    '奶茶到手',
+    '再来一杯',
+    '收工封杯',
 ];
 
 export type ThemeHiddenChallengeKey = 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
@@ -52,7 +52,7 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 
 export const THEME_RULE_CARD_TEXTS = {
     left: '每种口味\n藏1杯目标',
-    middle: '每行每列\n都有1杯目标',
+    middle: '每行每列\n各1杯',
     right: '奶茶之间\n不相邻',
 } as const;
 
@@ -91,6 +91,23 @@ export const THEME_HINT_COPY = {
     colorCellName: '这种口味格子',
     colorTargetName: '这种口味对应的目标',
     rowColLocked: '这行和这列已经锁定奶茶了；每行每列只能有1杯，所以同排同列其他格子都可以排除。',
+} as const;
+
+export const THEME_GAMEPLAY_COPY = {
+    target: '奶茶',
+    targetShort: '奶茶',
+    targetUnit: '杯',
+    targetCategory: '口味',
+    targetTool: '奶茶雷达',
+    targetFoundLabel: '找到奶茶',
+    targetRemainingLabel: '剩余奶茶',
+    settingsTitle: '奶茶设置',
+    staminaTitle: '补充体力',
+    staminaSubtitle: '领取体力继续找奶茶',
+    staminaHint: '每日挑战和生存模式也会奖励体力',
+    rankTitle: '排行榜',
+    rankLevelTitle: '关卡榜',
+    rankSurvivalTitle: '生存榜',
 } as const;
 
 export const THEME_CURRENCY_COPY = {

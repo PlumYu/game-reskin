@@ -2,6 +2,7 @@ import { _decorator, Color, Component, Graphics, Label, Node, Size, UITransform 
 import GameApp from '../../Core/K4cC09';
 import { UIID } from '../../Core/K4cC08';
 import type { RankItem, RankResult } from '../../Core/K4cC11';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import {
     addButtonFeedback,
     COLOR_AD_BLUE,
@@ -60,11 +61,12 @@ function submitRankScores(onComplete?: () => void): void {
 }
 
 function rankTypeTitle(type: number): string {
-    return type === RANK_SURVIVAL ? '生存榜' : '关卡榜';
+    return type === RANK_SURVIVAL ? THEME_GAMEPLAY_COPY.rankSurvivalTitle : THEME_GAMEPLAY_COPY.rankLevelTitle;
 }
 
 function emptyRankText(type: number): string {
-    return type === RANK_SURVIVAL ? '暂无生存榜数据' : '暂无关卡榜数据';
+    const title = rankTypeTitle(type);
+    return `暂无${title}数据`;
 }
 
 function formatScore(type: number, score: number): string {
@@ -133,7 +135,7 @@ export default class RankPanel extends Component {
         const card = createRoundedCard('card', overlay, this.cardWidth, cardHeight, PANEL_BG, 28, 4, 35);
         card.setPosition(0, 0, 0);
 
-        this.titleLabel = createLabel('title', card, '关卡榜', 38, PANEL_TEXT, true);
+        this.titleLabel = createLabel('title', card, rankTypeTitle(this.currentType), 38, PANEL_TEXT, true);
         this.titleLabel.node.setPosition(0, cardHeight / 2 - 58, 0);
         this.titleLabel.node.getComponent(UITransform)!.setContentSize(new Size(this.cardWidth - 120, 54));
 
@@ -143,13 +145,13 @@ export default class RankPanel extends Component {
             GameApp.uiManager?.close(UIID.RankPanel);
         });
 
-        const levelTab = this.createTab(card, 'levelTab', '关卡榜');
+        const levelTab = this.createTab(card, 'levelTab', THEME_GAMEPLAY_COPY.rankLevelTitle);
         levelTab.node.setPosition(-118, cardHeight / 2 - 122, 0);
         this.levelTabLabel = levelTab.label;
         this.levelTabBg = levelTab.bg;
         levelTab.node.on(Node.EventType.TOUCH_END, () => this.switchType(RANK_LEVEL));
 
-        const survivalTab = this.createTab(card, 'survivalTab', '生存榜');
+        const survivalTab = this.createTab(card, 'survivalTab', THEME_GAMEPLAY_COPY.rankSurvivalTitle);
         survivalTab.node.setPosition(118, cardHeight / 2 - 122, 0);
         this.survivalTabLabel = survivalTab.label;
         this.survivalTabBg = survivalTab.bg;

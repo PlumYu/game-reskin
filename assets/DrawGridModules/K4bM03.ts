@@ -13,6 +13,7 @@ import { generateDailyChallengeLevel } from '../Game/K4cG01';
 import { applyLevelConfigData, isValidLevelConfig, type LevelConfigData } from '../Game/K4cG04';
 import { pickSurvivalLevel } from '../Game/K4cG07';
 import PerfDebug from '../Utils/K4cU03';
+import { THEME_GAMEPLAY_COPY } from '../Core/K4cC14';
 type HiddenChallengeConfig = {
     key: 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
     text: string;
@@ -1134,7 +1135,7 @@ export function installK4bM03(target: any): void {
         if (!this.remainingTargetsLabel) return;
         const container = this.remainingTargetsLabel.node.parent;
         if (!container || !container.isValid) return;
-        const caption = '剩余奶茶:';
+        const caption = `${THEME_GAMEPLAY_COPY.targetRemainingLabel}:`;
         const labels: Label[] = [];
         const collect = (node: Node) => {
             const label = node.getComponent(Label);
