@@ -344,7 +344,7 @@ export function installK4bM01(target: any): void {
                     this.setDebugLevelLoadStatus(`已加载 ${path} / n=${data.n}`);
                     this.applyLevelConfig(data);
                     this.finishInitGrid();
-                    // 第一关：默认显示一只猫猫（揭示第二只）
+                    // 第一关：默认显示1个目标食材（揭示第二个）
                     if (this.currentLevel === 1) {
                         const targetIndices = this.targetPositions.map((b, i) => b ? i : -1).filter(i => i >= 0);
                         if (targetIndices.length >= 2) {
