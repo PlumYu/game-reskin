@@ -12,26 +12,26 @@ export const GAME_THEME_PROFILE = {
 } as const;
 
 export const THEME_ROUND_TITLES: readonly string[] = [
-    '纸箱午睡点',
-    '窗边小窝巡查',
-    '毛线球藏身处',
-    '沙发底下动静',
-    '猫爪印刚出现',
-    '鱼干香味线索',
-    '猫窝忽然安静',
-    '阳台纸箱排查',
-    '铃铛声在附近',
-    '毯子边角鼓起',
-    '玩具堆里找找',
-    '尾巴尖露出来',
-    '小脚印到这里',
-    '猫粮碗旁线索',
-    '爪爪挠门声',
-    '抱枕后面有声',
-    '窗帘轻轻晃动',
-    '空纸袋有动静',
-    '猫薄荷味道重',
-    '最后一只别躲',
+    '工位刚开灯',
+    '咖啡杯旁边',
+    '电脑屏幕亮',
+    '会议室巡查',
+    '键盘没动静',
+    '文件夹后面',
+    '茶水间线索',
+    '老板路过前',
+    '耳机旁边',
+    '午休倒计时',
+    '报表角落',
+    '工牌挂绳',
+    '最后一名员工',
+    '这波好稳',
+    '摸鱼别太近',
+    '群聊闪一下',
+    '工位复核',
+    '下班前确认',
+    '稳住节奏',
+    '收工打卡',
 ];
 
 export type ThemeHiddenChallengeKey = 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
@@ -52,8 +52,8 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 
 export const THEME_RULE_CARD_TEXTS = {
     left: '每种工位\n藏1名目标',
-    middle: '每行每列\n都有1名目标',
-    right: '摸鱼员工之间\n不相邻',
+    middle: '每行每列\n各1名',
+    right: '目标之间\n不相邻',
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {
@@ -91,6 +91,23 @@ export const THEME_HINT_COPY = {
     colorCellName: '这种工位格子',
     colorTargetName: '这种工位对应的目标',
     rowColLocked: '这行和这列已经锁定摸鱼员工了；每行每列只能有1名，所以同排同列其他格子都可以排除。',
+} as const;
+
+export const THEME_GAMEPLAY_COPY = {
+    target: '摸鱼员工',
+    targetShort: '员工',
+    targetUnit: '名',
+    targetCategory: '工位',
+    targetTool: '员工定位',
+    targetFoundLabel: '找到员工',
+    targetRemainingLabel: '剩余员工',
+    settingsTitle: '工位设置',
+    staminaTitle: '补充体力',
+    staminaSubtitle: '领取体力继续巡查',
+    staminaHint: '每日挑战和生存模式也会奖励体力',
+    rankTitle: '排行榜',
+    rankLevelTitle: '关卡榜',
+    rankSurvivalTitle: '生存榜',
 } as const;
 
 export const THEME_CURRENCY_COPY = {
