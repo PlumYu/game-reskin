@@ -7,11 +7,11 @@
         "enable": false
       },
       "buildPath": "project://build",
-      "outputName": "wechatgame-mlddx",
+      "outputName": "wechatgame-zmxxx",
       "mainBundleCompressionType": "merge_dep",
       "platform": "wechatgame",
       "useSplashScreen": true,
-      "name": "mlddx"
+      "name": "zmxxx"
     },
     "taskOptionsMap": {
       "wechat-local-playable": {
