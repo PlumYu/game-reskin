@@ -11,6 +11,7 @@ import { generateRandomLevel } from '../Game/K4cG05';
 import { generateDailyChallengeLevel } from '../Game/K4cG01';
 import { applyLevelConfigData, isValidLevelConfig, type LevelConfigData } from '../Game/K4cG04';
 import { pickSurvivalLevel } from '../Game/K4cG07';
+import { THEME_GAMEPLAY_COPY } from '../Core/K4cC14';
 type HiddenChallengeConfig = {
     key: 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
     text: string;
@@ -230,7 +231,7 @@ export function installK4bM09(target: any): void {
         this.checkGuideIndex = this.guideIndex.filter((index: number) => this.clickedSquares[index]);
         this.buildGuideOverlay();
         this.setGuideConfirmVisible(false);
-        this.updateGuideTip('目标货件周围不能再藏目标。\n按住格子滑动，批量排除周围位置', v3(0, 335, 0));
+        this.updateGuideTip(`${THEME_GAMEPLAY_COPY.target}周围不能再藏目标。\n按住格子滑动，批量排除周围位置`, v3(0, 335, 0));
         this.addGuideBacklights(this.guideIndex);
         this.showGuideFingerAt(this.getFirstIncompleteGuideCell());
     },
@@ -638,7 +639,7 @@ export function installK4bM09(target: any): void {
             const cellName = typeof this.getHintColorCellNameByIndex === 'function'
                 ? this.getHintColorCellNameByIndex(targetIndex)
                 : '高亮格子';
-            label.string = `${cellName || '高亮格子'}可能藏着目标货件；点一键应用，或连点高亮格子把它找出来。`;
+            label.string = `${cellName || '高亮格子'}可能藏着${THEME_GAMEPLAY_COPY.target}；点一键应用，或连点高亮格子把它找出来。`;
         }
         this.setHintPanelShown?.(true);
         if (this.guideTipCardNode && this.guideTipCardNode.isValid) {
@@ -651,7 +652,7 @@ export function installK4bM09(target: any): void {
             this.guideOverlayNode.setSiblingIndex(Math.max(0, this.hintPanelNode.getSiblingIndex() - 1));
             this.hintPanelNode.setSiblingIndex(this.guideOverlayNode.getSiblingIndex() + 1);
         }
-        this.showHideoutToast('连点这里找出目标货件', v3(0, 300, 0), new Color(255, 238, 92, 255));
+        this.showHideoutToast(`连点这里找出${THEME_GAMEPLAY_COPY.target}`, v3(0, 300, 0), new Color(255, 238, 92, 255));
         this.renderGrid();
         return true;
     },
@@ -757,7 +758,7 @@ export function installK4bM09(target: any): void {
                 this.guideOverlayNode.setSiblingIndex(Math.max(0, this.hintPanelNode.getSiblingIndex() - 1));
                 this.hintPanelNode.setSiblingIndex(this.guideOverlayNode.getSiblingIndex() + 1);
             }
-            this.showHideoutToast('这些格子里可能藏着目标货件，连点找出来', v3(0, 300, 0), new Color(255, 238, 92, 255));
+            this.showHideoutToast(`这些格子里可能藏着${THEME_GAMEPLAY_COPY.target}，连点找出来`, v3(0, 300, 0), new Color(255, 238, 92, 255));
             this.renderGrid();
             return true;
         }

@@ -5,6 +5,7 @@ import SfxManager from '../../Core/K4cC13';
 import { CountdownController } from '../../Core/K4cC07';
 import RewardService from '../../Core/K4cC12';
 import AssetService from '../../Core/K4cC01';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import { GlobalHudMode } from '../Hud/K4aHud01';
 import { getAdaptivePanelLayout } from '../../Utils/K4cU02';
 import {
@@ -187,7 +188,7 @@ export default class SurvivalOverPanel extends Component {
         const foundNumber = createLabel('SurvivalFoundNumber', found, `${this.settlementFoundTargetNum}`, 44, RED_TEXT, true);
         foundNumber.node.setPosition(43, 0, 0);
         this.setLabelSize(foundNumber, 58, 58);
-        const foundSuffix = createLabel('SurvivalFoundSuffix', found, '只猫', 34, COLOR_WHITE, true);
+        const foundSuffix = createLabel('SurvivalFoundSuffix', found, `${THEME_GAMEPLAY_COPY.targetUnit}${THEME_GAMEPLAY_COPY.targetShort}`, 34, COLOR_WHITE, true);
         foundSuffix.node.setPosition(123, 0, 0);
         this.setLabelSize(foundSuffix, 100, 50);
 

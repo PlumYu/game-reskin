@@ -5,6 +5,7 @@ import SfxManager from '../../Core/K4cC13';
 import AssetService from '../../Core/K4cC01';
 import RewardService from '../../Core/K4cC12';
 import { GlobalHudMode } from '../Hud/K4aHud01';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import { getAdaptiveLayout, scaleLayout } from '../../Utils/K4cU02';
 import {
     createNode, createLabel, createFullScreenOverlay, staggerEntrance, addButtonFeedback,
@@ -51,10 +52,10 @@ export default class FailPanel extends Component {
         const heartGap = 286;
         const bottomY = layout.bottomY + scaleLayout(356, layout);
 
-        const title = this.createShadowLabel('title', this.contentRoot, '目标货件跟丢了！', 76, COLOR_WHITE, true);
+        const title = this.createShadowLabel('title', this.contentRoot, `${THEME_GAMEPLAY_COPY.target}跟丢了！`, 76, COLOR_WHITE, true);
         title.setPosition(0, titleY, 0);
 
-        const subtitle = this.createShadowLabel('subtitle', this.contentRoot, '差一点就把它们找到了', 34, GOLD, true);
+        const subtitle = this.createShadowLabel('subtitle', this.contentRoot, '差一点就找齐了', 34, GOLD, true);
         subtitle.setPosition(-34, titleY - subtitleGap, 0);
         this.createTargetBadge(this.contentRoot, 224, titleY - subtitleGap + 12, 112);
 
@@ -65,7 +66,7 @@ export default class FailPanel extends Component {
         const remainingRow = createNode('remainingRow', this.contentRoot);
         remainingRow.setPosition(0, titleY - 528, 0);
         this.createTargetBadge(remainingRow, -120, 2, 58);
-        this.createShadowLabel('remainText', remainingRow, '剩余', 44, COLOR_WHITE, true).setPosition(-18, 0, 0);
+        this.createShadowLabel('remainText', remainingRow, THEME_GAMEPLAY_COPY.targetRemainingLabel, 36, COLOR_WHITE, true).setPosition(-18, 0, 0);
         const remainingValueNode = this.createShadowLabel('remainValue', remainingRow, '0', 58, FAIL_RED, true);
         remainingValueNode.setPosition(88, -2, 0);
         this.remainingValueLabel = remainingValueNode.getChildByName('remainValueLabel')?.getComponent(Label)!;
