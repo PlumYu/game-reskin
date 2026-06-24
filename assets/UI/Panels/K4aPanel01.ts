@@ -8,6 +8,7 @@ import RewardService from '../../Core/K4cC12';
 import { formatCountdownTime } from '../../Utils/K4cU06';
 import PerfDebug from '../../Utils/K4cU03';
 import { GlobalHudMode } from '../Hud/K4aHud01';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import { openRankPanel, RANK_LEVEL, RANK_SURVIVAL } from './K4aPanel10';
 import { getAdaptiveLayout, scaleLayout, type AdaptiveLayout } from '../../Utils/K4cU02';
 import {
@@ -151,7 +152,7 @@ export default class MainPanel extends Component {
         dg.close();
         dg.fill();
 
-        const subtitle = createLabel('subtitle', titleNode, '轻点排除，把目标座位找出来',
+        const subtitle = createLabel('subtitle', titleNode, `轻点排除，把${THEME_GAMEPLAY_COPY.target}找出来`,
             scaleLayout(27, layout), new Color(149, 95, 47, 230), true);
         subtitle.node.getComponent(UITransform)!.setContentSize(scaleLayout(380, layout), scaleLayout(44, layout));
         subtitle.node.setPosition(0, -scaleLayout(161, layout), 0);
@@ -456,7 +457,7 @@ export default class MainPanel extends Component {
         const rankImage = this.createMenuImage('rankEntryImage', shortcut, 'images/menu_rank_entry', rankW, shortcutH);
         this.createSparkle('rankEntrySparkle', rankImage, scaleLayout(13, layout), -rankW * 0.2, shortcutH * 0.22);
         this.createModeInfoPlate('rankLabelPlate', rankImage, rankW * 0.72, scaleLayout(40, layout), 0, -shortcutH * 0.28, new Color(255, 248, 236, 228), new Color(168, 100, 36, 156), new Color(121, 82, 36, 20));
-        const rankLabel = createLabel('rankEntryLabel', rankImage, '排行榜', scaleLayout(24, layout), new Color(121, 75, 38, 255), true);
+        const rankLabel = createLabel('rankEntryLabel', rankImage, THEME_GAMEPLAY_COPY.rankTitle, scaleLayout(24, layout), new Color(121, 75, 38, 255), true);
         rankLabel.node.getComponent(UITransform)!.setContentSize(new Size(rankW * 0.72, scaleLayout(34, layout)));
         rankLabel.node.setPosition(0, -shortcutH * 0.27, 0);
         const rankOutline = rankLabel.node.addComponent(LabelOutline);
@@ -492,8 +493,8 @@ export default class MainPanel extends Component {
         bg.stroke();
 
         const entryOffset = (entryH + entryGap) / 2;
-        this.rankLevelEntry = this.createRankMenuTextEntry('rankLevelEntry', menu, '关卡榜', entryOffset, menuW, entryH);
-        this.rankSurvivalEntry = this.createRankMenuTextEntry('rankSurvivalEntry', menu, '生存榜', -entryOffset, menuW, entryH);
+        this.rankLevelEntry = this.createRankMenuTextEntry('rankLevelEntry', menu, THEME_GAMEPLAY_COPY.rankLevelTitle, entryOffset, menuW, entryH);
+        this.rankSurvivalEntry = this.createRankMenuTextEntry('rankSurvivalEntry', menu, THEME_GAMEPLAY_COPY.rankSurvivalTitle, -entryOffset, menuW, entryH);
         this.rankMenu = menu;
         this.rankMenu.active = false;
     }

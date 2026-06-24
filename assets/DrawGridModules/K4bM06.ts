@@ -11,7 +11,7 @@ import { generateRandomLevel } from '../Game/K4cG05';
 import { generateDailyChallengeLevel } from '../Game/K4cG01';
 import { applyLevelConfigData, isValidLevelConfig, type LevelConfigData } from '../Game/K4cG04';
 import { pickSurvivalLevel } from '../Game/K4cG07';
-import { THEME_HINT_COPY } from '../Core/K4cC14';
+import { THEME_GAMEPLAY_COPY, THEME_HINT_COPY } from '../Core/K4cC14';
 type HiddenChallengeConfig = {
     key: 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
     text: string;
@@ -87,7 +87,7 @@ export function installK4bM06(target: any): void {
 
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = '这个格子被你排除了，但它其实就是目标座位的位置；点一键应用，把它找出来。';
+                label.string = `这个格子被你排除了，但它其实就是${THEME_GAMEPLAY_COPY.target}的位置；点一键应用，把它找出来。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -170,7 +170,7 @@ export function installK4bM06(target: any): void {
 
         const label = this.hintPanelNode.getComponentInChildren(Label);
         if (label) {
-            label.string = `${reasonColorCellName || '这种样式的格子'}只剩这一个还可能藏着目标座位，所以目标就在这里。`;
+            label.string = `${reasonColorCellName || '这种样式的格子'}只剩这一个还可能藏着${THEME_GAMEPLAY_COPY.target}，所以目标就在这里。`;
         }
         this.setHintPanelShown(true);
         this.renderGrid();
@@ -232,7 +232,7 @@ export function installK4bM06(target: any): void {
 
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = '目标座位不能挨着目标座位；这个目标周围一圈都不可能再有目标，可以排除。';
+                label.string = `${THEME_GAMEPLAY_COPY.target}不能挨着${THEME_GAMEPLAY_COPY.target}；这个目标周围一圈都不可能再有目标，可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -476,7 +476,7 @@ export function installK4bM06(target: any): void {
             const colorCellNames = this.joinHintColorCellNames(occupyingColors);
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = `剩下的${colorCellNames}只能分布在这${rows.length}行里；这些行里的其他格子不会藏目标座位，可以排除。`;
+                label.string = `剩下的${colorCellNames}只能分布在这${rows.length}行里；这些行里的其他格子不会藏${THEME_GAMEPLAY_COPY.target}，可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -536,7 +536,7 @@ export function installK4bM06(target: any): void {
             const colorCellNames = this.joinHintColorCellNames(occupyingColors);
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = `剩下的${colorCellNames}只能分布在这${cols.length}列里；这些列里的其他格子不会藏目标座位，可以排除。`;
+                label.string = `剩下的${colorCellNames}只能分布在这${cols.length}列里；这些列里的其他格子不会藏${THEME_GAMEPLAY_COPY.target}，可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -613,7 +613,7 @@ export function installK4bM06(target: any): void {
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
                 const colorCellName = this.getHintColorCellName(neighborOnlyColor);
-                label.string = `如果这个格子藏着目标座位，旁边的${colorCellName}就没有合法位置了；所以这个格子可以排除。`;
+                label.string = `如果这个格子藏着${THEME_GAMEPLAY_COPY.target}，旁边的${colorCellName}就没有合法位置了；所以这个格子可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();

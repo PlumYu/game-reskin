@@ -3,6 +3,7 @@ import GameApp from '../../Core/K4cC09';
 import { GameMode, UIID } from '../../Core/K4cC08';
 import SfxManager from '../../Core/K4cC13';
 import CountdownController from '../../Core/K4cC07';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import {
     createNode, createLabel, createFullScreenOverlay, getScreenSize, addButtonFeedback,
     COLOR_WHITE,
@@ -79,7 +80,7 @@ export default class SettingPanel extends Component {
         cardG.stroke();
 
         // 标题
-        const title = createLabel('title', card, '猫窝设置', 32, SETTING_TEXT, true);
+        const title = createLabel('title', card, THEME_GAMEPLAY_COPY.settingsTitle, 32, SETTING_TEXT, true);
         title.node.setPosition(0, cardH / 2 - 54, 0);
 
         // 背景音乐 toggle

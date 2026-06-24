@@ -3,6 +3,7 @@ import GameApp from '../../Core/K4cC09';
 import { UIID } from '../../Core/K4cC08';
 import SfxManager from '../../Core/K4cC13';
 import RewardService from '../../Core/K4cC12';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import { getAdaptivePanelLayout } from '../../Utils/K4cU02';
 import {
     createNode, createLabel, createFullScreenOverlay, addButtonFeedback, getScreenSize,
@@ -68,11 +69,11 @@ export default class PowerPanel extends Component {
         card.getComponent(UITransform)!.setContentSize(new Size(CARD_WIDTH, CARD_HEIGHT));
         this.drawCardSurface(card.addComponent(Graphics), CARD_WIDTH, CARD_HEIGHT);
 
-        const title = createLabel('title', card, '免费体力', 44, TITLE_COLOR, true);
+        const title = createLabel('title', card, THEME_GAMEPLAY_COPY.staminaTitle, 44, TITLE_COLOR, true);
         title.node.getComponent(UITransform)!.setContentSize(new Size(440, 62));
         title.node.setPosition(0, 282, 0);
 
-        this.staminaSubLabel = createLabel('subtitle', card, '观看广告领取体力', 30, SUBTITLE_COLOR, true);
+        this.staminaSubLabel = createLabel('subtitle', card, THEME_GAMEPLAY_COPY.staminaSubtitle, 30, SUBTITLE_COLOR, true);
         this.staminaSubLabel.node.getComponent(UITransform)!.setContentSize(new Size(470, 48));
         this.staminaSubLabel.node.setPosition(0, 228, 0);
 
@@ -127,7 +128,7 @@ export default class PowerPanel extends Component {
         outline.color = new Color(47, 96, 180, 255);
         outline.width = 3;
 
-        const hint = createLabel('rewardHint', hero, '更多免费体力可在每日挑战和生存模式中获取', 22, new Color(73, 150, 220, 255), true);
+        const hint = createLabel('rewardHint', hero, THEME_GAMEPLAY_COPY.staminaHint, 22, new Color(73, 150, 220, 255), true);
         hint.node.getComponent(UITransform)!.setContentSize(new Size(460, 36));
         hint.node.setPosition(0, -96, 0);
         return hero;
@@ -286,7 +287,7 @@ export default class PowerPanel extends Component {
     private refreshDisplay(): void {
         const rewardAdAvailable = RewardService.isRewardAdAvailable();
         this.staminaSubLabel.string = rewardAdAvailable
-            ? '观看广告领取体力'
+            ? THEME_GAMEPLAY_COPY.staminaSubtitle
             : '分享给好友领取体力';
         this.quadBtn.active = rewardAdAvailable;
         this.quadLabel.string = rewardAdAvailable
