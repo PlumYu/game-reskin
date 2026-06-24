@@ -13,6 +13,7 @@ import { applyLevelConfigData, isValidLevelConfig, type LevelConfigData } from '
 import { getDailyChallengeLevelPath, getDailyChallengeStagePath, getSurvivalLevelPath, getSurvivalStagePath } from '../Game/K4cG07';
 import { formatClockTime } from '../Utils/K4cU06';
 import PerfDebug from '../Utils/K4cU03';
+import { THEME_GAMEPLAY_COPY } from '../Core/K4cC14';
 type HiddenChallengeConfig = {
     key: 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
     text: string;
@@ -668,7 +669,7 @@ export function installK4bM10(target: any): void {
 
         // 统计行 — 逐行从侧面飞入
         const stats = [
-            { title: '找到目标', value: `${GameApp.foundTargetNum}`, unit: '个', delay: 0.45, fromX: -400 },
+            { title: THEME_GAMEPLAY_COPY.targetFoundLabel, value: `${GameApp.foundTargetNum}`, unit: THEME_GAMEPLAY_COPY.targetUnit, delay: 0.45, fromX: -400 },
             { title: '通过关数', value: `${GameApp.passLevel}`, unit: '关', delay: 0.60, fromX: 400 },
             { title: '坚持时间', value: this.formatSurvivalTime(GameApp.useTime), unit: '', delay: 0.75, fromX: -400 },
         ];
@@ -997,7 +998,7 @@ export function installK4bM10(target: any): void {
             const ruleTopLocalY = ruleTransform.contentSize.height * (1 - ruleTransform.anchorPoint.y);
             const ruleTopWorld = ruleTransform.convertToWorldSpaceAR(v3(0, ruleTopLocalY, 0));
             const ruleTopInBarParent = barParentTransform.convertToNodeSpaceAR(ruleTopWorld);
-            bar.setPosition(0, ruleTopInBarParent.y + 34, 0);
+            bar.setPosition(0, ruleTopInBarParent.y + 86, 0);
             return;
         }
 
