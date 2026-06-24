@@ -406,7 +406,7 @@ export function installK4bM04(target: any): void {
         }
 
         const valueLabel = this.survivalFoundTargetsLabel as Label | null;
-        this.setCounterPanelCaption(root, '找到猫猫:', valueLabel);
+        this.setCounterPanelCaption(root, '找到目标:', valueLabel);
         root.active = GameApp.gameMode === GameMode.survival;
         this.updateSurvivalFoundTargetsLabel?.();
         return root;
@@ -1684,11 +1684,11 @@ export function installK4bM04(target: any): void {
         }
     },
     getHintKindTitle: function (kind: HintKind): string {
-        return kind === 'target' ? '猫猫雷达' : '排除提示';
+        return kind === 'target' ? '工牌定位' : '排除提示';
     },
     getHintKindDescription: function (kind: HintKind): string {
         return kind === 'target'
-            ? '直接定位一只猫猫。'
+            ? '直接定位1个目标工牌。'
             : '按规则提示一批可排除格子。';
     },
     applyHintPurchaseIcon: function (card: Node, kind: HintKind): void {
@@ -2030,7 +2030,7 @@ export function installK4bM04(target: any): void {
         const title = createLabel(
             'HintUnlockGuideTitle',
             cleanCard,
-            kind === 'target' ? '猫猫雷达已解锁' : '排除提示已解锁',
+            kind === 'target' ? '工牌定位已解锁' : '排除提示已解锁',
             34,
             new Color(128, 75, 28, 255),
             true
@@ -2042,7 +2042,7 @@ export function installK4bM04(target: any): void {
             'HintUnlockGuideDesc',
             cleanCard,
             kind === 'target'
-                ? '可直接定位一只猫猫。\n赠送 1 个，点击收下。'
+                ? '可直接定位1个目标工牌。\n赠送 1 个，点击收下。'
                 : '可按规则提示一批排除格。\n赠送 1 个，点击收下。',
             25,
             new Color(112, 100, 86, 255)
@@ -2137,7 +2137,7 @@ export function installK4bM04(target: any): void {
         const guideTitle = createLabel(
             'HintUnlockGuideTitle',
             guideInfoPanel,
-            kind === 'target' ? '猫猫雷达已解锁' : '排除提示已解锁',
+            kind === 'target' ? '工牌定位已解锁' : '排除提示已解锁',
             24,
             new Color(133, 80, 35, 255),
             true
@@ -2149,7 +2149,7 @@ export function installK4bM04(target: any): void {
             'HintUnlockGuideDesc',
             guideInfoPanel,
             kind === 'target'
-                ? '可直接定位一只猫猫。'
+                ? '可直接定位1个目标工牌。'
                 : '可按规则提示一批排除格。',
             19,
             new Color(121, 117, 109, 255)

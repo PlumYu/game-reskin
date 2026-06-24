@@ -87,7 +87,7 @@ export function installK4bM06(target: any): void {
 
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = '这个格子被你排除了，但它其实就是猫猫的位置；点一键应用，把它找出来。';
+                label.string = '这个格子被你排除了，但它其实就是目标工牌的位置；点一键应用，把它找出来。';
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -170,7 +170,7 @@ export function installK4bM06(target: any): void {
 
         const label = this.hintPanelNode.getComponentInChildren(Label);
         if (label) {
-            label.string = `${reasonColorCellName || '这种样式的格子'}只剩这一个还可能藏着猫猫，所以猫猫就在这里。`;
+            label.string = `${reasonColorCellName || '这种样式的格子'}只剩这一个还可能藏着目标工牌，所以目标就在这里。`;
         }
         this.setHintPanelShown(true);
         this.renderGrid();
@@ -232,7 +232,7 @@ export function installK4bM06(target: any): void {
 
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = '猫猫不能挨着猫猫；这只猫猫周围一圈都不可能再有猫猫，可以排除。';
+                label.string = '目标工牌不能挨着目标工牌；这个目标周围一圈都不可能再有目标，可以排除。';
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -476,7 +476,7 @@ export function installK4bM06(target: any): void {
             const colorCellNames = this.joinHintColorCellNames(occupyingColors);
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = `剩下的${colorCellNames}只能分布在这${rows.length}行里；这些行里的其他格子不会藏猫猫，可以排除。`;
+                label.string = `剩下的${colorCellNames}只能分布在这${rows.length}行里；这些行里的其他格子不会藏目标工牌，可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -536,7 +536,7 @@ export function installK4bM06(target: any): void {
             const colorCellNames = this.joinHintColorCellNames(occupyingColors);
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
-                label.string = `剩下的${colorCellNames}只能分布在这${cols.length}列里；这些列里的其他格子不会藏猫猫，可以排除。`;
+                label.string = `剩下的${colorCellNames}只能分布在这${cols.length}列里；这些列里的其他格子不会藏目标工牌，可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
@@ -613,7 +613,7 @@ export function installK4bM06(target: any): void {
             const label = this.hintPanelNode.getComponentInChildren(Label);
             if (label) {
                 const colorCellName = this.getHintColorCellName(neighborOnlyColor);
-                label.string = `如果这个格子藏着猫猫，旁边的${colorCellName}就没有合法位置了；所以这个格子可以排除。`;
+                label.string = `如果这个格子藏着目标工牌，旁边的${colorCellName}就没有合法位置了；所以这个格子可以排除。`;
             }
             this.setHintPanelShown(true);
             this.renderGrid();
