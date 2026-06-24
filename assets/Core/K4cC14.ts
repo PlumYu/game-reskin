@@ -12,26 +12,26 @@ export const GAME_THEME_PROFILE = {
 } as const;
 
 export const THEME_ROUND_TITLES: readonly string[] = [
-    '纸箱午睡点',
-    '窗边小窝巡查',
-    '毛线球藏身处',
-    '沙发底下动静',
-    '猫爪印刚出现',
-    '鱼干香味线索',
-    '猫窝忽然安静',
-    '阳台纸箱排查',
-    '铃铛声在附近',
-    '毯子边角鼓起',
-    '玩具堆里找找',
-    '尾巴尖露出来',
-    '小脚印到这里',
-    '猫粮碗旁线索',
-    '爪爪挠门声',
-    '抱枕后面有声',
-    '窗帘轻轻晃动',
-    '空纸袋有动静',
-    '猫薄荷味道重',
-    '最后一只别躲',
+    '早餐档开张',
+    '热汤窗口巡查',
+    '面点区排队',
+    '甜品台线索',
+    '取餐口确认',
+    '餐盘边角',
+    '窗口灯亮起',
+    '蒸笼冒热气',
+    '饭票小队',
+    '午餐高峰',
+    '自助区排查',
+    '汤勺旁边',
+    '窗口牌翻起',
+    '米饭香气重',
+    '小炒档找找',
+    '饮品柜旁边',
+    '最后一扇窗',
+    '打饭队伍',
+    '元气开饭',
+    '稳稳收盘',
 ];
 
 export type ThemeHiddenChallengeKey = 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
@@ -51,9 +51,9 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 ];
 
 export const THEME_RULE_CARD_TEXTS = {
-    left: '每种窗口\n有1个目标',
-    middle: '每行每列\n都有目标窗口',
-    right: '目标窗口\n互不相邻',
+    left: '每种窗口\n藏1个目标',
+    middle: '每行每列\n各1个',
+    right: '目标之间\n不相邻',
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {
@@ -91,6 +91,23 @@ export const THEME_HINT_COPY = {
     colorCellName: '这种窗口格子',
     colorTargetName: '这种窗口对应的目标',
     rowColLocked: '这行和这列已经锁定目标窗口了；每行每列只能有1个，所以同排同列其他格子都可以排除。',
+} as const;
+
+export const THEME_GAMEPLAY_COPY = {
+    target: '目标窗口',
+    targetShort: '窗口',
+    targetUnit: '个',
+    targetCategory: '窗口',
+    targetTool: '窗口雷达',
+    targetFoundLabel: '找到窗口',
+    targetRemainingLabel: '剩余窗口',
+    settingsTitle: '食堂设置',
+    staminaTitle: '补充体力',
+    staminaSubtitle: '领取体力继续消除',
+    staminaHint: '每日挑战和生存模式也会奖励体力',
+    rankTitle: '排行榜',
+    rankLevelTitle: '关卡榜',
+    rankSurvivalTitle: '生存榜',
 } as const;
 
 export const THEME_CURRENCY_COPY = {

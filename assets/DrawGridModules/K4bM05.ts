@@ -12,7 +12,7 @@ import { generateDailyChallengeLevel } from '../Game/K4cG01';
 import { applyLevelConfigData, isValidLevelConfig, type LevelConfigData } from '../Game/K4cG04';
 import { pickSurvivalLevel } from '../Game/K4cG07';
 import { getAdaptiveLayout, scaleLayout } from '../Utils/K4cU02';
-import { THEME_CURRENCY_COPY } from '../Core/K4cC14';
+import { THEME_CURRENCY_COPY, THEME_GAMEPLAY_COPY } from '../Core/K4cC14';
 type HiddenChallengeConfig = {
     key: 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
     text: string;
@@ -246,7 +246,7 @@ export function installK4bM05(target: any): void {
 
         const tools: { name: string; cost: number; size: number; iconSize: number; handler: () => void; spritePath: string }[] = [
             { name: '清除', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolClear.bind(this), spritePath: 'images/cat_clear_marks_button' },
-            { name: '窗口雷达', cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/cat_hint_find_button' },
+            { name: THEME_GAMEPLAY_COPY.targetTool, cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/cat_hint_find_button' },
             { name: '排除提示', cost: EXCLUDE_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolHint.bind(this), spritePath: 'images/cat_hint_exclude_button' },
             { name: '坐标', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolCoordinate.bind(this), spritePath: 'images/cat_coordinate_toggle_button' },
         ];
@@ -382,7 +382,7 @@ export function installK4bM05(target: any): void {
 
         if (hiddenTargetIndices.length <= 0) {
             console.log("所有目标都已经找齐或翻开了！");
-            this.showHideoutToast('所有目标窗口都已经找齐了', v3(0, 330, 0), new Color(180, 190, 205, 255));
+            this.showHideoutToast(`所有${THEME_GAMEPLAY_COPY.target}都已经找齐了`, v3(0, 330, 0), new Color(180, 190, 205, 255));
             return;
         }
 
@@ -409,10 +409,10 @@ export function installK4bM05(target: any): void {
             const cellName = typeof this.getHintColorCellNameByIndex === 'function'
                 ? this.getHintColorCellNameByIndex(targetIndex)
                 : '高亮格子';
-            label.string = `${cellName || '高亮格子'}被窗口雷达锁定；点一键应用，把目标窗口找出来。`;
+            label.string = `${cellName || '高亮格子'}被${THEME_GAMEPLAY_COPY.targetTool}锁定；点一键应用，把${THEME_GAMEPLAY_COPY.target}找出来。`;
         }
         this.setHintPanelShown?.(true);
-        this.showHideoutToast('窗口雷达已锁定目标', v3(0, 330, 0), new Color(255, 238, 92, 255));
+        this.showHideoutToast(`${THEME_GAMEPLAY_COPY.targetTool}已锁定目标`, v3(0, 330, 0), new Color(255, 238, 92, 255));
         this.renderGrid();
     },
     });
