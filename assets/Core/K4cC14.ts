@@ -1,12 +1,12 @@
 export const GAME_THEME_PROFILE = {
-    code: 'mlddx',
-    title: '魔力点点消',
+    code: 'hsxns',
+    title: '这波好稳',
     share: {
-        title: '魔力点点消',
+        title: '这波好稳',
         imageUrl: '',
     },
     storage: {
-        userData: 'mlddx_user_data',
+        userData: 'hsxns_user_data',
         privacyAgreement: 'cat_hideout_privacy_agreed_v1',
     },
 } as const;
@@ -51,9 +51,9 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 ];
 
 export const THEME_RULE_CARD_TEXTS = {
-    left: '每种物品\n藏1只猫猫',
-    middle: '每行每列\n都藏着一只猫猫',
-    right: '猫猫之间\n不相邻',
+    left: '每种工位\n藏1名目标',
+    middle: '每行每列\n都有1名目标',
+    right: '摸鱼员工之间\n不相邻',
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {
@@ -63,12 +63,12 @@ export const THEME_RULE_LABEL_MATCH = {
 } as const;
 
 export const THEME_GUIDE_TIPS: readonly string[] = [
-    '连点两下，把猫猫找出来',
-    '每种物品都藏着一只猫猫',
-    '猫猫之间不能相邻，单击排除周围格子',
-    '每行每列都藏着一只猫猫，继续排除这些格子',
-    '只剩最后一种物品了，连点两下找出猫猫吧',
-    '最后两只猫猫藏在哪儿，你找到了吗？',
+    '连点两下，把摸鱼员工找出来',
+    '每种工位都藏着1名摸鱼员工',
+    '摸鱼员工之间不能相邻，单击排除周围格子',
+    '每行每列都有1名摸鱼员工，继续排除这些格子',
+    '只剩最后一种工位了，连点两下锁定目标吧',
+    '最后两个摸鱼员工藏在哪儿，你找到了吗？',
 ];
 
 export type ThemeHowToPlayStep = {
@@ -78,25 +78,25 @@ export type ThemeHowToPlayStep = {
 };
 
 export const THEME_HOW_TO_PLAY_STEPS: readonly ThemeHowToPlayStep[] = [
-    { title: '欢迎来到魔力点点消！', desc: '在藏身格里找出隐藏猫猫\n每种样式只会藏1只猫猫' },
-    { title: '先标记', desc: '点击格子可以标记或取消\n确定不可能的格子先标记' },
-    { title: '排除思路', desc: '每行每列都只会有1只猫猫\n定住一格后，其他格就能继续排' },
-    { title: '双击确认', desc: '双击格子可以直接揭示\n判断对了就能锁定一个' },
-    { title: '相邻规则', desc: '猫猫之间不会挨着（包括对角线）\n这个规则最容易帮你缩范围' },
+    { title: '欢迎来到这波好稳！', desc: '在办公室格子里找出摸鱼员工\n每种工位只会藏1名目标' },
+    { title: '先标记', desc: '点击格子可以标记或取消\n确定无关的格子先标记' },
+    { title: '排除思路', desc: '每行每列都只会有1名摸鱼员工\n定住一格后，其他格就能继续排' },
+    { title: '双击确认', desc: '双击格子可以直接揭示\n判断对了就能锁定摸鱼员工' },
+    { title: '相邻规则', desc: '摸鱼员工之间不会挨着（包括对角线）\n这个规则最容易帮你缩范围' },
     { title: '准备开始！', desc: '规则不多，但特别容易差一格\n开始试试吧！' },
 ];
 
 export const THEME_HINT_COPY = {
-    colorDisplayName: '这种样式',
-    colorCellName: '这种样式的格子',
-    colorTargetName: '这种样式对应的猫猫',
-    rowColLocked: '这行和这列已经锁定猫猫了；每行每列只能有1只，所以同排同列其他格子都可以排除。',
+    colorDisplayName: '这种工位',
+    colorCellName: '这种工位格子',
+    colorTargetName: '这种工位对应的目标',
+    rowColLocked: '这行和这列已经锁定摸鱼员工了；每行每列只能有1名，所以同排同列其他格子都可以排除。',
 } as const;
 
 export const THEME_CURRENCY_COPY = {
-    name: '黄金小鱼',
-    rewardLabel: '黄金小鱼奖励',
-    rewardPrefix: '黄金小鱼+',
-    balancePrefix: '黄金小鱼: ',
-    insufficient: '黄金小鱼不足',
+    name: '摸鱼币',
+    rewardLabel: '摸鱼币奖励',
+    rewardPrefix: '摸鱼币+',
+    balancePrefix: '摸鱼币: ',
+    insufficient: '摸鱼币不足',
 } as const;
