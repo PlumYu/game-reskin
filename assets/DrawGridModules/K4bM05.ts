@@ -246,7 +246,7 @@ export function installK4bM05(target: any): void {
 
         const tools: { name: string; cost: number; size: number; iconSize: number; handler: () => void; spritePath: string }[] = [
             { name: '清除', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolClear.bind(this), spritePath: 'images/cat_clear_marks_button' },
-            { name: '猫猫雷达', cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/cat_hint_find_button' },
+            { name: '点名雷达', cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/cat_hint_find_button' },
             { name: '排除提示', cost: EXCLUDE_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolHint.bind(this), spritePath: 'images/cat_hint_exclude_button' },
             { name: '坐标', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolCoordinate.bind(this), spritePath: 'images/cat_coordinate_toggle_button' },
         ];
@@ -382,7 +382,7 @@ export function installK4bM05(target: any): void {
 
         if (hiddenTargetIndices.length <= 0) {
             console.log("所有目标都已经找齐或翻开了！");
-            this.showHideoutToast('所有猫猫都已经找齐了', v3(0, 330, 0), new Color(180, 190, 205, 255));
+            this.showHideoutToast('所有缺席目标都已经找齐了', v3(0, 330, 0), new Color(180, 190, 205, 255));
             return;
         }
 
@@ -409,10 +409,10 @@ export function installK4bM05(target: any): void {
             const cellName = typeof this.getHintColorCellNameByIndex === 'function'
                 ? this.getHintColorCellNameByIndex(targetIndex)
                 : '高亮格子';
-            label.string = `${cellName || '高亮格子'}被猫猫雷达锁定；点一键应用，把猫猫找出来。`;
+            label.string = `${cellName || '高亮格子'}被点名雷达锁定；点一键应用，把缺席目标找出来。`;
         }
         this.setHintPanelShown?.(true);
-        this.showHideoutToast('猫猫雷达已锁定目标', v3(0, 330, 0), new Color(255, 238, 92, 255));
+        this.showHideoutToast('点名雷达已锁定目标', v3(0, 330, 0), new Color(255, 238, 92, 255));
         this.renderGrid();
     },
     });

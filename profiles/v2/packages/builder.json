@@ -12,10 +12,10 @@
       "asyncFunctions": true
     },
     "buildPath": "project://build",
-    "outputName": "wechatgame-mlddx",
+    "outputName": "wechatgame-xgddx",
     "mainBundleCompressionType": "merge_dep",
     "platform": "wechatgame",
-    "name": "mlddx"
+    "name": "xgddx"
   },
   "BuildTaskManager": {
     "taskMap": {
@@ -28,7 +28,7 @@
         "message": "2026-6-8 15:52:44 build success in 59 s!",
         "detailMessage": "Asset DB is resume!\r",
         "options": {
-          "name": "mlddx",
+          "name": "xgddx",
           "server": "",
           "engineModulesConfigKey": "defaultConfig",
           "platform": "bytedance-mini-game",
@@ -70,7 +70,7 @@
           "bundleCommonChunk": false,
           "packAutoAtlas": true,
           "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
-          "outputName": "bytedance-mlddx",
+          "outputName": "bytedance-xgddx",
           "taskName": "bytedance-mini-game",
           "scenes": [
             {
@@ -99,7 +99,7 @@
         "message": "2026-6-9 15:00:31 build success in 45 s!",
         "detailMessage": "// ---- build task wechatgame：onAfterBundleBuildTask ----\r",
         "options": {
-          "name": "mlddx",
+          "name": "xgddx",
           "server": "",
           "engineModulesConfigKey": "defaultConfig",
           "platform": "wechatgame",
@@ -141,7 +141,7 @@
           "bundleCommonChunk": false,
           "packAutoAtlas": true,
           "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
-          "outputName": "wechatgame-mlddx",
+          "outputName": "wechatgame-xgddx",
           "taskName": "wechatgame-002",
           "scenes": [
             {
@@ -170,7 +170,7 @@
         "message": "2026-6-10 10:01:23 build success in 56 s!",
         "detailMessage": "// ---- build task wechatgame：onAfterBuild ----\r",
         "options": {
-          "name": "mlddx",
+          "name": "xgddx",
           "server": "",
           "engineModulesConfigKey": "defaultConfig",
           "platform": "wechatgame",
@@ -212,7 +212,7 @@
           "bundleCommonChunk": false,
           "packAutoAtlas": true,
           "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
-          "outputName": "wechatgame-mlddx",
+          "outputName": "wechatgame-xgddx",
           "taskName": "wechatgame-002",
           "scenes": [
             {
@@ -241,7 +241,7 @@
         "message": "2026-6-11 09:47:30 build success in 52 s!",
         "detailMessage": "// ---- build task cocos-service：onAfterBuild ----\r",
         "options": {
-          "name": "mlddx",
+          "name": "xgddx",
           "server": "",
           "engineModulesConfigKey": "defaultConfig",
           "platform": "wechatgame",
@@ -283,7 +283,7 @@
           "bundleCommonChunk": false,
           "packAutoAtlas": true,
           "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
-          "outputName": "wechatgame-mlddx",
+          "outputName": "wechatgame-xgddx",
           "taskName": "wechatgame-002",
           "scenes": [
             {
