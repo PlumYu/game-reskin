@@ -3,6 +3,7 @@ import GameApp from '../../Core/K4cC09';
 import { UIID, GameMode } from '../../Core/K4cC08';
 import SfxManager from '../../Core/K4cC13';
 import CountdownController from '../../Core/K4cC07';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import {
     createNode, createLabel, createButton, createSprite, createFullScreenOverlay,
     COLOR_DARK_BLUE, COLOR_GOLD, COLOR_WHITE, COLOR_BLACK, COLOR_DEEP_NAVY,
@@ -54,7 +55,7 @@ export default class PopupPanel extends Component {
             .start();
 
         if (GameApp.popupIndex === 1) {
-            this.dec.string = '点名雷达：直接锁一格';
+            this.dec.string = `${THEME_GAMEPLAY_COPY.targetTool}：直接锁一格`;
             this.useBtnLabel.string = '继续游戏';
         } else if (GameApp.popupIndex === 2) {
             this.dec.string = '确认返回主菜单?';
