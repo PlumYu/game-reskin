@@ -21,6 +21,7 @@ import AssetService from '../../Core/K4cC01';
 import RewardService from '../../Core/K4cC12';
 import { installWinPanelCelebration } from './K4aPanel14';
 import { GlobalHudMode } from '../Hud/K4aHud01';
+import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import { getAdaptiveLayout, scaleLayout, type AdaptiveLayout } from '../../Utils/K4cU02';
 
 const { ccclass } = _decorator;
@@ -165,7 +166,7 @@ export class WinPanel extends Component {
         graphicsNode.addComponent(CcUITransform).setContentSize(settlementSize.width, settlementSize.height);
         this.celebrationGraphics = graphicsNode.addComponent(Graphics);
 
-        const titleNode = this.createCelebrationLabel('最后一只没藏住', 44, new Color(255, 255, 255, 255));
+        const titleNode = this.createCelebrationLabel(`最后1${THEME_GAMEPLAY_COPY.targetUnit}${THEME_GAMEPLAY_COPY.targetShort}也找到了`, 44, new Color(255, 255, 255, 255));
         titleNode.parent = root;
         const titleY = Math.min(scaleLayout(472, layout), layout.topY - scaleLayout(156, layout));
         titleNode.setPosition(0, titleY);

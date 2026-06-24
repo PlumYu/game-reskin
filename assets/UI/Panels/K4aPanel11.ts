@@ -4,7 +4,7 @@ import { GameMode, UIID } from '../../Core/K4cC08';
 import SfxManager from '../../Core/K4cC13';
 import { CountdownController } from '../../Core/K4cC07';
 import RewardService from '../../Core/K4cC12';
-import { THEME_CURRENCY_COPY } from '../../Core/K4cC14';
+import { THEME_CURRENCY_COPY, THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import { formatClockTime } from '../../Utils/K4cU06';
 import { GlobalHudMode } from '../Hud/K4aHud01';
 import { getAdaptivePanelLayout } from '../../Utils/K4cU02';
@@ -101,12 +101,12 @@ export default class DailyChallengeOverPanel extends Component {
     private buildFailUI(card: Node): void {
         const totalTargets = 5;
         const remaining = Math.max(0, totalTargets - GameApp.foundTargetNum);
-        const titleArea = this.createTitleArea(card, false, '每日挑战失败', `还差 ${remaining} 个目标食材`);
+        const titleArea = this.createTitleArea(card, false, '每日挑战失败', `还差 ${remaining} ${THEME_GAMEPLAY_COPY.targetUnit}${THEME_GAMEPLAY_COPY.target}`);
 
         const statsArea = createNode('statsArea', card);
         statsArea.setPosition(0, 52, 0);
-        this.foundValueLabel = this.createStatCard(statsArea, 'found', '找到目标', '0', -138, 56, COLOR_RED, TEXT_DARK);
-        this.createStatCard(statsArea, 'remaining', '剩余目标', `${remaining} 只`, 138, 56, COLOR_GOLD, TEXT_DARK);
+        this.foundValueLabel = this.createStatCard(statsArea, 'found', THEME_GAMEPLAY_COPY.targetFoundLabel, '0', -138, 56, COLOR_RED, TEXT_DARK);
+        this.createStatCard(statsArea, 'remaining', THEME_GAMEPLAY_COPY.targetRemainingLabel, `${remaining} ${THEME_GAMEPLAY_COPY.targetUnit}${THEME_GAMEPLAY_COPY.targetShort}`, 138, 56, COLOR_GOLD, TEXT_DARK);
         this.createStatCard(statsArea, 'time', '用时', this.formatTime(GameApp.useTime), -138, -48, COLOR_TEAL, TEXT_DARK);
         this.createStatCard(statsArea, 'revive', '复活机会', `${GameApp.dailyChallengeReviveTime} 次`, 138, -48, COLOR_AD_BLUE, TEXT_DARK);
 

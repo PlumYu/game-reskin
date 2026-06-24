@@ -12,26 +12,26 @@ export const GAME_THEME_PROFILE = {
 } as const;
 
 export const THEME_ROUND_TITLES: readonly string[] = [
-    '纸箱午睡点',
-    '窗边小窝巡查',
-    '毛线球藏身处',
-    '沙发底下动静',
-    '猫爪印刚出现',
-    '鱼干香味线索',
-    '猫窝忽然安静',
-    '阳台纸箱排查',
-    '铃铛声在附近',
-    '毯子边角鼓起',
-    '玩具堆里找找',
-    '尾巴尖露出来',
-    '小脚印到这里',
-    '猫粮碗旁线索',
-    '爪爪挠门声',
-    '抱枕后面有声',
-    '窗帘轻轻晃动',
-    '空纸袋有动静',
-    '猫薄荷味道重',
-    '最后一只别躲',
+    '热锅刚开局',
+    '鸳鸯锅巡查',
+    '毛肚下锅前',
+    '虾滑排排坐',
+    '丸子翻滚线索',
+    '肥牛香气重',
+    '蘸料台排查',
+    '青菜藏得稳',
+    '豆皮卷边角',
+    '金针菇成排',
+    '小酥肉旁边',
+    '鱼丸冒泡了',
+    '红油锅底热',
+    '清汤锅里找',
+    '餐盘边缘线索',
+    '筷子夹起来',
+    '最后一盘菜',
+    '锅边别漏看',
+    '开涮前确认',
+    '这把要稳住',
 ];
 
 export type ThemeHiddenChallengeKey = 'noMistake' | 'noHint' | 'fastClear' | 'firstTry' | 'markFive' | 'steadyFinish';
@@ -52,8 +52,8 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 
 export const THEME_RULE_CARD_TEXTS = {
     left: '每种食材\n藏1个目标',
-    middle: '每行每列\n都有1个目标',
-    right: '目标食材之间\n不相邻',
+    middle: '每行每列\n各1个',
+    right: '目标之间\n不相邻',
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {
@@ -91,6 +91,23 @@ export const THEME_HINT_COPY = {
     colorCellName: '这种食材格子',
     colorTargetName: '这种食材对应的目标',
     rowColLocked: '这行和这列已经锁定目标食材了；每行每列只能有1个，所以同排同列其他格子都可以排除。',
+} as const;
+
+export const THEME_GAMEPLAY_COPY = {
+    target: '目标食材',
+    targetShort: '食材',
+    targetUnit: '个',
+    targetCategory: '食材',
+    targetTool: '食材定位',
+    targetFoundLabel: '找到食材',
+    targetRemainingLabel: '剩余食材',
+    settingsTitle: '火锅设置',
+    staminaTitle: '补充体力',
+    staminaSubtitle: '领取体力继续开涮',
+    staminaHint: '每日挑战和生存模式也会奖励体力',
+    rankTitle: '排行榜',
+    rankLevelTitle: '关卡榜',
+    rankSurvivalTitle: '生存榜',
 } as const;
 
 export const THEME_CURRENCY_COPY = {
