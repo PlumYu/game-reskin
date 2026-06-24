@@ -127,7 +127,7 @@ export default class SurvivalOverPanel extends Component {
             g.fill();
         }
 
-        const title = createLabel('SurvivalSettlementTitle', parent, this.isWin ? '找猫生存成功' : '找猫生存失败', 62, this.isWin ? GOLD_TEXT : COLOR_WHITE, true);
+        const title = createLabel('SurvivalSettlementTitle', parent, this.isWin ? '奶茶生存成功' : '奶茶生存失败', 62, this.isWin ? GOLD_TEXT : COLOR_WHITE, true);
         title.node.setPosition(0, 248, 0);
         this.setLabelSize(title, 600, 92);
         this.addTextOutline(title, this.isWin ? new Color(255, 255, 255, 230) : new Color(66, 66, 66, 230), this.isWin ? 5 : 7);

@@ -349,7 +349,7 @@ export function installK4bM08(target: any): void {
 
         this.renderStaticBoard(layout);
 
-        // 清理/重置猫猫显示
+        // 清理/重置奶茶显示
         this.updateTargetNodes();
         this.updateBalloonCellNodes();
         // 清理坐标显示
@@ -389,7 +389,7 @@ export function installK4bM08(target: any): void {
             // 1. 已翻开显示
             if (this.revealedSquares[i]) {
                 if (this.targetPositions[i]) {
-                    // 显示猫猫
+                    // 显示奶茶
                     const targetNode = this.getTargetNode(i);
                     const visualNode = this.getTargetVisualNode(targetNode, i);
                     const visualSprite = visualNode.getComponent(Sprite);
@@ -437,7 +437,7 @@ export function installK4bM08(target: any): void {
                         visualNode.setPosition(v3(0, this.snapPixelPosition(revealOffsetY), 0));
                     }
                 } else {
-                    // 未藏猫猫的格子显示红色 X
+                    // 未藏奶茶的格子显示红色 X
                     if (!hasBalloon) {
                         this.drawAnimatedX(xOffset, yOffset, currentSize, this.xAnimationProgress[i], this.WRONG_REVEAL_X_COLOR);
                     }
@@ -927,7 +927,7 @@ export function installK4bM08(target: any): void {
             sprite.sizeMode = Sprite.SizeMode.CUSTOM;
             sprite.trim = false;
             sprite.spriteFrame = this.getTargetRestSpriteFrame(index);
-            // 将猫猫节点挂在网格节点下
+            // 将奶茶节点挂在网格节点下
             node.parent = this.node;
             node.setSiblingIndex(20);
             this.targetNodes[index] = node;

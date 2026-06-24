@@ -101,11 +101,11 @@ export default class DailyChallengeOverPanel extends Component {
     private buildFailUI(card: Node): void {
         const totalTargets = 5;
         const remaining = Math.max(0, totalTargets - GameApp.foundTargetNum);
-        const titleArea = this.createTitleArea(card, false, '每日挑战失败', `还差 ${remaining} 只猫猫`);
+        const titleArea = this.createTitleArea(card, false, '每日挑战失败', `还差 ${remaining} 杯奶茶`);
 
         const statsArea = createNode('statsArea', card);
         statsArea.setPosition(0, 52, 0);
-        this.foundValueLabel = this.createStatCard(statsArea, 'found', '找到猫猫', '0', -138, 56, COLOR_RED, TEXT_DARK);
+        this.foundValueLabel = this.createStatCard(statsArea, 'found', '找到奶茶', '0', -138, 56, COLOR_RED, TEXT_DARK);
         this.createStatCard(statsArea, 'remaining', '剩余目标', `${remaining} 只`, 138, 56, COLOR_GOLD, TEXT_DARK);
         this.createStatCard(statsArea, 'time', '用时', this.formatTime(GameApp.useTime), -138, -48, COLOR_TEAL, TEXT_DARK);
         this.createStatCard(statsArea, 'revive', '复活机会', `${GameApp.dailyChallengeReviveTime} 次`, 138, -48, COLOR_AD_BLUE, TEXT_DARK);

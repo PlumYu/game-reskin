@@ -17,7 +17,7 @@ import {
 } from '../../Utils/K4cU07';
 
 const { ccclass } = _decorator;
-const SIDEBAR_REVISIT_REWARD_KEY = 'mlddx_sidebar_revisit_reward_date';
+const SIDEBAR_REVISIT_REWARD_KEY = 'txddx_sidebar_revisit_reward_date';
 
 type SidebarRevisitPlatform = {
     checkSidebarScene?: (callback: (available: boolean) => void) => void;
@@ -151,7 +151,7 @@ export default class MainPanel extends Component {
         dg.close();
         dg.fill();
 
-        const subtitle = createLabel('subtitle', titleNode, '轻点排除，把猫猫找出来',
+        const subtitle = createLabel('subtitle', titleNode, '轻点排除，把奶茶找出来',
             scaleLayout(27, layout), new Color(149, 95, 47, 230), true);
         subtitle.node.getComponent(UITransform)!.setContentSize(scaleLayout(380, layout), scaleLayout(44, layout));
         subtitle.node.setPosition(0, -scaleLayout(161, layout), 0);

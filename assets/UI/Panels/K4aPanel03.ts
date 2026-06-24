@@ -51,7 +51,7 @@ export default class FailPanel extends Component {
         const heartGap = 286;
         const bottomY = layout.bottomY + scaleLayout(356, layout);
 
-        const title = this.createShadowLabel('title', this.contentRoot, '猫猫溜走了！', 76, COLOR_WHITE, true);
+        const title = this.createShadowLabel('title', this.contentRoot, '奶茶跟丢了！', 76, COLOR_WHITE, true);
         title.setPosition(0, titleY, 0);
 
         const subtitle = this.createShadowLabel('subtitle', this.contentRoot, '差一点就把它们找到了', 34, GOLD, true);
