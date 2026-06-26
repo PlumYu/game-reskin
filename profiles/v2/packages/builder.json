@@ -19,155 +19,13 @@
   },
   "BuildTaskManager": {
     "taskMap": {
-      "1780905104776": {
+      "1782457342655": {
         "type": "build",
-        "id": "1780905104776",
+        "id": "1782457342655",
         "progress": 1,
         "state": "success",
         "stage": "build",
-        "message": "2026-6-8 15:52:44 build success in 59 s!",
-        "detailMessage": "Asset DB is resume!\r",
-        "options": {
-          "name": "zllb",
-          "server": "",
-          "engineModulesConfigKey": "defaultConfig",
-          "platform": "bytedance-mini-game",
-          "buildPath": "project://build",
-          "debug": false,
-          "buildMode": "normal",
-          "mangleProperties": false,
-          "md5Cache": false,
-          "skipCompressTexture": false,
-          "sourceMaps": false,
-          "overwriteProjectSettings": {
-            "macroConfig": {
-              "cleanupImageCache": "inherit-project-setting"
-            },
-            "includeModules": {
-              "physics": "inherit-project-setting",
-              "physics-2d": "inherit-project-setting",
-              "gfx-webgl2": "off"
-            }
-          },
-          "nativeCodeBundleMode": "both",
-          "polyfills": {
-            "asyncFunctions": false
-          },
-          "experimentalEraseModules": false,
-          "startSceneAssetBundle": false,
-          "bundleConfigs": [],
-          "inlineEnum": true,
-          "useBuiltinServer": false,
-          "md5CacheOptions": {
-            "excludes": [],
-            "includes": [],
-            "replaceOnly": [],
-            "handleTemplateMd5Link": true
-          },
-          "mainBundleIsRemote": false,
-          "mainBundleCompressionType": "merge_dep",
-          "useSplashScreen": true,
-          "bundleCommonChunk": false,
-          "packAutoAtlas": true,
-          "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
-          "outputName": "bytedance-zllb",
-          "taskName": "bytedance-mini-game",
-          "scenes": [
-            {
-              "url": "db://assets/scene.scene",
-              "uuid": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb"
-            }
-          ],
-          "wasmCompressionMode": false,
-          "binGroupConfig": {
-            "threshold": 16,
-            "enable": false
-          },
-          "packages": {},
-          "__version__": "1.3.9",
-          "logDest": "project://temp/builder/log/bytedance-mini-game2026-6-8 15-51.log"
-        },
-        "time": "2026-6-8 15:51:44",
-        "dirty": false
-      },
-      "1780988385856": {
-        "type": "build",
-        "id": "1780988385856",
-        "progress": 1,
-        "state": "success",
-        "stage": "build",
-        "message": "2026-6-9 15:00:31 build success in 45 s!",
-        "detailMessage": "// ---- build task wechatgame：onAfterBundleBuildTask ----\r",
-        "options": {
-          "name": "zllb",
-          "server": "",
-          "engineModulesConfigKey": "defaultConfig",
-          "platform": "wechatgame",
-          "buildPath": "project://build",
-          "debug": false,
-          "buildMode": "normal",
-          "mangleProperties": false,
-          "md5Cache": false,
-          "skipCompressTexture": false,
-          "sourceMaps": false,
-          "overwriteProjectSettings": {
-            "macroConfig": {
-              "cleanupImageCache": "on"
-            },
-            "includeModules": {
-              "physics": "inherit-project-setting",
-              "physics-2d": "inherit-project-setting",
-              "gfx-webgl2": "off"
-            }
-          },
-          "nativeCodeBundleMode": "wasm",
-          "polyfills": {
-            "asyncFunctions": false
-          },
-          "experimentalEraseModules": false,
-          "startSceneAssetBundle": false,
-          "bundleConfigs": [],
-          "inlineEnum": true,
-          "useBuiltinServer": false,
-          "md5CacheOptions": {
-            "excludes": [],
-            "includes": [],
-            "replaceOnly": [],
-            "handleTemplateMd5Link": true
-          },
-          "mainBundleIsRemote": false,
-          "mainBundleCompressionType": "merge_dep",
-          "useSplashScreen": true,
-          "bundleCommonChunk": false,
-          "packAutoAtlas": true,
-          "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
-          "outputName": "wechatgame-zllb",
-          "taskName": "wechatgame-002",
-          "scenes": [
-            {
-              "url": "db://assets/scene.scene",
-              "uuid": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb"
-            }
-          ],
-          "wasmCompressionMode": false,
-          "binGroupConfig": {
-            "threshold": 16,
-            "enable": false
-          },
-          "packages": {},
-          "__version__": "1.3.9",
-          "logDest": "project://temp/builder/log/wechatgame2026-6-9 14-59.log"
-        },
-        "time": "2026-6-9 14:59:45",
-        "dirty": false
-      },
-      "1781056826248": {
-        "type": "build",
-        "id": "1781056826248",
-        "progress": 1,
-        "state": "success",
-        "stage": "build",
-        "message": "2026-6-10 10:01:23 build success in 56 s!",
+        "message": "2026-6-26 15:03:10 build success in 47 s!",
         "detailMessage": "// ---- build task wechatgame：onAfterBuild ----\r",
         "options": {
           "name": "zllb",
@@ -213,7 +71,7 @@
           "packAutoAtlas": true,
           "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
           "outputName": "wechatgame-zllb",
-          "taskName": "wechatgame-002",
+          "taskName": "wechatgame",
           "scenes": [
             {
               "url": "db://assets/scene.scene",
@@ -227,19 +85,19 @@
           },
           "packages": {},
           "__version__": "1.3.9",
-          "logDest": "project://temp/builder/log/wechatgame2026-6-10 10-00.log"
+          "logDest": "project://temp/builder/log/wechatgame2026-6-26 15-02.log"
         },
-        "time": "2026-6-10 10:00:26",
+        "time": "2026-6-26 15:02:22",
         "dirty": false
       },
-      "1781142397799": {
+      "1782459052259": {
         "type": "build",
-        "id": "1781142397799",
+        "id": "1782459052259",
         "progress": 1,
         "state": "success",
         "stage": "build",
-        "message": "2026-6-11 09:47:30 build success in 52 s!",
-        "detailMessage": "// ---- build task cocos-service：onAfterBuild ----\r",
+        "message": "2026-6-26 15:31:40 build success in 48 s!",
+        "detailMessage": "build task(wechatgame) in 48448!\r",
         "options": {
           "name": "zllb",
           "server": "",
@@ -284,7 +142,7 @@
           "packAutoAtlas": true,
           "startScene": "b9268875-a7b8-4a95-aeeb-653b6ad7e2fb",
           "outputName": "wechatgame-zllb",
-          "taskName": "wechatgame-002",
+          "taskName": "wechatgame",
           "scenes": [
             {
               "url": "db://assets/scene.scene",
@@ -298,9 +156,9 @@
           },
           "packages": {},
           "__version__": "1.3.9",
-          "logDest": "project://temp/builder/log/wechatgame2026-6-11 09-46.log"
+          "logDest": "project://temp/builder/log/wechatgame2026-6-26 15-30.log"
         },
-        "time": "2026-6-11 09:46:37",
+        "time": "2026-6-26 15:30:52",
         "dirty": false
       }
     }

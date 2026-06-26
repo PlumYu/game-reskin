@@ -11,16 +11,18 @@ import {
 
 const { ccclass } = _decorator;
 
-const SETTING_PANEL_BG = new Color(255, 247, 233, 255);
-const SETTING_PANEL_LINE = new Color(227, 182, 118, 225);
-const SETTING_PANEL_SHADOW = new Color(118, 77, 31, 44);
-const SETTING_ROW_BG = new Color(255, 252, 245, 240);
-const SETTING_ROW_LINE = new Color(233, 201, 159, 188);
-const SETTING_TEXT = new Color(118, 76, 42, 255);
-const SETTING_MUTED = new Color(160, 118, 74, 255);
-const SETTING_TOGGLE_ON = new Color(241, 152, 67, 255);
-const SETTING_TOGGLE_OFF = new Color(216, 198, 173, 255);
-const SETTING_ICON_BG = new Color(255, 238, 208, 255);
+const SETTING_PANEL_BG = new Color(255, 242, 216, 255);
+const SETTING_PANEL_LINE = new Color(249, 185, 80, 255);
+const SETTING_PANEL_SHADOW = new Color(96, 38, 22, 68);
+const SETTING_HEADER_RED = new Color(185, 54, 38, 255);
+const SETTING_HEADER_GOLD = new Color(255, 214, 123, 255);
+const SETTING_ROW_BG = new Color(255, 250, 235, 248);
+const SETTING_ROW_LINE = new Color(236, 176, 92, 210);
+const SETTING_TEXT = new Color(124, 55, 33, 255);
+const SETTING_MUTED = new Color(158, 104, 65, 255);
+const SETTING_TOGGLE_ON = new Color(220, 70, 43, 255);
+const SETTING_TOGGLE_OFF = new Color(202, 184, 158, 255);
+const SETTING_ICON_BG = new Color(255, 223, 163, 255);
 
 @ccclass('SettingPanel')
 export default class SettingPanel extends Component {
@@ -75,12 +77,23 @@ export default class SettingPanel extends Component {
         cardG.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 30);
         cardG.fill();
         cardG.strokeColor = SETTING_PANEL_LINE;
-        cardG.lineWidth = 3;
+        cardG.lineWidth = 5;
         cardG.roundRect(-cardW / 2 + 1, -cardH / 2 + 1, cardW - 2, cardH - 2, 29);
         cardG.stroke();
+        cardG.fillColor = SETTING_HEADER_RED;
+        cardG.roundRect(-cardW / 2 + 22, cardH / 2 - 92, cardW - 44, 70, 24);
+        cardG.fill();
+        cardG.strokeColor = SETTING_HEADER_GOLD;
+        cardG.lineWidth = 3;
+        cardG.roundRect(-cardW / 2 + 28, cardH / 2 - 86, cardW - 56, 58, 20);
+        cardG.stroke();
+        cardG.fillColor = new Color(255, 216, 129, 120);
+        cardG.circle(-cardW / 2 + 54, cardH / 2 - 56, 7);
+        cardG.circle(cardW / 2 - 54, cardH / 2 - 56, 7);
+        cardG.fill();
 
         // 标题
-        const title = createLabel('title', card, THEME_GAMEPLAY_COPY.settingsTitle, 32, SETTING_TEXT, true);
+        const title = createLabel('title', card, THEME_GAMEPLAY_COPY.settingsTitle, 32, SETTING_HEADER_GOLD, true);
         title.node.setPosition(0, cardH / 2 - 54, 0);
 
         // 背景音乐 toggle
@@ -106,9 +119,16 @@ export default class SettingPanel extends Component {
             const backH = 56;
             backUt.setContentSize(new Size(backW, backH));
             const backG = backNode.addComponent(Graphics);
-            backG.fillColor = new Color(236, 129, 72, 245);
+            backG.fillColor = new Color(126, 50, 28, 74);
+            backG.roundRect(-backW / 2 + 3, -backH / 2 - 5, backW - 6, backH, 19);
+            backG.fill();
+            backG.fillColor = SETTING_TOGGLE_ON;
             backG.roundRect(-backW / 2, -backH / 2, backW, backH, 18);
             backG.fill();
+            backG.strokeColor = SETTING_HEADER_GOLD;
+            backG.lineWidth = 2;
+            backG.roundRect(-backW / 2 + 2, -backH / 2 + 2, backW - 4, backH - 4, 16);
+            backG.stroke();
             createLabel('backLabel', backNode, '退出本局', 22, COLOR_WHITE, true);
             this.backBtn = backNode;
         }
@@ -120,11 +140,14 @@ export default class SettingPanel extends Component {
         const closeUt = closeNode.getComponent(UITransform)!;
         closeUt.setContentSize(new Size(64, 64));
         const closeG = closeNode.addComponent(Graphics);
-        closeG.fillColor = new Color(244, 153, 73, 255);
+        closeG.fillColor = SETTING_PANEL_SHADOW;
+        closeG.circle(2, -4, 32);
+        closeG.fill();
+        closeG.fillColor = SETTING_HEADER_RED;
         closeG.circle(0, 0, 32);
         closeG.fill();
-        closeG.strokeColor = new Color(255, 242, 221, 255);
-        closeG.lineWidth = 3;
+        closeG.strokeColor = SETTING_HEADER_GOLD;
+        closeG.lineWidth = 4;
         closeG.circle(0, 0, 29);
         closeG.stroke();
         // X 线条
@@ -146,12 +169,15 @@ export default class SettingPanel extends Component {
         row.getComponent(UITransform)!.setContentSize(new Size(308, 78));
 
         const rowG = row.addComponent(Graphics);
+        rowG.fillColor = new Color(130, 60, 31, 34);
+        rowG.roundRect(-151, -43, 302, 78, 24);
+        rowG.fill();
         rowG.fillColor = SETTING_ROW_BG;
         rowG.roundRect(-154, -39, 308, 78, 24);
         rowG.fill();
         rowG.strokeColor = SETTING_ROW_LINE;
-        rowG.lineWidth = 1;
-        rowG.roundRect(-154, -39, 308, 78, 24);
+        rowG.lineWidth = 2;
+        rowG.roundRect(-153, -38, 306, 76, 23);
         rowG.stroke();
 
         this.createSettingIcon(row, type);
@@ -172,6 +198,10 @@ export default class SettingPanel extends Component {
         trackG.fillColor = trackColor;
         trackG.roundRect(-trackW / 2, -trackH / 2, trackW, trackH, trackH / 2);
         trackG.fill();
+        trackG.strokeColor = initialState ? SETTING_HEADER_GOLD : new Color(246, 231, 207, 255);
+        trackG.lineWidth = 2;
+        trackG.roundRect(-trackW / 2 + 1, -trackH / 2 + 1, trackW - 2, trackH - 2, trackH / 2 - 1);
+        trackG.stroke();
 
         // toggle 圆点
         const dot = createNode('dot', row);
@@ -180,6 +210,9 @@ export default class SettingPanel extends Component {
         const dotG = dot.addComponent(Graphics);
         dotG.fillColor = COLOR_WHITE;
         dotG.circle(0, 0, 13);
+        dotG.fill();
+        dotG.fillColor = new Color(255, 226, 151, 255);
+        dotG.circle(0, 0, 6);
         dotG.fill();
 
         // 状态文字
@@ -198,6 +231,10 @@ export default class SettingPanel extends Component {
         g.fillColor = SETTING_ICON_BG;
         g.circle(0, 0, 24);
         g.fill();
+        g.strokeColor = new Color(203, 69, 42, 255);
+        g.lineWidth = 2;
+        g.circle(0, 0, 22);
+        g.stroke();
 
         g.strokeColor = SETTING_TOGGLE_ON;
         g.lineWidth = 4;
@@ -333,6 +370,10 @@ export default class SettingPanel extends Component {
         trackG.fillColor = enabled ? SETTING_TOGGLE_ON : SETTING_TOGGLE_OFF;
         trackG.roundRect(-trackW / 2, -trackH / 2, trackW, trackH, trackH / 2);
         trackG.fill();
+        trackG.strokeColor = enabled ? SETTING_HEADER_GOLD : new Color(246, 231, 207, 255);
+        trackG.lineWidth = 2;
+        trackG.roundRect(-trackW / 2 + 1, -trackH / 2 + 1, trackW - 2, trackH - 2, trackH / 2 - 1);
+        trackG.stroke();
 
         const targetX = enabled ? 74 : 38;
         tween(dot).to(0.15, { position: v3(targetX, 0, 0) }).start();
@@ -377,14 +418,18 @@ export default class SettingPanel extends Component {
         const cardH = 560;
         card.getComponent(UITransform)!.setContentSize(new Size(cardW, cardH));
         const cardG = card.addComponent(Graphics);
-        cardG.fillColor = new Color(130, 85, 42, 34);
+        cardG.fillColor = SETTING_PANEL_SHADOW;
         cardG.roundRect(-cardW / 2 + 8, -cardH / 2 - 10, cardW - 16, cardH, 44);
         cardG.fill();
         cardG.fillColor = SETTING_PANEL_BG;
         cardG.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 44);
         cardG.fill();
+        cardG.strokeColor = SETTING_PANEL_LINE;
+        cardG.lineWidth = 5;
+        cardG.roundRect(-cardW / 2 + 2, -cardH / 2 + 2, cardW - 4, cardH - 4, 42);
+        cardG.stroke();
 
-        const title = createLabel('SurvivalExitTitle', card, '离开本局？', 42, SETTING_TEXT, true);
+        const title = createLabel('SurvivalExitTitle', card, '离开本局？', 42, SETTING_TOGGLE_ON, true);
         title.node.setPosition(0, cardH / 2 - 76, 0);
 
         const messageBox = createNode('SurvivalExitMessageBox', card);
@@ -393,9 +438,13 @@ export default class SettingPanel extends Component {
         messageBox.setPosition(0, 62, 0);
         messageBox.getComponent(UITransform)!.setContentSize(new Size(messageW, messageH));
         const messageG = messageBox.addComponent(Graphics);
-        messageG.fillColor = new Color(255, 240, 218, 255);
+        messageG.fillColor = SETTING_ROW_BG;
         messageG.roundRect(-messageW / 2, -messageH / 2, messageW, messageH, 28);
         messageG.fill();
+        messageG.strokeColor = SETTING_ROW_LINE;
+        messageG.lineWidth = 2;
+        messageG.roundRect(-messageW / 2 + 2, -messageH / 2 + 2, messageW - 4, messageH - 4, 26);
+        messageG.stroke();
 
         const question = createLabel('SurvivalExitQuestion', messageBox, '确定先离开这局挑战吗？', 28, SETTING_TEXT, true);
         question.node.getComponent(UITransform)!.setContentSize(new Size(messageW - 50, 44));
@@ -412,12 +461,16 @@ export default class SettingPanel extends Component {
         const settleH = 76;
         settleBtn.getComponent(UITransform)!.setContentSize(new Size(settleW, settleH));
         const settleG = settleBtn.addComponent(Graphics);
-        settleG.fillColor = new Color(173, 109, 51, 62);
+        settleG.fillColor = SETTING_PANEL_SHADOW;
         settleG.roundRect(-settleW / 2 + 3, -settleH / 2 - 6, settleW - 6, settleH, 30);
         settleG.fill();
-        settleG.fillColor = new Color(237, 141, 64, 255);
+        settleG.fillColor = SETTING_TOGGLE_ON;
         settleG.roundRect(-settleW / 2, -settleH / 2, settleW, settleH, 30);
         settleG.fill();
+        settleG.strokeColor = SETTING_HEADER_GOLD;
+        settleG.lineWidth = 3;
+        settleG.roundRect(-settleW / 2 + 3, -settleH / 2 + 3, settleW - 6, settleH - 6, 27);
+        settleG.stroke();
         createLabel('SurvivalExitSettleLabel', settleBtn, '结算', 32, COLOR_WHITE, true);
         addButtonFeedback(settleBtn);
         settleBtn.on(Node.EventType.TOUCH_END, this.onConfirmSurvivalExit, this);
@@ -426,10 +479,10 @@ export default class SettingPanel extends Component {
         closeNode.setPosition(0, -330, 0);
         closeNode.getComponent(UITransform)!.setContentSize(new Size(72, 72));
         const closeG = closeNode.addComponent(Graphics);
-        closeG.fillColor = new Color(123, 85, 50, 188);
+        closeG.fillColor = SETTING_HEADER_RED;
         closeG.circle(0, 0, 34);
         closeG.fill();
-        closeG.strokeColor = new Color(255, 255, 255, 245);
+        closeG.strokeColor = SETTING_HEADER_GOLD;
         closeG.lineWidth = 5;
         closeG.circle(0, 0, 31);
         closeG.stroke();

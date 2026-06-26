@@ -717,8 +717,8 @@ export function installK4bM04(target: any): void {
             labelNode.setPosition(x, 0, labelNode.position.z);
             labelNode.getComponent(CcUITransform)?.setContentSize(width - 18, 82);
             const longestLine = label.string.split('\n').reduce((max: number, line: string) => Math.max(max, line.length), 0);
-            label.fontSize = longestLine >= 6 ? 24 : 27;
-            label.lineHeight = 32;
+            label.fontSize = longestLine >= 6 ? 22 : 24;
+            label.lineHeight = 29;
             label.overflow = Label.Overflow.SHRINK;
             label.enableWrapText = false;
             label.color = textColor;
@@ -852,14 +852,14 @@ export function installK4bM04(target: any): void {
         burstRoot.setSiblingIndex(heartNode.getSiblingIndex() + 1);
 
         const pieces = [
-            { x: -28, y: 22, r: -42, s: 15, c: new Color(255, 71, 92, 255), d: 0 },
-            { x: -20, y: -24, r: -95, s: 12, c: new Color(218, 34, 62, 255), d: 0.02 },
-            { x: 0, y: 30, r: 28, s: 10, c: new Color(255, 126, 145, 255), d: 0.01 },
-            { x: 22, y: 20, r: 64, s: 14, c: new Color(255, 72, 96, 255), d: 0.03 },
-            { x: 28, y: -18, r: 116, s: 11, c: new Color(190, 28, 56, 255), d: 0.04 },
-            { x: -7, y: -32, r: 176, s: 13, c: new Color(255, 92, 112, 255), d: 0.02 },
-            { x: -36, y: 0, r: -135, s: 8, c: new Color(255, 184, 190, 255), d: 0.05 },
-            { x: 36, y: 2, r: 142, s: 8, c: new Color(255, 184, 190, 255), d: 0.05 }
+            { x: -28, y: 22, r: -42, s: 15, c: new Color(255, 119, 34, 255), d: 0 },
+            { x: -20, y: -24, r: -95, s: 12, c: new Color(178, 42, 9, 255), d: 0.02 },
+            { x: 0, y: 30, r: 28, s: 10, c: new Color(255, 192, 72, 255), d: 0.01 },
+            { x: 22, y: 20, r: 64, s: 14, c: new Color(245, 76, 18, 255), d: 0.03 },
+            { x: 28, y: -18, r: 116, s: 11, c: new Color(130, 33, 8, 255), d: 0.04 },
+            { x: -7, y: -32, r: 176, s: 13, c: new Color(255, 151, 43, 255), d: 0.02 },
+            { x: -36, y: 0, r: -135, s: 8, c: new Color(255, 228, 139, 255), d: 0.05 },
+            { x: 36, y: 2, r: 142, s: 8, c: new Color(255, 228, 139, 255), d: 0.05 }
         ];
 
         for (let i = 0; i < pieces.length; i++) {

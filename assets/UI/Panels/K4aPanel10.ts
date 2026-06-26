@@ -5,11 +5,7 @@ import type { RankItem, RankResult } from '../../Core/K4cC11';
 import { THEME_GAMEPLAY_COPY } from '../../Core/K4cC14';
 import {
     addButtonFeedback,
-    COLOR_AD_BLUE,
     COLOR_DESC_GRAY,
-    COLOR_DIVIDER,
-    COLOR_GOLD,
-    COLOR_TITLE_NAVY,
     COLOR_WHITE,
     createFullScreenOverlay,
     createLabel,
@@ -26,16 +22,19 @@ export const RANK_SURVIVAL = 4;
 
 type RankType = typeof RANK_LEVEL | typeof RANK_SURVIVAL;
 
-const PANEL_BG = new Color(255, 248, 236, 255);
-const ROW_BG = new Color(255, 253, 247, 240);
-const SELF_ROW_BG = new Color(255, 235, 198, 255);
-const MUTED_BLUE = new Color(154, 118, 82, 255);
-const PANEL_TEXT = new Color(133, 86, 47, 255);
-const PANEL_ACCENT = new Color(237, 147, 48, 255);
-const PANEL_ACCENT_SOFT = new Color(255, 239, 212, 255);
-const PANEL_DIVIDER = new Color(235, 206, 166, 255);
-const PANEL_PAGE_MUTED = new Color(170, 133, 93, 255);
-const PANEL_CLOSE_BG = new Color(255, 239, 214, 255);
+const PANEL_BG = new Color(255, 242, 216, 255);
+const PANEL_HEADER = new Color(185, 54, 38, 255);
+const PANEL_HEADER_DARK = new Color(126, 47, 28, 255);
+const PANEL_GOLD = new Color(255, 214, 123, 255);
+const ROW_BG = new Color(255, 250, 235, 248);
+const SELF_ROW_BG = new Color(255, 229, 178, 255);
+const MUTED_BLUE = new Color(154, 104, 66, 255);
+const PANEL_TEXT = new Color(124, 55, 33, 255);
+const PANEL_ACCENT = new Color(220, 70, 43, 255);
+const PANEL_ACCENT_SOFT = new Color(255, 226, 167, 255);
+const PANEL_DIVIDER = new Color(236, 176, 92, 210);
+const PANEL_PAGE_MUTED = new Color(170, 129, 88, 255);
+const PANEL_CLOSE_BG = new Color(255, 229, 178, 255);
 
 function submitRankScores(onComplete?: () => void): void {
     const scores = [
@@ -80,6 +79,29 @@ function drawLine(parent: Node, name: string, width: number, y: number): void {
     const g = line.addComponent(Graphics);
     g.fillColor = PANEL_DIVIDER;
     g.rect(-width / 2, -1, width, 2);
+    g.fill();
+}
+
+function drawPanelTrim(parent: Node, width: number, height: number): void {
+    const trim = createNode('rankPanelTrim', parent);
+    trim.getComponent(UITransform)!.setContentSize(new Size(width, height));
+    const g = trim.addComponent(Graphics);
+    g.strokeColor = PANEL_GOLD;
+    g.lineWidth = 5;
+    g.roundRect(-width / 2 + 3, -height / 2 + 3, width - 6, height - 6, 26);
+    g.stroke();
+
+    g.fillColor = PANEL_HEADER;
+    g.roundRect(-width / 2 + 28, height / 2 - 94, width - 56, 70, 24);
+    g.fill();
+    g.strokeColor = PANEL_GOLD;
+    g.lineWidth = 3;
+    g.roundRect(-width / 2 + 36, height / 2 - 87, width - 72, 56, 20);
+    g.stroke();
+
+    g.fillColor = new Color(255, 226, 151, 135);
+    g.circle(-width / 2 + 64, height / 2 - 58, 7);
+    g.circle(width / 2 - 64, height / 2 - 58, 7);
     g.fill();
 }
 
@@ -134,12 +156,13 @@ export default class RankPanel extends Component {
         this.rowWidth = this.cardWidth - 80;
         const card = createRoundedCard('card', overlay, this.cardWidth, cardHeight, PANEL_BG, 28, 4, 35);
         card.setPosition(0, 0, 0);
+        drawPanelTrim(card, this.cardWidth, cardHeight);
 
-        this.titleLabel = createLabel('title', card, rankTypeTitle(this.currentType), 38, PANEL_TEXT, true);
+        this.titleLabel = createLabel('title', card, rankTypeTitle(this.currentType), 38, PANEL_GOLD, true);
         this.titleLabel.node.setPosition(0, cardHeight / 2 - 58, 0);
         this.titleLabel.node.getComponent(UITransform)!.setContentSize(new Size(this.cardWidth - 120, 54));
 
-        const closeButton = createRoundedButton('close', card, 'X', 58, 58, PANEL_CLOSE_BG, PANEL_TEXT, 30, 29);
+        const closeButton = createRoundedButton('close', card, 'X', 58, 58, PANEL_HEADER_DARK, PANEL_GOLD, 30, 29);
         closeButton.node.setPosition(this.cardWidth / 2 - 58, cardHeight / 2 - 58, 0);
         closeButton.node.on(Node.EventType.TOUCH_END, () => {
             GameApp.uiManager?.close(UIID.RankPanel);
@@ -158,6 +181,18 @@ export default class RankPanel extends Component {
         survivalTab.node.on(Node.EventType.TOUCH_END, () => this.switchType(RANK_SURVIVAL));
 
         drawLine(card, 'divider', this.rowWidth, cardHeight / 2 - 162);
+
+        const myRankBg = createNode('myRankBg', card);
+        myRankBg.setPosition(0, cardHeight / 2 - 198, 0);
+        myRankBg.getComponent(UITransform)!.setContentSize(new Size(this.rowWidth, 50));
+        const myRankG = myRankBg.addComponent(Graphics);
+        myRankG.fillColor = new Color(255, 249, 234, 232);
+        myRankG.roundRect(-this.rowWidth / 2, -25, this.rowWidth, 50, 18);
+        myRankG.fill();
+        myRankG.strokeColor = PANEL_DIVIDER;
+        myRankG.lineWidth = 2;
+        myRankG.roundRect(-this.rowWidth / 2 + 2, -23, this.rowWidth - 4, 46, 16);
+        myRankG.stroke();
 
         this.myRankLabel = createLabel('myRank', card, '我的排名：加载中', 24, PANEL_TEXT, true);
         this.myRankLabel.node.setPosition(0, cardHeight / 2 - 198, 0);
@@ -215,9 +250,16 @@ export default class RankPanel extends Component {
 
     private paintTab(graphics: Graphics, active: boolean): void {
         graphics.clear();
+        graphics.fillColor = active ? new Color(95, 35, 22, 72) : new Color(124, 55, 33, 26);
+        graphics.roundRect(-91, -32, 182, 58, 24);
+        graphics.fill();
         graphics.fillColor = active ? PANEL_ACCENT : PANEL_ACCENT_SOFT;
         graphics.roundRect(-95, -29, 190, 58, 24);
         graphics.fill();
+        graphics.strokeColor = active ? PANEL_GOLD : PANEL_DIVIDER;
+        graphics.lineWidth = active ? 3 : 2;
+        graphics.roundRect(-92, -26, 184, 52, 21);
+        graphics.stroke();
     }
 
     private loadRank(): void {
@@ -305,12 +347,19 @@ export default class RankPanel extends Component {
             48,
             item.isMe ? SELF_ROW_BG : ROW_BG,
             12,
-            1,
+            2,
             item.isMe ? 20 : 8,
         );
         row.setPosition(0, y, 0);
+        const trimNode = createNode('rowTrim', row);
+        trimNode.getComponent(UITransform)!.setContentSize(new Size(this.rowWidth, 48));
+        const trim = trimNode.addComponent(Graphics);
+        trim.strokeColor = item.isMe ? PANEL_ACCENT : PANEL_DIVIDER;
+        trim.lineWidth = item.isMe ? 2 : 1;
+        trim.roundRect(-this.rowWidth / 2 + 1, -23, this.rowWidth - 2, 46, 11);
+        trim.stroke();
 
-        const rank = createLabel('rank', row, String(item.rank || index + 1), 22, item.rank <= 3 ? COLOR_GOLD : COLOR_DESC_GRAY, true);
+        const rank = createLabel('rank', row, String(item.rank || index + 1), 22, item.rank <= 3 ? PANEL_ACCENT : COLOR_DESC_GRAY, true);
         rank.node.setPosition(-this.rowWidth / 2 + 46, 0, 0);
         rank.node.getComponent(UITransform)!.setContentSize(new Size(58, 40));
 
@@ -319,7 +368,7 @@ export default class RankPanel extends Component {
         name.node.getComponent(UITransform)!.setContentSize(new Size(this.rowWidth - 230, 40));
         name.horizontalAlign = Label.HorizontalAlign.LEFT;
 
-        const score = createLabel('score', row, formatScore(this.currentType, item.score), 22, PANEL_ACCENT, true);
+        const score = createLabel('score', row, formatScore(this.currentType, item.score), 22, PANEL_HEADER, true);
         score.node.setPosition(this.rowWidth / 2 - 78, 0, 0);
         score.node.getComponent(UITransform)!.setContentSize(new Size(130, 40));
     }

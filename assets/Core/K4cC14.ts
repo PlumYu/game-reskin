@@ -57,9 +57,9 @@ export const THEME_RULE_CARD_TEXTS = {
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {
-    leftAny: ['每种物品', '每个藏身处'],
+    leftAny: ['每种物品', '每个藏身处', '每种食材'],
     middleAll: ['每行', '每列'],
-    rightAny: ['不能相邻', '不相邻'],
+    rightAny: ['不能相邻', '不相邻', '目标食材之间'],
 } as const;
 
 export const THEME_GUIDE_TIPS: readonly string[] = [
