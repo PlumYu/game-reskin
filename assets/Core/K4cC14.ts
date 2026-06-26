@@ -53,13 +53,13 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 export const THEME_RULE_CARD_TEXTS = {
     left: '每种工牌\n藏1个目标',
     middle: '每行每列\n各1个',
-    right: '目标之间\n不相邻',
+    right: '工牌隔开\n不相邻',
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {
-    leftAny: ['每种物品', '每个藏身处'],
+    leftAny: ['每种物品', '每个藏身处', '每种工牌'],
     middleAll: ['每行', '每列'],
-    rightAny: ['不能相邻', '不相邻'],
+    rightAny: ['不能相邻', '不相邻', '目标工牌之间', '工牌隔开'],
 } as const;
 
 export const THEME_GUIDE_TIPS: readonly string[] = [

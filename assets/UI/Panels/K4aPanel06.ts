@@ -11,16 +11,16 @@ import {
 
 const { ccclass } = _decorator;
 
-const SETTING_PANEL_BG = new Color(255, 247, 233, 255);
-const SETTING_PANEL_LINE = new Color(227, 182, 118, 225);
-const SETTING_PANEL_SHADOW = new Color(118, 77, 31, 44);
-const SETTING_ROW_BG = new Color(255, 252, 245, 240);
-const SETTING_ROW_LINE = new Color(233, 201, 159, 188);
-const SETTING_TEXT = new Color(118, 76, 42, 255);
-const SETTING_MUTED = new Color(160, 118, 74, 255);
-const SETTING_TOGGLE_ON = new Color(241, 152, 67, 255);
-const SETTING_TOGGLE_OFF = new Color(216, 198, 173, 255);
-const SETTING_ICON_BG = new Color(255, 238, 208, 255);
+const SETTING_PANEL_BG = new Color(235, 248, 255, 255);
+const SETTING_PANEL_LINE = new Color(45, 132, 205, 230);
+const SETTING_PANEL_SHADOW = new Color(24, 74, 112, 54);
+const SETTING_ROW_BG = new Color(249, 253, 255, 246);
+const SETTING_ROW_LINE = new Color(132, 190, 224, 205);
+const SETTING_TEXT = new Color(32, 86, 126, 255);
+const SETTING_MUTED = new Color(86, 132, 156, 255);
+const SETTING_TOGGLE_ON = new Color(49, 158, 96, 255);
+const SETTING_TOGGLE_OFF = new Color(178, 205, 218, 255);
+const SETTING_ICON_BG = new Color(222, 244, 255, 255);
 
 @ccclass('SettingPanel')
 export default class SettingPanel extends Component {
@@ -106,7 +106,7 @@ export default class SettingPanel extends Component {
             const backH = 56;
             backUt.setContentSize(new Size(backW, backH));
             const backG = backNode.addComponent(Graphics);
-            backG.fillColor = new Color(236, 129, 72, 245);
+            backG.fillColor = new Color(40, 132, 205, 245);
             backG.roundRect(-backW / 2, -backH / 2, backW, backH, 18);
             backG.fill();
             createLabel('backLabel', backNode, '退出本局', 22, COLOR_WHITE, true);
@@ -120,10 +120,10 @@ export default class SettingPanel extends Component {
         const closeUt = closeNode.getComponent(UITransform)!;
         closeUt.setContentSize(new Size(64, 64));
         const closeG = closeNode.addComponent(Graphics);
-        closeG.fillColor = new Color(244, 153, 73, 255);
+        closeG.fillColor = new Color(37, 131, 207, 255);
         closeG.circle(0, 0, 32);
         closeG.fill();
-        closeG.strokeColor = new Color(255, 242, 221, 255);
+        closeG.strokeColor = new Color(232, 248, 255, 255);
         closeG.lineWidth = 3;
         closeG.circle(0, 0, 29);
         closeG.stroke();

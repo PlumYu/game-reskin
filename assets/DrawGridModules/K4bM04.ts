@@ -664,7 +664,7 @@ export function installK4bM04(target: any): void {
         const sideColumnWidth = RULE_SIDE_COLUMN_WIDTH;
         const middleColumnWidth = RULE_MIDDLE_COLUMN_WIDTH;
         const dividerHalfHeight = 48;
-        const textColor = new Color(56, 62, 74, 238);
+        const textColor = new Color(32, 86, 126, 245);
         const parent = this.ruleBoxNode;
         const ruleBoxState = parent as Node & { __ruleBoxBasePos?: Vec3 };
         if (!ruleBoxState.__ruleBoxBasePos) {
@@ -695,10 +695,10 @@ export function installK4bM04(target: any): void {
         bg.setPosition(0, 0, 0);
         const bgGraphics = bg.getComponent(Graphics) || bg.addComponent(Graphics);
         bgGraphics.clear();
-        bgGraphics.fillColor = new Color(255, 255, 255, 252);
+        bgGraphics.fillColor = new Color(242, 250, 255, 252);
         bgGraphics.roundRect(-boxWidth / 2, -boxHeight / 2, boxWidth, boxHeight, 48);
         bgGraphics.fill();
-        bgGraphics.strokeColor = new Color(220, 226, 236, 210);
+        bgGraphics.strokeColor = new Color(105, 180, 218, 220);
         bgGraphics.lineWidth = 2;
         bgGraphics.roundRect(-boxWidth / 2 + 1, -boxHeight / 2 + 1, boxWidth - 2, boxHeight - 2, 47);
         bgGraphics.stroke();
@@ -715,10 +715,10 @@ export function installK4bM04(target: any): void {
             const labelNode = label.node;
             labelNode.setSiblingIndex(parent.children.length - 1);
             labelNode.setPosition(x, 0, labelNode.position.z);
-            labelNode.getComponent(CcUITransform)?.setContentSize(width - 18, 82);
+            labelNode.getComponent(CcUITransform)?.setContentSize(width - 8, 92);
             const longestLine = label.string.split('\n').reduce((max: number, line: string) => Math.max(max, line.length), 0);
-            label.fontSize = longestLine >= 6 ? 24 : 27;
-            label.lineHeight = 32;
+            label.fontSize = longestLine >= 6 ? 22 : 24;
+            label.lineHeight = 29;
             label.overflow = Label.Overflow.SHRINK;
             label.enableWrapText = false;
             label.color = textColor;

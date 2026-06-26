@@ -12,7 +12,6 @@ const BOOTSTRAP_ASSET_PATHS = new Set<string>([
     'images/hud_setting',
     'images/hud_coin',
     'images/menu_level_button',
-    'images/背景图',
     'characters/cat_menu_idle_static',
     'guide/guide_finger',
     'configs/main/001',

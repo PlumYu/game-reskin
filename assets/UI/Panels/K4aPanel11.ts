@@ -22,17 +22,17 @@ const PANEL_WIDTH = 600;
 const PANEL_HEIGHT = 760;
 const STAT_WIDTH = 252;
 const STAT_HEIGHT = 86;
-const TEXT_DARK = new Color(112, 78, 48, 255);
-const TEXT_MUTED = new Color(160, 118, 80, 255);
-const CARD_LINE = new Color(232, 199, 154, 255);
-const PANEL_BG = new Color(255, 249, 240, 252);
-const WIN_SOFT = new Color(255, 236, 192, 255);
-const FAIL_SOFT = new Color(255, 225, 214, 255);
-const BUTTON_PRIMARY = new Color(241, 156, 72, 255);
-const BUTTON_SECONDARY = new Color(207, 118, 94, 255);
-const BUTTON_PALE = new Color(255, 241, 221, 255);
-const TITLE_WIN = new Color(220, 145, 47, 255);
-const TITLE_FAIL = new Color(219, 103, 77, 255);
+const TEXT_DARK = new Color(32, 86, 126, 255);
+const TEXT_MUTED = new Color(82, 132, 158, 255);
+const CARD_LINE = new Color(132, 190, 224, 255);
+const PANEL_BG = new Color(235, 248, 255, 252);
+const WIN_SOFT = new Color(218, 244, 232, 255);
+const FAIL_SOFT = new Color(229, 240, 250, 255);
+const BUTTON_PRIMARY = new Color(38, 132, 205, 255);
+const BUTTON_SECONDARY = new Color(49, 158, 96, 255);
+const BUTTON_PALE = new Color(218, 244, 255, 255);
+const TITLE_WIN = new Color(47, 154, 92, 255);
+const TITLE_FAIL = new Color(38, 132, 205, 255);
 
 @ccclass('DailyChallengeOverPanel')
 export default class DailyChallengeOverPanel extends Component {
@@ -130,7 +130,7 @@ export default class DailyChallengeOverPanel extends Component {
         friendBtn.node.setPosition(0, btnY, 0);
         btnY += btnGap;
 
-        const menuBtn = createRoundedButton('menuLink', btnArea, '返回主页', 260, 50, BUTTON_PALE, new Color(136, 101, 66, 255), 18, 20);
+        const menuBtn = createRoundedButton('menuLink', btnArea, '返回主页', 260, 50, BUTTON_PALE, new Color(32, 86, 126, 255), 18, 20);
         menuBtn.node.setPosition(0, btnY + 4, 0);
 
         titleArea.setSiblingIndex(card.children.length - 1);

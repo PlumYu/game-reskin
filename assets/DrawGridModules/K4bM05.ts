@@ -245,10 +245,10 @@ export function installK4bM05(target: any): void {
         this.toolbarContainer = container;
 
         const tools: { name: string; cost: number; size: number; iconSize: number; handler: () => void; spritePath: string }[] = [
-            { name: '清除', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolClear.bind(this), spritePath: 'images/cat_clear_marks_button' },
+            { name: '清记录', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolClear.bind(this), spritePath: 'images/cat_clear_marks_button' },
             { name: THEME_GAMEPLAY_COPY.targetTool, cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/cat_hint_find_button' },
-            { name: '排除提示', cost: EXCLUDE_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolHint.bind(this), spritePath: 'images/cat_hint_exclude_button' },
-            { name: '坐标', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolCoordinate.bind(this), spritePath: 'images/cat_coordinate_toggle_button' },
+            { name: '排除线索', cost: EXCLUDE_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolHint.bind(this), spritePath: 'images/cat_hint_exclude_button' },
+            { name: '坐标线', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolCoordinate.bind(this), spritePath: 'images/cat_coordinate_toggle_button' },
         ];
 
         const gap = 16;
@@ -277,7 +277,7 @@ export function installK4bM05(target: any): void {
                 sprite.spriteFrame = frame;
             }, 'smooth');
 
-            const lbl = createLabel(`label_${tool.name}`, card, tool.name, tool.size > cardSize ? 18 : 12, new Color(80, 80, 100, 255));
+            const lbl = createLabel(`label_${tool.name}`, card, tool.name, tool.size > cardSize ? 18 : 12, new Color(32, 86, 126, 255));
             lbl.overflow = Label.Overflow.SHRINK;
             lbl.lineHeight = tool.size > cardSize ? 22 : 16;
             lbl.node.getComponent(CcUITransform)?.setContentSize(tool.size - 14, tool.size > cardSize ? 24 : 18);

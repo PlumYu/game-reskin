@@ -998,7 +998,7 @@ export function installK4bM10(target: any): void {
             const ruleTopLocalY = ruleTransform.contentSize.height * (1 - ruleTransform.anchorPoint.y);
             const ruleTopWorld = ruleTransform.convertToWorldSpaceAR(v3(0, ruleTopLocalY, 0));
             const ruleTopInBarParent = barParentTransform.convertToNodeSpaceAR(ruleTopWorld);
-            bar.setPosition(0, ruleTopInBarParent.y + 86, 0);
+            bar.setPosition(0, ruleTopInBarParent.y + 136, 0);
             return;
         }
 

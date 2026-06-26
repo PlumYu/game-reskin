@@ -14,8 +14,8 @@ import {
 
 const { ccclass } = _decorator;
 
-const FAIL_RED = new Color(235, 114, 72, 255);
-const GOLD = new Color(255, 196, 82, 255);
+const FAIL_RED = new Color(38, 132, 205, 255);
+const GOLD = new Color(91, 216, 132, 255);
 const TEXT_SHADOW = new Color(0, 0, 0, 115);
 const REVIVE_BUTTON_WIDTH = 336;
 const REVIVE_BUTTON_HEIGHT = 96;
@@ -138,7 +138,7 @@ export default class FailPanel extends Component {
         chip.setPosition(0, -25, 0);
         chip.getComponent(UITransform)?.setContentSize(new Size(96, 30));
         const g = chip.addComponent(Graphics);
-        g.fillColor = new Color(130, 38, 35, 215);
+        g.fillColor = new Color(20, 80, 128, 220);
         g.roundRect(-48, -15, 96, 30, 15);
         g.fill();
         createLabel('cost', chip, '⚡-15', 22, COLOR_WHITE, true).node.setPosition(0, 0, 0);
@@ -276,10 +276,10 @@ export default class FailPanel extends Component {
         g.fillColor = new Color(0, 0, 0, 68);
         g.circle(size * 0.04, -size * 0.05, size * 0.48);
         g.fill();
-        g.fillColor = new Color(238, 170, 82, 255);
+        g.fillColor = new Color(42, 137, 207, 255);
         g.circle(0, 0, size * 0.47);
         g.fill();
-        g.strokeColor = new Color(255, 247, 233, 255);
+        g.strokeColor = new Color(232, 248, 255, 255);
         g.lineWidth = Math.max(4, size * 0.07);
         g.circle(0, 0, size * 0.43);
         g.stroke();
