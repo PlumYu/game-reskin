@@ -394,7 +394,7 @@ export function installK4bM10(target: any): void {
         }
     },
     formatCountdownSeconds: function (seconds: number): string {
-        return `${Math.max(0, Math.floor(seconds || 0))}s`;
+        return `${Math.max(0, Math.floor(seconds || 0))}秒`;
     },
     setupCountdownLabel: function (): void {
         const canvas = director.getScene()?.getChildByName('Canvas');
@@ -668,7 +668,7 @@ export function installK4bM10(target: any): void {
 
         // 统计行 — 逐行从侧面飞入
         const stats = [
-            { title: '找到猫猫', value: `${GameApp.foundTargetNum}`, unit: '个', delay: 0.45, fromX: -400 },
+            { title: '找到目标', value: `${GameApp.foundTargetNum}`, unit: '个', delay: 0.45, fromX: -400 },
             { title: '通过关数', value: `${GameApp.passLevel}`, unit: '关', delay: 0.60, fromX: 400 },
             { title: '坚持时间', value: this.formatSurvivalTime(GameApp.useTime), unit: '', delay: 0.75, fromX: -400 },
         ];

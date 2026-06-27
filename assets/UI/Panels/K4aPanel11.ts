@@ -11,7 +11,7 @@ import { getAdaptivePanelLayout } from '../../Utils/K4cU02';
 import {
     createNode, createLabel, createFullScreenOverlay,
     createRoundedButton, createRoundedCard,
-    animateNumber, staggerEntrance,
+    animateNumber, staggerEntrance, addVideoAdBadge,
     COLOR_GOLD, COLOR_WHITE, COLOR_BLACK, COLOR_DEEP_NAVY,
     COLOR_TEAL, COLOR_RED, COLOR_AD_BLUE, COLOR_STAMINA,
 } from '../../Utils/K4cU07';
@@ -101,12 +101,12 @@ export default class DailyChallengeOverPanel extends Component {
     private buildFailUI(card: Node): void {
         const totalTargets = 5;
         const remaining = Math.max(0, totalTargets - GameApp.foundTargetNum);
-        const titleArea = this.createTitleArea(card, false, '每日挑战失败', `还差 ${remaining} 只猫猫`);
+        const titleArea = this.createTitleArea(card, false, '每日挑战失败', `还差 ${remaining} 个目标`);
 
         const statsArea = createNode('statsArea', card);
         statsArea.setPosition(0, 52, 0);
-        this.foundValueLabel = this.createStatCard(statsArea, 'found', '找到猫猫', '0', -138, 56, COLOR_RED, TEXT_DARK);
-        this.createStatCard(statsArea, 'remaining', '剩余目标', `${remaining} 只`, 138, 56, COLOR_GOLD, TEXT_DARK);
+        this.foundValueLabel = this.createStatCard(statsArea, 'found', '找到目标', '0', -138, 56, COLOR_RED, TEXT_DARK);
+        this.createStatCard(statsArea, 'remaining', '剩余遥控器', `${remaining} 个`, 138, 56, COLOR_GOLD, TEXT_DARK);
         this.createStatCard(statsArea, 'time', '用时', this.formatTime(GameApp.useTime), -138, -48, COLOR_TEAL, TEXT_DARK);
         this.createStatCard(statsArea, 'revive', '复活机会', `${GameApp.dailyChallengeReviveTime} 次`, 138, -48, COLOR_AD_BLUE, TEXT_DARK);
 
@@ -137,8 +137,15 @@ export default class DailyChallengeOverPanel extends Component {
     }
 
     private createRewardButton(name: string, parent: Node, adText: string, freeText: string, width: number, height: number): { node: Node; label: Label } {
-        const buttonText = RewardService.isRewardAdAvailable() ? `看广告 ${adText}` : freeText;
-        return createRoundedButton(name, parent, buttonText, width, height, BUTTON_PRIMARY, COLOR_WHITE, 22, Math.round(height / 2));
+        const isAd = RewardService.isRewardAdAvailable();
+        const buttonText = isAd ? adText : freeText;
+        const button = createRoundedButton(name, parent, buttonText, width, height, BUTTON_PRIMARY, COLOR_WHITE, 22, Math.round(height / 2));
+        if (isAd) {
+            addVideoAdBadge(button.node, { x: -width / 2 + 50, y: 0, width: 76, height: 42 });
+            button.label.node.getComponent(UITransform)?.setContentSize(new Size(width - 118, height));
+            button.label.node.setPosition(42, 0, 0);
+        }
+        return button;
     }
 
     private createTitleArea(card: Node, isWin: boolean, title: string, subtitle: string): Node {
@@ -321,11 +328,7 @@ export default class DailyChallengeOverPanel extends Component {
 
     private onShareClick(): void {
         SfxManager.instance.playUiClick();
-        GameApp.platform.share((success) => {
-            if (success) {
-                GameApp.tiliManager?.addTili(10);
-            }
-        });
+        GameApp.platform.share(() => {});
     }
 
     private onReviveClick(): void {
@@ -384,11 +387,7 @@ export default class DailyChallengeOverPanel extends Component {
 
     private onFriendClick(): void {
         SfxManager.instance.playUiClick();
-        GameApp.platform.share((success) => {
-            if (success) {
-                GameApp.tiliManager?.addTili(10);
-            }
-        });
+        GameApp.platform.share(() => {});
     }
 
     private onMenuClick(): void {

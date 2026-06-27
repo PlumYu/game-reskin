@@ -5,24 +5,27 @@ import { BlockInputEvents } from 'cc';
 import SfxManager from '../../Core/K4cC13';
 import AssetService from '../../Core/K4cC01';
 import RewardService from '../../Core/K4cC12';
+import { GAME_THEME_PROFILE, THEME_CURRENCY_COPY } from '../../Core/K4cC14';
 import { formatCountdownTime } from '../../Utils/K4cU06';
 import PerfDebug from '../../Utils/K4cU03';
 import { GlobalHudMode } from '../Hud/K4aHud01';
 import { openRankPanel, RANK_LEVEL, RANK_SURVIVAL } from './K4aPanel10';
 import { getAdaptiveLayout, scaleLayout, type AdaptiveLayout } from '../../Utils/K4cU02';
 import {
-    createNode, createLabel, createCircle, getScreenSize, addButtonFeedback,
+    createNode, createLabel, createCircle, getScreenSize, addButtonFeedback, addVideoAdBadge,
     COLOR_WHITE,
     COLOR_AD_BLUE,
 } from '../../Utils/K4cU07';
 
 const { ccclass } = _decorator;
-const SIDEBAR_REVISIT_REWARD_KEY = 'mlddx_sidebar_revisit_reward_date';
+const SIDEBAR_REVISIT_REWARD_KEY = 'bxnny_sidebar_revisit_reward_date';
+const SIDEBAR_REVISIT_REWARD_COINS = 30;
 
 type SidebarRevisitPlatform = {
     checkSidebarScene?: (callback: (available: boolean) => void) => void;
     navigateToSidebar?: (callback?: (success: boolean) => void) => void;
     isFromSidebarScene?: () => boolean;
+    clearSidebarReturnState?: () => void;
 };
 
 @ccclass('MainPanel')
@@ -40,6 +43,7 @@ export default class MainPanel extends Component {
     private rankSurvivalEntry!: Node;
     private sidebarRevisitBtn: Node | null = null;
     private sidebarRevisitLabel: Label | null = null;
+    private sidebarRevisitGuideNode: Node | null = null;
     private menuIdleSprite: Sprite | null = null;
     private menuIdleFrames: SpriteFrame[] = [];
     private menuIdleFrameIndex: number = 0;
@@ -47,7 +51,6 @@ export default class MainPanel extends Component {
     private readonly menuIdleLoadDelay: number = 0.25;
     private readonly homeForegroundLiftY: number = 0;
     private menuIdleSequenceRequested: boolean = false;
-    private survivalEntryLocked: boolean = false;
     onLoad(): void {
         PerfDebug.begin('MainPanel.onLoad');
         AssetService.preloadBundle('remote', 'home onLoad');
@@ -151,7 +154,7 @@ export default class MainPanel extends Component {
         dg.close();
         dg.fill();
 
-        const subtitle = createLabel('subtitle', titleNode, '轻点排除，把猫猫找出来',
+        const subtitle = createLabel('subtitle', titleNode, '轻点排除，把遥控器找出来',
             scaleLayout(27, layout), new Color(149, 95, 47, 230), true);
         subtitle.node.getComponent(UITransform)!.setContentSize(scaleLayout(380, layout), scaleLayout(44, layout));
         subtitle.node.setPosition(0, -scaleLayout(161, layout), 0);
@@ -211,7 +214,7 @@ export default class MainPanel extends Component {
             return;
         }
 
-        const path = 'characters/cat_menu_idle';
+        const path = 'characters/menu_idle';
         this.loadMenuIdleFirstFrame(path);
         if (!this.menuIdleSequenceRequested) {
             this.menuIdleSequenceRequested = true;
@@ -249,7 +252,7 @@ export default class MainPanel extends Component {
 
     private loadMenuIdleFirstFrame(path: string): void {
         PerfDebug.begin('MainPanel.menuIdle first frame', { path });
-        AssetService.loadSpriteFrame('characters/cat_menu_idle_static', frame => {
+        AssetService.loadSpriteFrame('characters/menu_idle_static', frame => {
             PerfDebug.end('MainPanel.menuIdle first frame', { ok: !!frame });
             if (!frame || !this.node || !this.node.isValid || !this.menuIdleSprite || this.menuIdleFrames.length > 0) return;
             this.menuIdleSprite.spriteFrame = frame;
@@ -353,7 +356,7 @@ export default class MainPanel extends Component {
         survTitle.node.getComponent(UITransform)!.setContentSize(new Size(modeTextW, scaleLayout(42, layout)));
         survTitle.node.setPosition(survivalTextX, scaleLayout(34, layout), 0);
         const survTitleOutline = survTitle.node.addComponent(LabelOutline);
-        survTitleOutline.color = new Color(255, 255, 255, 132);
+        survTitleOutline.color = new Color(255, 244, 217, 178);
         survTitleOutline.width = scaleLayout(2, layout);
         const survFree = createLabel('survFree', survivalNode, '今日免费', scaleLayout(22, layout), new Color(123, 95, 62, 255), true);
         survFree.horizontalAlign = Label.HorizontalAlign.CENTER;
@@ -368,18 +371,16 @@ export default class MainPanel extends Component {
         adPrompt.getComponent(UITransform)!.setContentSize(new Size(modeTextW, scaleLayout(36, layout)));
         adPrompt.setPosition(survivalTextX, -scaleLayout(28, layout), 0);
         const adTextColor = new Color(124, 95, 63, 255);
-        const adPrefix = createLabel('survAdPromptPrefix', adPrompt, '看', scaleLayout(21, layout), adTextColor, true);
-        adPrefix.node.getComponent(UITransform)!.setContentSize(new Size(scaleLayout(30, layout), scaleLayout(34, layout)));
-        adPrefix.node.setPosition(-scaleLayout(62, layout), 0, 0);
-        const adIcon = createNode('survAdIcon', adPrompt);
-        const adIconW = scaleLayout(36, layout);
-        const adIconH = scaleLayout(26, layout);
-        adIcon.getComponent(UITransform)!.setContentSize(new Size(adIconW, adIconH));
-        adIcon.setPosition(-scaleLayout(31, layout), 0, 0);
-        this.drawSurvivalAdIcon(adIcon, adIconW, adIconH);
+        addVideoAdBadge(adPrompt, {
+            name: 'survAdIcon',
+            x: -scaleLayout(54, layout),
+            y: 0,
+            width: scaleLayout(74, layout),
+            height: scaleLayout(34, layout),
+        });
         const adSuffix = createLabel('survAdPromptSuffix', adPrompt, '增加次数', scaleLayout(21, layout), adTextColor, true);
-        adSuffix.node.getComponent(UITransform)!.setContentSize(new Size(scaleLayout(100, layout), scaleLayout(34, layout)));
-        adSuffix.node.setPosition(scaleLayout(38, layout), 0, 0);
+        adSuffix.node.getComponent(UITransform)!.setContentSize(new Size(scaleLayout(96, layout), scaleLayout(34, layout)));
+        adSuffix.node.setPosition(scaleLayout(40, layout), 0, 0);
         this.survivalBar = survivalNode;
         this.refreshSurvivalFreeText();
 
@@ -396,7 +397,7 @@ export default class MainPanel extends Component {
         dailyTitle.node.getComponent(UITransform)!.setContentSize(new Size(modeTextW, scaleLayout(42, layout)));
         dailyTitle.node.setPosition(dailyTextX, scaleLayout(34, layout), 0);
         const dailyTitleOutline = dailyTitle.node.addComponent(LabelOutline);
-        dailyTitleOutline.color = new Color(255, 255, 255, 132);
+        dailyTitleOutline.color = new Color(255, 244, 217, 178);
         dailyTitleOutline.width = scaleLayout(2, layout);
         const dailySub = createLabel('dailySub', dailyNode, '全网同一关', scaleLayout(20, layout), new Color(128, 95, 78, 255), true);
         dailySub.horizontalAlign = Label.HorizontalAlign.CENTER;
@@ -406,6 +407,22 @@ export default class MainPanel extends Component {
         dailyFree.horizontalAlign = Label.HorizontalAlign.CENTER;
         dailyFree.node.getComponent(UITransform)!.setContentSize(new Size(modeTextW, scaleLayout(30, layout)));
         dailyFree.node.setPosition(dailyTextX, -scaleLayout(24, layout), 0);
+        const dailyAdPrompt = createNode('dailyAdPrompt', dailyNode);
+        dailyAdPrompt.getComponent(UITransform)!.setContentSize(new Size(modeTextW, scaleLayout(34, layout)));
+        dailyAdPrompt.setPosition(dailyTextX, -scaleLayout(24, layout), 0);
+        dailyAdPrompt.active = false;
+        addVideoAdBadge(dailyAdPrompt, {
+            name: 'dailyAdIcon',
+            x: -scaleLayout(54, layout),
+            y: 0,
+            width: scaleLayout(74, layout),
+            height: scaleLayout(34, layout),
+        });
+        const dailyAdText = createLabel('dailyAdPromptText', dailyAdPrompt, '再玩', scaleLayout(21, layout), new Color(128, 95, 78, 255), true);
+        dailyAdText.horizontalAlign = Label.HorizontalAlign.CENTER;
+        dailyAdText.node.getComponent(UITransform)!.setContentSize(new Size(scaleLayout(76, layout), scaleLayout(34, layout)));
+        dailyAdText.node.setPosition(scaleLayout(40, layout), 0, 0);
+
         const clockSize = scaleLayout(30, layout);
         const dailyClockX = dailyTextX - modeTextW / 2 + scaleLayout(42, layout);
         const dailyClock = createNode('dailyTimerClock', dailyNode);
@@ -455,12 +472,12 @@ export default class MainPanel extends Component {
         shortcut.getComponent(UITransform)!.setContentSize(new Size(touchW, touchH));
         const rankImage = this.createMenuImage('rankEntryImage', shortcut, 'images/menu_rank_entry', rankW, shortcutH);
         this.createSparkle('rankEntrySparkle', rankImage, scaleLayout(13, layout), -rankW * 0.2, shortcutH * 0.22);
-        this.createModeInfoPlate('rankLabelPlate', rankImage, rankW * 0.72, scaleLayout(40, layout), 0, -shortcutH * 0.28, new Color(255, 248, 236, 228), new Color(168, 100, 36, 156), new Color(121, 82, 36, 20));
-        const rankLabel = createLabel('rankEntryLabel', rankImage, '排行榜', scaleLayout(24, layout), new Color(121, 75, 38, 255), true);
+        this.createModeInfoPlate('rankLabelPlate', rankImage, rankW * 0.72, scaleLayout(40, layout), 0, -shortcutH * 0.28, new Color(255, 238, 202, 242), new Color(190, 118, 55, 210), new Color(116, 62, 28, 36));
+        const rankLabel = createLabel('rankEntryLabel', rankImage, '排行榜', scaleLayout(24, layout), new Color(116, 67, 33, 255), true);
         rankLabel.node.getComponent(UITransform)!.setContentSize(new Size(rankW * 0.72, scaleLayout(34, layout)));
         rankLabel.node.setPosition(0, -shortcutH * 0.27, 0);
         const rankOutline = rankLabel.node.addComponent(LabelOutline);
-        rankOutline.color = new Color(255, 255, 255, 132);
+        rankOutline.color = new Color(255, 244, 217, 178);
         rankOutline.width = Math.max(2, scaleLayout(3, layout));
         addButtonFeedback(shortcut);
         this.rankShortcut = shortcut;
@@ -485,7 +502,7 @@ export default class MainPanel extends Component {
         menu.addComponent(BlockInputEvents);
         const bg = menu.addComponent(Graphics);
         this.drawRankMenuSurface(bg, menuW, menuH);
-        bg.strokeColor = new Color(232, 202, 160, 220);
+        bg.strokeColor = new Color(190, 118, 55, 225);
         bg.lineWidth = Math.max(1, scaleLayout(1, layout));
         bg.moveTo(-menuW / 2 + scaleLayout(16, layout), 0);
         bg.lineTo(menuW / 2 - scaleLayout(16, layout), 0);
@@ -509,19 +526,20 @@ export default class MainPanel extends Component {
         node.active = false;
 
         const g = node.addComponent(Graphics);
-        g.fillColor = new Color(111, 96, 188, 82);
+        g.fillColor = new Color(116, 62, 28, 58);
         g.roundRect(-width / 2 + 4, -height / 2 - 6, width - 8, height, 20);
         g.fill();
-        g.fillColor = new Color(255, 248, 238, 246);
+        g.fillColor = new Color(255, 242, 211, 250);
         g.roundRect(-width / 2, -height / 2, width, height, 20);
         g.fill();
-        g.strokeColor = new Color(145, 108, 214, 210);
+        g.strokeColor = new Color(190, 118, 55, 225);
         g.lineWidth = 2;
         g.roundRect(-width / 2 + 2, -height / 2 + 2, width - 4, height - 4, 18);
         g.stroke();
         this.drawSidebarGiftIcon(node, -width / 2 + scaleLayout(34, layout), 0, scaleLayout(32, layout));
 
-        this.sidebarRevisitLabel = createLabel('sidebarRevisitLabel', node, '侧栏福利', scaleLayout(22, layout), new Color(103, 76, 158, 255), true);
+        this.sidebarRevisitLabel = createLabel('sidebarRevisitLabel', node, '侧栏任务', scaleLayout(22, layout), new Color(116, 67, 33, 255), true);
+        this.sidebarRevisitLabel.overflow = Label.Overflow.SHRINK;
         this.sidebarRevisitLabel.node.getComponent(UITransform)!.setContentSize(new Size(width - scaleLayout(62, layout), height));
         this.sidebarRevisitLabel.node.setPosition(scaleLayout(28, layout), 0, 0);
         addButtonFeedback(node);
@@ -534,14 +552,14 @@ export default class MainPanel extends Component {
         icon.getComponent(UITransform)!.setContentSize(new Size(size, size));
         const g = icon.addComponent(Graphics);
         const s = size / 32;
-        g.fillColor = new Color(126, 94, 205, 255);
+        g.fillColor = new Color(226, 128, 50, 255);
         g.roundRect(-12 * s, -9 * s, 24 * s, 18 * s, 4 * s);
         g.fill();
-        g.fillColor = new Color(255, 224, 120, 255);
+        g.fillColor = new Color(255, 219, 130, 255);
         g.rect(-2.5 * s, -9 * s, 5 * s, 18 * s);
         g.rect(-12 * s, -1.5 * s, 24 * s, 5 * s);
         g.fill();
-        g.strokeColor = new Color(126, 94, 205, 255);
+        g.strokeColor = new Color(226, 128, 50, 255);
         g.lineWidth = 3 * s;
         g.circle(-5 * s, 11 * s, 5 * s);
         g.circle(5 * s, 11 * s, 5 * s);
@@ -550,13 +568,13 @@ export default class MainPanel extends Component {
 
     private drawRankMenuSurface(g: Graphics, width: number, height: number): void {
         this.drawRankMenuPath(g, width, height, 4, -7);
-        g.fillColor = new Color(154, 101, 46, 56);
+        g.fillColor = new Color(116, 62, 28, 48);
         g.fill();
 
         this.drawRankMenuPath(g, width, height, 0, 0);
-        g.fillColor = new Color(255, 248, 236, 246);
+        g.fillColor = new Color(255, 242, 211, 248);
         g.fill();
-        g.strokeColor = new Color(208, 146, 68, 190);
+        g.strokeColor = new Color(190, 118, 55, 220);
         g.lineWidth = 3;
         g.stroke();
 
@@ -596,14 +614,14 @@ export default class MainPanel extends Component {
         entry.setPosition(0, y, 0);
         entry.getComponent(UITransform)!.setContentSize(new Size(width, height));
         const buttonBg = entry.addComponent(Graphics);
-        buttonBg.fillColor = new Color(255, 241, 214, 238);
+        buttonBg.fillColor = new Color(236, 245, 255, 238);
         buttonBg.roundRect(-width / 2 + 10, -height / 2 + 4, width - 20, height - 8, 12);
         buttonBg.fill();
-        buttonBg.strokeColor = new Color(235, 174, 86, 190);
+        buttonBg.strokeColor = new Color(133, 184, 237, 205);
         buttonBg.lineWidth = 1.5;
         buttonBg.roundRect(-width / 2 + 10, -height / 2 + 4, width - 20, height - 8, 12);
         buttonBg.stroke();
-        const label = createLabel(name + 'Label', entry, text, 24, new Color(136, 84, 39, 255), true);
+        const label = createLabel(name + 'Label', entry, text, 24, new Color(116, 67, 33, 255), true);
         label.node.getComponent(UITransform)!.setContentSize(new Size(width - 24, height));
         addButtonFeedback(entry);
         return entry;
@@ -933,7 +951,6 @@ export default class MainPanel extends Component {
 
     onEnable(): void {
         PerfDebug.mark('MainPanel.onEnable');
-        this.survivalEntryLocked = false;
         AssetService.logCacheStats('home enable');
         PerfDebug.startFpsProbe('home', 15000);
         const globalHud = GameApp.globalHud as { setMode?: (mode: GlobalHudMode) => void; syncLayout?: () => void } | null;
@@ -1035,6 +1052,7 @@ export default class MainPanel extends Component {
     onDisable(): void {
         PerfDebug.mark('MainPanel.onDisable');
         this.closeRankMenu();
+        this.destroySidebarRevisitGuide();
         this.classicBtn.off(Node.EventType.TOUCH_END, this.onClassicClick, this);
         this.survivalBar.off(Node.EventType.TOUCH_END, this.onSurvivalClick, this);
         this.dailyChallengeCard.off(Node.EventType.TOUCH_END, this.onDailyChallengeClick, this);
@@ -1090,10 +1108,10 @@ export default class MainPanel extends Component {
         if (!this.sidebarRevisitLabel) return;
         const platform = GameApp.platform as SidebarRevisitPlatform;
         if (platform.isFromSidebarScene?.() && !this.hasClaimedSidebarRevisitRewardToday()) {
-            this.sidebarRevisitLabel.string = '领取福利';
+            this.sidebarRevisitLabel.string = '领取奖励';
             return;
         }
-        this.sidebarRevisitLabel.string = this.hasClaimedSidebarRevisitRewardToday() ? '已领福利' : '侧栏福利';
+        this.sidebarRevisitLabel.string = this.hasClaimedSidebarRevisitRewardToday() ? '今日已领' : '侧栏任务';
     }
 
     private onSidebarRevisitClick(): void {
@@ -1104,10 +1122,114 @@ export default class MainPanel extends Component {
             return;
         }
 
+        this.openSidebarRevisitGuide();
+    }
+
+    private openSidebarRevisitGuide(): void {
+        if (this.sidebarRevisitGuideNode?.isValid) {
+            this.sidebarRevisitGuideNode.active = true;
+            this.sidebarRevisitGuideNode.setSiblingIndex(this.node.children.length - 1);
+            return;
+        }
+
+        const layout = getAdaptiveLayout();
+        const screenSize = getScreenSize();
+        const overlay = createNode('sidebarRevisitGuide', this.node);
+        overlay.getComponent(UITransform)!.setContentSize(screenSize);
+        overlay.setSiblingIndex(this.node.children.length - 1);
+        overlay.addComponent(BlockInputEvents);
+        const dim = overlay.addComponent(Graphics);
+        dim.fillColor = new Color(18, 34, 54, 176);
+        dim.rect(-screenSize.width / 2, -screenSize.height / 2, screenSize.width, screenSize.height);
+        dim.fill();
+
+        const cardW = Math.min(scaleLayout(610, layout), layout.contentWidth - scaleLayout(42, layout));
+        const cardH = scaleLayout(500, layout);
+        const card = createNode('sidebarRevisitGuideCard', overlay);
+        card.getComponent(UITransform)!.setContentSize(new Size(cardW, cardH));
+        const cardGraphics = card.addComponent(Graphics);
+        cardGraphics.fillColor = new Color(116, 62, 28, 72);
+        cardGraphics.roundRect(-cardW / 2 + 6, -cardH / 2 - 8, cardW - 12, cardH, scaleLayout(28, layout));
+        cardGraphics.fill();
+        cardGraphics.fillColor = new Color(255, 245, 224, 255);
+        cardGraphics.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, scaleLayout(28, layout));
+        cardGraphics.fill();
+        cardGraphics.strokeColor = new Color(190, 118, 55, 225);
+        cardGraphics.lineWidth = Math.max(2, scaleLayout(3, layout));
+        cardGraphics.roundRect(-cardW / 2 + 4, -cardH / 2 + 4, cardW - 8, cardH - 8, scaleLayout(24, layout));
+        cardGraphics.stroke();
+
+        const title = createLabel('sidebarGuideTitle', card, '侧栏复访任务', scaleLayout(34, layout), new Color(112, 66, 36, 255), true);
+        title.node.getComponent(UITransform)!.setContentSize(new Size(cardW - scaleLayout(70, layout), scaleLayout(58, layout)));
+        title.node.setPosition(0, cardH / 2 - scaleLayout(64, layout), 0);
+
+        const desc = createLabel('sidebarGuideDesc', card, `每日从抖音首页侧边栏回到游戏，即可领取 ${SIDEBAR_REVISIT_REWARD_COINS} ${THEME_CURRENCY_COPY.name}奖励。`, scaleLayout(22, layout), new Color(132, 84, 48, 255), true);
+        desc.node.getComponent(UITransform)!.setContentSize(new Size(cardW - scaleLayout(82, layout), scaleLayout(68, layout)));
+        desc.lineHeight = scaleLayout(30, layout);
+        desc.overflow = Label.Overflow.SHRINK;
+        desc.node.setPosition(0, cardH / 2 - scaleLayout(128, layout), 0);
+
+        const steps = [
+            '1. 点击下方按钮，前往抖音首页侧边栏。',
+            `2. 在侧边栏里点击《${GAME_THEME_PROFILE.title}》图标返回游戏。`,
+            '3. 回到游戏主页后，再点本入口领取每日奖励。',
+        ];
+        for (let i = 0; i < steps.length; i++) {
+            const step = createLabel(`sidebarGuideStep${i + 1}`, card, steps[i], scaleLayout(21, layout), new Color(125, 77, 44, 255), false);
+            step.horizontalAlign = Label.HorizontalAlign.LEFT;
+            step.lineHeight = scaleLayout(32, layout);
+            step.overflow = Label.Overflow.SHRINK;
+            step.node.getComponent(UITransform)!.setContentSize(new Size(cardW - scaleLayout(92, layout), scaleLayout(54, layout)));
+            step.node.setPosition(0, cardH / 2 - scaleLayout(205 + i * 58, layout), 0);
+        }
+
+        const closeBtn = this.createSidebarGuideButton(card, 'sidebarGuideCloseBtn', '稍后再做', -cardW * 0.23, -cardH / 2 + scaleLayout(66, layout), scaleLayout(190, layout), scaleLayout(64, layout), false);
+        const goBtn = this.createSidebarGuideButton(card, 'sidebarGuideGoBtn', '去侧栏领奖', cardW * 0.23, -cardH / 2 + scaleLayout(66, layout), scaleLayout(190, layout), scaleLayout(64, layout), true);
+        closeBtn.on(Node.EventType.TOUCH_END, this.closeSidebarRevisitGuide, this);
+        goBtn.on(Node.EventType.TOUCH_END, this.goToSidebarFromGuide, this);
+
+        this.sidebarRevisitGuideNode = overlay;
+    }
+
+    private createSidebarGuideButton(parent: Node, name: string, text: string, x: number, y: number, width: number, height: number, primary: boolean): Node {
+        const node = createNode(name, parent);
+        node.setPosition(x, y, 0);
+        node.getComponent(UITransform)!.setContentSize(new Size(width, height));
+        const g = node.addComponent(Graphics);
+        g.fillColor = primary ? new Color(226, 128, 50, 255) : new Color(255, 236, 198, 255);
+        g.roundRect(-width / 2, -height / 2, width, height, height / 2);
+        g.fill();
+        const label = createLabel('label', node, text, Math.round(height * 0.36), primary ? COLOR_WHITE : new Color(116, 67, 33, 255), true);
+        label.overflow = Label.Overflow.SHRINK;
+        label.node.getComponent(UITransform)!.setContentSize(new Size(width - 24, height));
+        addButtonFeedback(node);
+        return node;
+    }
+
+    private closeSidebarRevisitGuide(): void {
+        SfxManager.instance.playUiClick();
+        this.destroySidebarRevisitGuide();
+    }
+
+    private destroySidebarRevisitGuide(): void {
+        if (this.sidebarRevisitGuideNode?.isValid) {
+            this.sidebarRevisitGuideNode.destroy();
+        }
+        this.sidebarRevisitGuideNode = null;
+    }
+
+    private goToSidebarFromGuide(): void {
+        SfxManager.instance.playUiClick();
+        const platform = GameApp.platform as SidebarRevisitPlatform;
+        this.destroySidebarRevisitGuide();
         platform.navigateToSidebar?.((success) => {
             if (!success) {
                 this.updateSidebarRevisitLabel();
+                return;
             }
+            this.scheduleOnce(this.updateSidebarRevisitLabel, 0.5);
+            this.scheduleOnce(this.updateSidebarRevisitLabel, 1.5);
+            this.scheduleOnce(this.updateSidebarRevisitLabel, 3);
         });
     }
 
@@ -1117,7 +1239,8 @@ export default class MainPanel extends Component {
 
     private claimSidebarRevisitReward(): void {
         sys.localStorage.setItem(SIDEBAR_REVISIT_REWARD_KEY, GameApp.user.getTodayDateString());
-        GameApp.user.coin = GameApp.user.coin + 10;
+        GameApp.user.coin = GameApp.user.coin + SIDEBAR_REVISIT_REWARD_COINS;
+        (GameApp.platform as SidebarRevisitPlatform).clearSidebarReturnState?.();
         this.refreshCoinHud();
         this.updateSidebarRevisitLabel();
     }
@@ -1213,11 +1336,6 @@ export default class MainPanel extends Component {
     }
 
     private onSurvivalClick(): void {
-        if (this.survivalEntryLocked) {
-            PerfDebug.mark('enter survival click ignored', { locked: true });
-            return;
-        }
-        this.survivalEntryLocked = true;
         console.log('[MainPanel] survival click', {
             freeSurvivalTime: GameApp.user.freeSurvivalTime,
             platformReady: GameApp.platformReady,
@@ -1227,15 +1345,10 @@ export default class MainPanel extends Component {
         if (GameApp.user.freeSurvivalTime <= 0) {
             if (!RewardService.isRewardAdAvailable()) {
                 this.refreshSurvivalFreeText();
-                this.survivalEntryLocked = false;
                 return;
             }
             RewardService.requestReward((rewarded) => {
-                if (!rewarded) {
-                    this.survivalEntryLocked = false;
-                    return;
-                }
-                this.enterSurvivalMode();
+                if (rewarded) this.enterSurvivalMode();
             });
             return;
         }
@@ -1315,11 +1428,15 @@ export default class MainPanel extends Component {
 
     private refreshDailyChallengeCard(): void {
         const freeLabel = this.dailyChallengeCard.getChildByName('dailyFree')?.getComponent(Label);
+        const adPrompt = this.dailyChallengeCard.getChildByName('dailyAdPrompt');
+        const used = GameApp.user.dailyChallengeFreeUsed;
+        const rewardAdAvailable = RewardService.isRewardAdAvailable();
         if (freeLabel) {
-            const used = GameApp.user.dailyChallengeFreeUsed;
-            freeLabel.string = used
-                ? (RewardService.isRewardAdAvailable() ? '看广告再玩' : '明日再来')
-                : '免费 1/1';
+            freeLabel.string = used ? '明日再来' : '免费 1/1';
+            freeLabel.node.active = !used || !rewardAdAvailable;
+        }
+        if (adPrompt) {
+            adPrompt.active = used && rewardAdAvailable;
         }
         this.updateDailyChallengeCountdown();
     }

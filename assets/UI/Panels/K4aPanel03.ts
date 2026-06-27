@@ -7,7 +7,7 @@ import RewardService from '../../Core/K4cC12';
 import { GlobalHudMode } from '../Hud/K4aHud01';
 import { getAdaptiveLayout, scaleLayout } from '../../Utils/K4cU02';
 import {
-    createNode, createLabel, createFullScreenOverlay, staggerEntrance, addButtonFeedback,
+    createNode, createLabel, createFullScreenOverlay, staggerEntrance, addButtonFeedback, addVideoAdBadge,
     COLOR_WHITE, COLOR_BLACK,
 } from '../../Utils/K4cU07';
 
@@ -51,7 +51,7 @@ export default class FailPanel extends Component {
         const heartGap = 286;
         const bottomY = layout.bottomY + scaleLayout(356, layout);
 
-        const title = this.createShadowLabel('title', this.contentRoot, '猫猫溜走了！', 76, COLOR_WHITE, true);
+        const title = this.createShadowLabel('title', this.contentRoot, '还是没找到遥控器！', 76, COLOR_WHITE, true);
         title.setPosition(0, titleY, 0);
 
         const subtitle = this.createShadowLabel('subtitle', this.contentRoot, '差一点就把它们找到了', 34, GOLD, true);
@@ -123,8 +123,10 @@ export default class FailPanel extends Component {
     private createReviveButton(parent: Node, x: number, y: number): Node {
         const node = this.createPillButton('reviveBtn', parent, REVIVE_BUTTON_WIDTH, REVIVE_BUTTON_HEIGHT, FAIL_RED);
         node.setPosition(x, y, 0);
-        this.drawPlayBadge(node, -78, 0);
-        createLabel('label', node, '复活', 44, COLOR_WHITE, true).node.setPosition(40, 1, 0);
+        this.drawPlayBadge(node, -102, 0);
+        const label = createLabel('label', node, '复活', 31, COLOR_WHITE, true);
+        label.node.getComponent(UITransform)?.setContentSize(new Size(190, REVIVE_BUTTON_HEIGHT));
+        label.node.setPosition(52, 1, 0);
         return node;
     }
 
@@ -299,26 +301,14 @@ export default class FailPanel extends Component {
             onLoaded(this.targetFrame);
             return;
         }
-        AssetService.loadSpriteFrame('characters/cat_menu_idle_static', frame => {
+        AssetService.loadSpriteFrame('characters/menu_idle_static', frame => {
             this.targetFrame = frame;
             onLoaded(frame);
         }, 'smooth');
     }
 
     private drawPlayBadge(parent: Node, x: number, y: number): void {
-        const node = createNode('playBadge', parent);
-        node.setPosition(x, y, 0);
-        node.getComponent(UITransform)?.setContentSize(new Size(72, 52));
-        const g = node.addComponent(Graphics);
-        g.fillColor = COLOR_WHITE;
-        g.roundRect(-36, -26, 72, 52, 14);
-        g.fill();
-        g.fillColor = FAIL_RED;
-        g.moveTo(-8, -14);
-        g.lineTo(-8, 14);
-        g.lineTo(18, 0);
-        g.close();
-        g.fill();
+        addVideoAdBadge(parent, { name: 'playBadge', x, y, width: 82, height: 52 });
     }
 
     private drawShareIcon(parent: Node, x: number, y: number, color: Color): void {

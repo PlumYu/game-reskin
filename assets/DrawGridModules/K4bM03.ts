@@ -1134,7 +1134,7 @@ export function installK4bM03(target: any): void {
         if (!this.remainingTargetsLabel) return;
         const container = this.remainingTargetsLabel.node.parent;
         if (!container || !container.isValid) return;
-        const caption = '剩余猫猫:';
+        const caption = '剩余遥控器:';
         const labels: Label[] = [];
         const collect = (node: Node) => {
             const label = node.getComponent(Label);

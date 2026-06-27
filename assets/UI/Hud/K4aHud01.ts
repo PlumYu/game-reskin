@@ -45,10 +45,11 @@ const HUD_STAMINA_FRAME_PATH = 'images/hud_stamina_frame';
 const HUD_SETTING_BUTTON_SIZE = 96;
 const HUD_SETTING_ICON_WIDTH = 101;
 const HUD_SETTING_ICON_HEIGHT = 84;
+const HUD_HOME_SETTING_VISUAL_LEFT_ADJUST = 10;
 const HUD_TEXT = new Color(255, 255, 255, 255);
 const HUD_TEXT_SHADOW = new Color(92, 100, 116, 205);
-const HUD_NUMBER_TEXT = new Color(70, 86, 118, 255);
-const HUD_NUMBER_SHADOW = new Color(255, 255, 255, 105);
+const HUD_NUMBER_TEXT = new Color(248, 252, 255, 255);
+const HUD_NUMBER_SHADOW = new Color(46, 74, 116, 205);
 const HUD_STAMINA_CURRENT_TEXT = new Color(52, 78, 60, 255);
 const HUD_STAMINA_MAX_TEXT = new Color(36, 40, 48, 255);
 const HUD_STAMINA_SLASH_TEXT = new Color(138, 160, 143, 235);
@@ -69,6 +70,8 @@ export default class GlobalHud extends Component {
     private settingButton: Node | null = null;
     private homeButton: Node | null = null;
     private coinNode: Node | null = null;
+    private coinContentNode: Node | null = null;
+    private coinLabelNode: Node | null = null;
     private coinLabel: Label | null = null;
     private coinShadowLabel: Label | null = null;
     private coinSprite: Sprite | null = null;
@@ -86,9 +89,13 @@ export default class GlobalHud extends Component {
     private readonly hudTopMargin = 0;
     private readonly hudFixedDrop = 60;
     private readonly hudVisualScale = 1.05;
-    private readonly coinIconX = -36;
-    private readonly coinLabelX = 25;
+    private readonly coinIconSize = 46;
+    private readonly coinIconLeftPadding = 6;
+    private readonly coinIconTextGap = 8;
+    private readonly coinRightPadding = 12;
     private readonly coinLabelWidth = 64;
+    private coinPillWidth = HUD_COIN_PILL_WIDTH;
+    private coinDynamicLabelWidth = 64;
 
     onLoad(): void {
         GameApp.globalHud = this;
@@ -127,9 +134,13 @@ export default class GlobalHud extends Component {
     public refreshCoin(animated = false): void {
         if (!this.coinLabel) return;
         const value = `${GameApp.user?.coin ?? 0}`;
+        const sizeChanged = this.applyCoinHudSize(value);
         this.coinLabel.string = value;
         if (this.coinShadowLabel) {
             this.coinShadowLabel.string = value;
+        }
+        if (sizeChanged) {
+            this.layoutHud();
         }
         if (animated) {
             this.playCoinBounce();
@@ -202,6 +213,7 @@ export default class GlobalHud extends Component {
     public syncLayout(): void {
         const transform = this.node.getComponent(UITransform) || this.node.addComponent(UITransform);
         transform.setContentSize(view.getVisibleSize());
+        this.applyCoinHudSize(`${GameApp.user?.coin ?? 0}`);
         this.layoutHud();
     }
 
@@ -233,18 +245,19 @@ export default class GlobalHud extends Component {
         this.homeButton.on(Node.EventType.TOUCH_END, this.onHomeClick, this);
 
         this.coinNode = this.createNode('GlobalCoinHud');
-        const coinPillWidth = this.scaleHud(HUD_COIN_PILL_WIDTH);
+        const initialCoinValue = `${GameApp.user?.coin ?? 0}`;
+        const coinPillWidth = this.scaleHud(this.getCoinPillWidth(initialCoinValue));
         const coinPillHeight = this.scaleHud(HUD_COIN_PILL_HEIGHT);
         this.coinNode.getComponent(UITransform)!.setContentSize(new Size(coinPillWidth, coinPillHeight));
         this.addImagePillSurface(this.coinNode, coinPillWidth, coinPillHeight);
 
         const coinContent = this.createNode('GlobalCoinContent', this.coinNode);
-        coinContent.getComponent(UITransform)!.setContentSize(new Size(this.scaleHud(100), this.scaleHud(46)));
+        this.coinContentNode = coinContent;
+        coinContent.getComponent(UITransform)!.setContentSize(new Size(coinPillWidth, this.scaleHud(46)));
         coinContent.setPosition(0, 0, 0);
 
         const iconNode = this.createNode('GlobalCoinIcon', coinContent);
-        iconNode.getComponent(UITransform)!.setContentSize(new Size(this.scaleHud(46), this.scaleHud(46)));
-        iconNode.setPosition(this.scaleHud(this.coinIconX), 0, 0);
+        iconNode.getComponent(UITransform)!.setContentSize(new Size(this.scaleHud(this.coinIconSize), this.scaleHud(this.coinIconSize)));
         const iconSprite = iconNode.addComponent(Sprite);
         iconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
         iconSprite.trim = false;
@@ -252,8 +265,12 @@ export default class GlobalHud extends Component {
         this.loadCoinIcon(iconSprite);
 
         const labelNode = this.createNode('GlobalCoinValue', coinContent);
-        labelNode.getComponent(UITransform)!.setContentSize(new Size(this.scaleHud(this.coinLabelWidth), this.scaleHud(40)));
-        labelNode.setPosition(this.scaleHud(this.coinLabelX), 0, 0);
+        this.coinLabelNode = labelNode;
+        const initialLabelWidth = this.getCoinLabelWidth(initialCoinValue);
+        const initialPillWidth = this.getCoinPillWidth(initialCoinValue);
+        iconNode.setPosition(this.scaleHud(this.getCoinIconX(initialPillWidth)), 0, 0);
+        labelNode.getComponent(UITransform)!.setContentSize(new Size(this.scaleHud(initialLabelWidth), this.scaleHud(40)));
+        labelNode.setPosition(this.scaleHud(this.getCoinLabelX(initialPillWidth, initialLabelWidth)), 0, 0);
         this.coinShadowLabel = this.addShadowLabel(labelNode, 'GlobalCoinShadow', this.scaleHud(30), HUD_NUMBER_SHADOW, this.scaleHud(1), -this.scaleHud(1));
         const coinLabel = this.addShadowLabel(labelNode, 'GlobalCoinText', this.scaleHud(30), HUD_NUMBER_TEXT, 0, 0);
         this.coinShadowLabel.lineHeight = this.scaleHud(40);
@@ -278,7 +295,7 @@ export default class GlobalHud extends Component {
         const staminaSlashWidth = 0;
         const staminaMaxWidth = staminaTextGroupWidth - staminaValueWidth - staminaSlashWidth;
         const staminaTextLeft = -staminaTextGroupWidth / 2;
-        const staminaTextY = -this.scaleHud(10);
+        const staminaTextY = -this.scaleHud(4);
         const staminaValue = this.createNode('GlobalStaminaValue', this.staminaNode);
         staminaValue.getComponent(UITransform)!.setContentSize(new Size(staminaValueWidth, staminaLineHeight));
         staminaValue.setPosition(staminaTextLeft + staminaValueWidth / 2, staminaTextY, 0);
@@ -351,15 +368,60 @@ export default class GlobalHud extends Component {
         return Math.round(value * this.hudVisualScale * layout.scale);
     }
 
+    private getCoinLabelWidth(value: string): number {
+        const digitCount = Math.max(1, `${value || '0'}`.length);
+        return Math.max(this.coinLabelWidth, digitCount * 17 + 16);
+    }
+
+    private getCoinPillWidth(value: string): number {
+        const labelWidth = this.getCoinLabelWidth(value);
+        return Math.max(
+            HUD_COIN_PILL_WIDTH,
+            this.coinIconLeftPadding + this.coinIconSize + this.coinIconTextGap + labelWidth + this.coinRightPadding
+        );
+    }
+
+    private getCoinIconX(pillWidth: number): number {
+        return -pillWidth / 2 + this.coinIconLeftPadding + this.coinIconSize / 2;
+    }
+
+    private getCoinLabelX(pillWidth: number, labelWidth: number): number {
+        const labelLeft = -pillWidth / 2 + this.coinIconLeftPadding + this.coinIconSize + this.coinIconTextGap;
+        return labelLeft + labelWidth / 2;
+    }
+
+    private applyCoinHudSize(value: string): boolean {
+        if (!this.coinNode?.isValid) return false;
+        const nextPillWidth = this.getCoinPillWidth(value);
+        const nextLabelWidth = this.getCoinLabelWidth(value);
+        const changed = nextPillWidth !== this.coinPillWidth || nextLabelWidth !== this.coinDynamicLabelWidth;
+        this.coinPillWidth = nextPillWidth;
+        this.coinDynamicLabelWidth = nextLabelWidth;
+
+        const scaledPillWidth = this.scaleHud(nextPillWidth);
+        const scaledPillHeight = this.scaleHud(HUD_COIN_PILL_HEIGHT);
+        const scaledLabelWidth = this.scaleHud(nextLabelWidth);
+        const scaledLabelHeight = this.scaleHud(40);
+        this.coinNode.getComponent(UITransform)?.setContentSize(new Size(scaledPillWidth, scaledPillHeight));
+        this.resizeImagePillSurface(this.coinNode, scaledPillWidth, scaledPillHeight);
+        this.coinContentNode?.getComponent(UITransform)?.setContentSize(new Size(scaledPillWidth, this.scaleHud(46)));
+        this.coinSprite?.node.setPosition(this.scaleHud(this.getCoinIconX(nextPillWidth)), 0, 0);
+        this.coinLabelNode?.getComponent(UITransform)?.setContentSize(new Size(scaledLabelWidth, scaledLabelHeight));
+        this.coinLabelNode?.setPosition(this.scaleHud(this.getCoinLabelX(nextPillWidth, nextLabelWidth)), 0, 0);
+        this.coinLabel?.node.getComponent(UITransform)?.setContentSize(new Size(scaledLabelWidth, scaledLabelHeight));
+        this.coinShadowLabel?.node.getComponent(UITransform)?.setContentSize(new Size(scaledLabelWidth, scaledLabelHeight));
+        return changed;
+    }
+
     private layoutHud(): void {
         const { left, top, topRowY } = this.getLayoutAnchors();
         const hudTop = topRowY;
-        const settingX = left + this.scaleHud(28);
-        const coinX = left + this.scaleHud(HUD_COIN_PILL_WIDTH) / 2;
+        const settingX = left + this.scaleHud(HUD_SETTING_BUTTON_SIZE) / 2 - this.scaleHud(HUD_HOME_SETTING_VISUAL_LEFT_ADJUST);
+        const coinX = left + this.scaleHud(this.coinPillWidth) / 2;
         const coinY = hudTop - this.scaleHud(58);
         const staminaX = left + this.scaleHud(HUD_STAMINA_LEFT_OFFSET) + this.scaleHud(HUD_STAMINA_PILL_WIDTH) / 2;
         const homeStaminaScale = 0.78;
-        const homeStaminaX = left + (this.scaleHud(HUD_STAMINA_PILL_WIDTH) / 2 - this.scaleHud(HUD_STAMINA_FRAME_VISIBLE_LEFT_INSET)) * homeStaminaScale;
+        const homeStaminaX = left + this.scaleHud(HUD_STAMINA_PILL_WIDTH) * homeStaminaScale / 2;
         const staminaY = hudTop - this.scaleHud(116);
 
         this.settingButton && (this.settingButton.active = false);
@@ -469,8 +531,14 @@ export default class GlobalHud extends Component {
             sprite.spriteFrame = frame;
             sprite.sizeMode = Sprite.SizeMode.CUSTOM;
             sprite.trim = false;
-            surfaceNode.getComponent(UITransform)?.setContentSize(new Size(width, height));
+            const currentSize = node.getComponent(UITransform)?.contentSize || new Size(width, height);
+            surfaceNode.getComponent(UITransform)?.setContentSize(new Size(currentSize.width, currentSize.height));
         }, 'smooth');
+    }
+
+    private resizeImagePillSurface(node: Node, width: number, height: number): void {
+        const surfaceNode = node.getChildByName('GlobalHudImagePillSurface');
+        surfaceNode?.getComponent(UITransform)?.setContentSize(new Size(width, height));
     }
 
     private drawCountdownBackground(node: Node, width: number, height: number): void {
@@ -536,7 +604,7 @@ export default class GlobalHud extends Component {
             return;
         }
         const seconds = this.getStaminaCountdownSeconds();
-        this.staminaCountdownLabel.string = `${seconds}s`;
+        this.staminaCountdownLabel.string = `${seconds}秒`;
         this.staminaCountdownLabel.color = COLOR_STAMINA_COUNTDOWN;
     }
 

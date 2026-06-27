@@ -7,11 +7,11 @@
         "enable": false
       },
       "buildPath": "project://build",
-      "outputName": "wechatgame-mlddx",
+      "outputName": "wechatgame-bxnny",
       "mainBundleCompressionType": "merge_dep",
       "platform": "wechatgame",
       "useSplashScreen": true,
-      "name": "mlddx"
+      "name": "bxnny"
     },
     "taskOptionsMap": {
       "wechat-local-playable": {
@@ -253,30 +253,6 @@
         "__version__": "1.0.4"
       },
       "1780988385856": {
-        "orientation": "portrait",
-        "appid": "wx04d1fcb24982230f",
-        "buildOpenDataContextTemplate": "",
-        "separateEngine": false,
-        "highPerformanceMode": false,
-        "__version__": "1.0.4"
-      },
-      "1781056826248": {
-        "orientation": "portrait",
-        "appid": "wx04d1fcb24982230f",
-        "buildOpenDataContextTemplate": "",
-        "separateEngine": false,
-        "highPerformanceMode": false,
-        "__version__": "1.0.4"
-      },
-      "1781141715344": {
-        "orientation": "portrait",
-        "appid": "wx04d1fcb24982230f",
-        "buildOpenDataContextTemplate": "",
-        "separateEngine": false,
-        "highPerformanceMode": false,
-        "__version__": "1.0.4"
-      },
-      "1781142397799": {
         "orientation": "portrait",
         "appid": "wx04d1fcb24982230f",
         "buildOpenDataContextTemplate": "",

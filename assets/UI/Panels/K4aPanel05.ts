@@ -127,7 +127,7 @@ export default class SurvivalOverPanel extends Component {
             g.fill();
         }
 
-        const title = createLabel('SurvivalSettlementTitle', parent, this.isWin ? '找猫生存成功' : '找猫生存失败', 62, this.isWin ? GOLD_TEXT : COLOR_WHITE, true);
+        const title = createLabel('SurvivalSettlementTitle', parent, this.isWin ? '生存挑战成功' : '生存挑战失败', 62, this.isWin ? GOLD_TEXT : COLOR_WHITE, true);
         title.node.setPosition(0, 248, 0);
         this.setLabelSize(title, 600, 92);
         this.addTextOutline(title, this.isWin ? new Color(255, 255, 255, 230) : new Color(66, 66, 66, 230), this.isWin ? 5 : 7);
@@ -181,13 +181,13 @@ export default class SurvivalOverPanel extends Component {
         found.setPosition(0, 114, 0);
         found.getComponent(UITransform)!.setContentSize(new Size(570, 64));
         this.createMenuIdleMascot(found, -188, 0, 58, 58);
-        const foundPrefix = createLabel('SurvivalFoundPrefix', found, '找到', 34, COLOR_WHITE, true);
+        const foundPrefix = createLabel('SurvivalFoundPrefix', found, '找到目标', 34, COLOR_WHITE, true);
         foundPrefix.node.setPosition(-70, 0, 0);
         this.setLabelSize(foundPrefix, 150, 50);
         const foundNumber = createLabel('SurvivalFoundNumber', found, `${this.settlementFoundTargetNum}`, 44, RED_TEXT, true);
         foundNumber.node.setPosition(43, 0, 0);
         this.setLabelSize(foundNumber, 58, 58);
-        const foundSuffix = createLabel('SurvivalFoundSuffix', found, '只猫', 34, COLOR_WHITE, true);
+        const foundSuffix = createLabel('SurvivalFoundSuffix', found, '个', 34, COLOR_WHITE, true);
         foundSuffix.node.setPosition(123, 0, 0);
         this.setLabelSize(foundSuffix, 100, 50);
 

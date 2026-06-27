@@ -10,9 +10,9 @@ type BytedanceAdConfig = {
 };
 
 const BYTEDANCE_AD_CONFIG: BytedanceAdConfig = {
-    rewardVideoId: 'cr1dmq2gl325laqo18',
-    bannerId: '642j799h6f0i35rs39',
-    interstitialId: 'e78qeek7gcj81b81h3',
+    rewardVideoId: '3ghjilmm2old27ob0m',
+    bannerId: '37nmhm2630n3b2f1f6',
+    interstitialId: '562al35mpq1gbax9ro',
 };
 
 export default class BytedancePlatform extends PlatformBase {
@@ -20,6 +20,8 @@ export default class BytedancePlatform extends PlatformBase {
     private bannerAd: any = null;
     private interstitialAd: any = null;
     private latestShowOptions: any = null;
+    private sidebarNavigatePending = false;
+    private sidebarReturnConfirmed = false;
     private shareTime: number = 0;
     private shareCallback: ShareCallback | null = null;
     private adConfig: BytedanceAdConfig = { ...BYTEDANCE_AD_CONFIG };
@@ -64,13 +66,23 @@ export default class BytedancePlatform extends PlatformBase {
         try {
             if (typeof ttApi.getLaunchOptionsSync === 'function') {
                 this.latestShowOptions = ttApi.getLaunchOptionsSync();
+                this.sidebarReturnConfirmed = this.isSidebarLaunchOptions(this.latestShowOptions);
+                console.log('[BytedancePlatform] launch options', this.latestShowOptions);
             }
             if (typeof ttApi.onShow !== 'function') return;
             ttApi.onShow((options: any) => {
                 this.latestShowOptions = options || null;
+                console.log('[BytedancePlatform] onShow options', this.latestShowOptions);
+                if (this.sidebarNavigatePending) {
+                    this.sidebarNavigatePending = false;
+                    this.sidebarReturnConfirmed = true;
+                    console.log('[BytedancePlatform] sidebar return confirmed after navigate');
+                } else if (this.isSidebarLaunchOptions(this.latestShowOptions)) {
+                    this.sidebarReturnConfirmed = true;
+                    console.log('[BytedancePlatform] sidebar return confirmed by launch options');
+                }
                 if (this.shareCallback && Date.now() - this.shareTime > 3000) {
-                    this.shareCallback(true);
-                    this.shareCallback = null;
+                    this.finishShare(true);
                 }
             });
         } catch (e) {
@@ -110,7 +122,10 @@ export default class BytedancePlatform extends PlatformBase {
         try {
             ttApi.navigateToScene({
                 scene: 'sidebar',
-                success: () => callback?.(true),
+                success: () => {
+                    this.sidebarNavigatePending = true;
+                    callback?.(true);
+                },
                 fail: (err: any) => {
                     console.warn('[BytedancePlatform] navigate to sidebar failed', err);
                     callback?.(false);
@@ -123,9 +138,39 @@ export default class BytedancePlatform extends PlatformBase {
     }
 
     public isFromSidebarScene(): boolean {
-        const options = this.latestShowOptions || {};
-        return options.scene === '021036'
-            || (options.launch_from === 'homepage' && options.location === 'sidebar_card');
+        return this.sidebarReturnConfirmed || this.isSidebarLaunchOptions(this.latestShowOptions || {});
+    }
+
+    public clearSidebarReturnState(): void {
+        this.sidebarNavigatePending = false;
+        this.sidebarReturnConfirmed = false;
+    }
+
+    private isSidebarLaunchOptions(options: any): boolean {
+        if (!options || typeof options !== 'object') return false;
+        const scene = `${options.scene ?? ''}`.toLowerCase();
+        if (scene === '021036' || scene === 'sidebar') return true;
+
+        const launchFrom = `${options.launch_from ?? options.launchFrom ?? ''}`.toLowerCase();
+        const location = `${options.location ?? ''}`.toLowerCase();
+        if (launchFrom === 'homepage' && (location === 'sidebar_card' || location.indexOf('sidebar') >= 0)) {
+            return true;
+        }
+
+        const refererExtra = options.refererInfo?.extraData || {};
+        const query = options.query || {};
+        const extraLaunchFrom = `${refererExtra.launch_from ?? refererExtra.launchFrom ?? query.launch_from ?? query.launchFrom ?? ''}`.toLowerCase();
+        const extraLocation = `${refererExtra.location ?? query.location ?? ''}`.toLowerCase();
+        if (extraLaunchFrom === 'homepage' && extraLocation.indexOf('sidebar') >= 0) {
+            return true;
+        }
+
+        try {
+            const serialized = JSON.stringify(options).toLowerCase();
+            return serialized.indexOf('sidebar') >= 0 && serialized.indexOf('homepage') >= 0;
+        } catch (e) {
+            return false;
+        }
     }
 
     private initAds(): void {
@@ -194,6 +239,13 @@ export default class BytedancePlatform extends PlatformBase {
         });
     }
 
+    private finishShare(success: boolean): void {
+        const callback = this.shareCallback;
+        if (!callback) return;
+        this.shareCallback = null;
+        callback(success);
+    }
+
     public share(callback: ShareCallback): void {
         const ttApi = this.getTt();
         if (!ttApi || typeof ttApi.shareAppMessage !== 'function') {
@@ -207,11 +259,12 @@ export default class BytedancePlatform extends PlatformBase {
             ttApi.shareAppMessage({
                 title: GAME_THEME_PROFILE.share.title,
                 imageUrl: GAME_THEME_PROFILE.share.imageUrl,
+                success: () => this.finishShare(true),
+                fail: () => this.finishShare(false),
             });
         } catch (e) {
             console.warn('[BytedancePlatform] share failed', e);
-            callback(false);
-            this.shareCallback = null;
+            this.finishShare(false);
         }
     }
 
@@ -225,7 +278,7 @@ export default class BytedancePlatform extends PlatformBase {
 
         const onClose = (res: any) => {
             rewardVideoAd.offClose?.(onClose);
-            callback(res?.isEnded !== false);
+            callback(res?.isEnded === true);
         };
 
         try {

@@ -114,7 +114,7 @@ export default class CountdownController extends Component {
         if (this.onTickCallback) {
             this.onTickCallback(this.currentTime);
         } else if (this.displayLabelExternal) {
-            this.displayLabelExternal.string = `${Math.max(0, Math.floor(this.currentTime || 0))}s`;
+            this.displayLabelExternal.string = `${Math.max(0, Math.floor(this.currentTime || 0))}秒`;
         }
     }
 

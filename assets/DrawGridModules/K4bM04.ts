@@ -7,7 +7,7 @@ import SfxManager from '../Core/K4cC13';
 import TiliManager from '../Core/K4cC15';
 import AssetService from '../Core/K4cC01';
 import RewardService from '../Core/K4cC12';
-import { createLabel, createNode, createFullScreenOverlay, createCircle, addButtonFeedback, createRoundedCard, COLOR_GOLD, COLOR_WHITE, COLOR_TOOLBAR_BG, RADIUS_MD, getScreenSize } from '../Utils/K4cU07';
+import { createLabel, createNode, createFullScreenOverlay, createCircle, addButtonFeedback, addVideoAdBadge, createRoundedCard, COLOR_GOLD, COLOR_WHITE, COLOR_TOOLBAR_BG, RADIUS_MD, getScreenSize } from '../Utils/K4cU07';
 import { generateRandomLevel } from '../Game/K4cG05';
 import { generateDailyChallengeLevel } from '../Game/K4cG01';
 import { applyLevelConfigData, isValidLevelConfig, type LevelConfigData } from '../Game/K4cG04';
@@ -406,7 +406,7 @@ export function installK4bM04(target: any): void {
         }
 
         const valueLabel = this.survivalFoundTargetsLabel as Label | null;
-        this.setCounterPanelCaption(root, '找到猫猫:', valueLabel);
+        this.setCounterPanelCaption(root, '找到目标:', valueLabel);
         root.active = GameApp.gameMode === GameMode.survival;
         this.updateSurvivalFoundTargetsLabel?.();
         return root;
@@ -1684,11 +1684,11 @@ export function installK4bM04(target: any): void {
         }
     },
     getHintKindTitle: function (kind: HintKind): string {
-        return kind === 'target' ? '猫猫雷达' : '排除提示';
+        return kind === 'target' ? '遥控器定位' : '排除提示';
     },
     getHintKindDescription: function (kind: HintKind): string {
         return kind === 'target'
-            ? '直接定位一只猫猫。'
+            ? '直接定位一个遥控器位置。'
             : '按规则提示一批可排除格子。';
     },
     applyHintPurchaseIcon: function (card: Node, kind: HintKind): void {
@@ -1838,22 +1838,10 @@ export function installK4bM04(target: any): void {
         adG.lineWidth = 3;
         adG.roundRect(-92, -29, 184, 58, 29);
         adG.stroke();
-        const playIcon = createNode('HintPurchasePlayIcon', adBtn);
-        playIcon.getComponent(CcUITransform)?.setContentSize(42, 32);
-        playIcon.setPosition(-42, 0, 0);
-        const playG = playIcon.addComponent(Graphics);
-        playG.fillColor = COLOR_WHITE;
-        playG.roundRect(-21, -16, 42, 32, 6);
-        playG.fill();
-        playG.fillColor = new Color(255, 171, 22, 255);
-        playG.moveTo(-5, -9);
-        playG.lineTo(10, 0);
-        playG.lineTo(-5, 9);
-        playG.close();
-        playG.fill();
-        createLabel('HintPurchaseAdLabel', adBtn, '看广告', 27, COLOR_WHITE, true)
-            .node.getComponent(CcUITransform)?.setContentSize(112, 46);
-        adBtn.getChildByName('HintPurchaseAdLabel')?.setPosition(30, 0, 0);
+        addVideoAdBadge(adBtn, { name: 'HintPurchaseVideoAdBadge', x: -52, y: 0, width: 74, height: 40 });
+        createLabel('HintPurchaseAdLabel', adBtn, '免费获取', 25, COLOR_WHITE, true)
+            .node.getComponent(CcUITransform)?.setContentSize(104, 46);
+        adBtn.getChildByName('HintPurchaseAdLabel')?.setPosition(38, 0, 0);
         addButtonFeedback(adBtn);
         adBtn.on(Node.EventType.TOUCH_END, (event: EventTouch) => {
             event.propagationStopped = true;
@@ -1920,10 +1908,10 @@ export function installK4bM04(target: any): void {
         const root = this.hintPurchasePanelNode as Node | null;
 
         if (!RewardService.isRewardAdAvailable()) {
-            this.showHintPurchaseToast?.('暂无可用广告');
+            this.showHintPurchaseToast?.('暂无可用视频');
             return;
         }
-        this.showHintPurchaseToast?.('广告播放中');
+        this.showHintPurchaseToast?.('播放中');
 
         RewardService.requestReward((rewarded) => {
             if (!root?.isValid) return;
@@ -2030,7 +2018,7 @@ export function installK4bM04(target: any): void {
         const title = createLabel(
             'HintUnlockGuideTitle',
             cleanCard,
-            kind === 'target' ? '猫猫雷达已解锁' : '排除提示已解锁',
+            kind === 'target' ? '遥控器定位已解锁' : '排除提示已解锁',
             34,
             new Color(128, 75, 28, 255),
             true
@@ -2042,7 +2030,7 @@ export function installK4bM04(target: any): void {
             'HintUnlockGuideDesc',
             cleanCard,
             kind === 'target'
-                ? '可直接定位一只猫猫。\n赠送 1 个，点击收下。'
+                ? '可直接定位一个遥控器位置。\n赠送 1 个，点击收下。'
                 : '可按规则提示一批排除格。\n赠送 1 个，点击收下。',
             25,
             new Color(112, 100, 86, 255)
@@ -2137,7 +2125,7 @@ export function installK4bM04(target: any): void {
         const guideTitle = createLabel(
             'HintUnlockGuideTitle',
             guideInfoPanel,
-            kind === 'target' ? '猫猫雷达已解锁' : '排除提示已解锁',
+            kind === 'target' ? '遥控器定位已解锁' : '排除提示已解锁',
             24,
             new Color(133, 80, 35, 255),
             true
@@ -2149,7 +2137,7 @@ export function installK4bM04(target: any): void {
             'HintUnlockGuideDesc',
             guideInfoPanel,
             kind === 'target'
-                ? '可直接定位一只猫猫。'
+                ? '可直接定位一个遥控器位置。'
                 : '可按规则提示一批排除格。',
             19,
             new Color(121, 117, 109, 255)

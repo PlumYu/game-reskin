@@ -216,6 +216,61 @@ export function createAdButton(
     return createRoundedButton(name, parent, text, width, height, COLOR_AD_BLUE, COLOR_WHITE, 22, radius);
 }
 
+export type VideoAdBadgeOptions = {
+    name?: string;
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+    rotation?: number;
+    text?: string;
+};
+
+export function addVideoAdBadge(parent: Node, options: VideoAdBadgeOptions = {}): Node {
+    const width = options.width ?? 76;
+    const height = options.height ?? 42;
+    const badgeText = options.text ?? '';
+    const node = createNode(options.name ?? 'VideoAdBadge', parent);
+    node.setPosition(options.x ?? 0, options.y ?? 0, 0);
+    node.setRotationFromEuler(0, 0, options.rotation ?? 0);
+    node.getComponent(UITransform)?.setContentSize(new Size(width, height));
+
+    const g = node.addComponent(Graphics);
+    const radius = Math.max(6, Math.round(height * 0.17));
+    const hasText = badgeText.length > 0;
+    const iconCenterX = hasText ? -width * 0.25 : 0;
+    const cameraWidth = hasText ? Math.min(width * 0.42, height * 1.16) : Math.min(width * 0.62, height * 1.16);
+    const cameraHeight = Math.min(height * 0.68, cameraWidth * 0.64);
+    const lensTipX = iconCenterX + cameraWidth / 2 + Math.min(height * 0.16, width * 0.08);
+    const x = iconCenterX - cameraWidth / 2;
+    const y = -cameraHeight / 2;
+
+    g.fillColor = new Color(0, 0, 0, 235);
+    g.roundRect(x, y, cameraWidth, cameraHeight, radius);
+    g.fill();
+    g.fillColor = new Color(0, 0, 0, 235);
+    g.moveTo(iconCenterX + cameraWidth / 2 - 3, -cameraHeight * 0.24);
+    g.lineTo(lensTipX, -cameraHeight * 0.38);
+    g.lineTo(lensTipX, cameraHeight * 0.38);
+    g.lineTo(iconCenterX + cameraWidth / 2 - 3, cameraHeight * 0.24);
+    g.close();
+    g.fill();
+
+    g.fillColor = COLOR_WHITE;
+    g.moveTo(iconCenterX - cameraWidth * 0.24, -cameraHeight * 0.26);
+    g.lineTo(iconCenterX - cameraWidth * 0.24, cameraHeight * 0.26);
+    g.lineTo(iconCenterX + cameraWidth * 0.12, 0);
+    g.close();
+    g.fill();
+
+    if (badgeText) {
+        const label = createLabel('VideoAdBadgeText', node, badgeText, Math.max(12, Math.round(height * 0.34)), COLOR_WHITE, true);
+        label.node.getComponent(UITransform)?.setContentSize(new Size(width * 0.5, height));
+        label.node.setPosition(width * 0.2, 0, 0);
+    }
+    return node;
+}
+
 export function showToast(parent: Node, text: string): void {
     const existing = parent.getChildByName('toast');
     if (existing) existing.destroy();
