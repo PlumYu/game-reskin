@@ -11,7 +11,7 @@
     "6c48a": {
       "importer": "texture",
       "uuid": "e67a9992-462b-4834-b4e3-b8466939e7f3@6c48a",
-      "displayName": "cat_hint_panel_background",
+      "displayName": "fxxrz_hint_panel_background",
       "id": "6c48a",
       "name": "texture",
       "userData": {
@@ -35,7 +35,7 @@
     "f9941": {
       "importer": "sprite-frame",
       "uuid": "e67a9992-462b-4834-b4e3-b8466939e7f3@f9941",
-      "displayName": "cat_hint_panel_background",
+      "displayName": "fxxrz_hint_panel_background",
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {

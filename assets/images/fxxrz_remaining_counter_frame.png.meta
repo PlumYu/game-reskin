@@ -11,7 +11,7 @@
     "6c48a": {
       "importer": "texture",
       "uuid": "bcdf2c8e-606a-4cd9-9019-f7b8c559b374@6c48a",
-      "displayName": "cat_remaining_counter_frame",
+      "displayName": "fxxrz_remaining_counter_frame",
       "id": "6c48a",
       "name": "texture",
       "userData": {
@@ -35,7 +35,7 @@
     "f9941": {
       "importer": "sprite-frame",
       "uuid": "bcdf2c8e-606a-4cd9-9019-f7b8c559b374@f9941",
-      "displayName": "cat_remaining_counter_frame",
+      "displayName": "fxxrz_remaining_counter_frame",
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {

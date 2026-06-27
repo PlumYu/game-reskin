@@ -11,7 +11,7 @@
     "6c48a": {
       "importer": "texture",
       "uuid": "d22ffae1-3d96-4107-b1ee-216a696065cb@6c48a",
-      "displayName": "cat_coordinate_toggle_button",
+      "displayName": "fxxrz_coordinate_toggle_button",
       "id": "6c48a",
       "name": "texture",
       "userData": {
@@ -35,7 +35,7 @@
     "f9941": {
       "importer": "sprite-frame",
       "uuid": "d22ffae1-3d96-4107-b1ee-216a696065cb@f9941",
-      "displayName": "cat_coordinate_toggle_button",
+      "displayName": "fxxrz_coordinate_toggle_button",
       "id": "f9941",
       "name": "spriteFrame",
       "userData": {
