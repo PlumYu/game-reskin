@@ -26,16 +26,16 @@ export const RANK_SURVIVAL = 4;
 
 type RankType = typeof RANK_LEVEL | typeof RANK_SURVIVAL;
 
-const PANEL_BG = new Color(255, 248, 236, 255);
-const ROW_BG = new Color(255, 253, 247, 240);
-const SELF_ROW_BG = new Color(255, 235, 198, 255);
-const MUTED_BLUE = new Color(154, 118, 82, 255);
-const PANEL_TEXT = new Color(133, 86, 47, 255);
-const PANEL_ACCENT = new Color(237, 147, 48, 255);
-const PANEL_ACCENT_SOFT = new Color(255, 239, 212, 255);
-const PANEL_DIVIDER = new Color(235, 206, 166, 255);
-const PANEL_PAGE_MUTED = new Color(170, 133, 93, 255);
-const PANEL_CLOSE_BG = new Color(255, 239, 214, 255);
+const PANEL_BG = new Color(255, 249, 236, 255);
+const ROW_BG = new Color(255, 253, 247, 242);
+const SELF_ROW_BG = new Color(232, 250, 246, 255);
+const MUTED_BLUE = new Color(95, 132, 148, 255);
+const PANEL_TEXT = new Color(35, 76, 106, 255);
+const PANEL_ACCENT = new Color(42, 144, 196, 255);
+const PANEL_ACCENT_SOFT = new Color(232, 248, 248, 255);
+const PANEL_DIVIDER = new Color(113, 181, 208, 170);
+const PANEL_PAGE_MUTED = new Color(116, 146, 160, 255);
+const PANEL_CLOSE_BG = new Color(236, 250, 247, 255);
 
 function submitRankScores(onComplete?: () => void): void {
     const scores = [

@@ -14,7 +14,7 @@ import {
 
 const { ccclass } = _decorator;
 
-const FAIL_RED = new Color(235, 114, 72, 255);
+const FAIL_RED = new Color(42, 144, 196, 255);
 const GOLD = new Color(255, 196, 82, 255);
 const TEXT_SHADOW = new Color(0, 0, 0, 115);
 const REVIVE_BUTTON_WIDTH = 336;
@@ -138,7 +138,7 @@ export default class FailPanel extends Component {
         chip.setPosition(0, -25, 0);
         chip.getComponent(UITransform)?.setContentSize(new Size(96, 30));
         const g = chip.addComponent(Graphics);
-        g.fillColor = new Color(130, 38, 35, 215);
+        g.fillColor = new Color(22, 80, 116, 215);
         g.roundRect(-48, -15, 96, 30, 15);
         g.fill();
         createLabel('cost', chip, '⚡-15', 22, COLOR_WHITE, true).node.setPosition(0, 0, 0);
@@ -185,46 +185,41 @@ export default class FailPanel extends Component {
         g.ellipse(12 * s, -56 * s, 38 * s, 10 * s);
         g.fill();
 
-        g.fillColor = new Color(188, 50, 22, 150);
-        this.drawHeartPath(g, 7 * s, -9 * s, s * 1.05);
+        g.fillColor = new Color(242, 181, 58, 255);
+        g.circle(0, 0, 47 * s);
         g.fill();
-
-        g.fillColor = new Color(230, 68, 24, 255);
-        this.drawHeartPath(g, 4 * s, -5 * s, s * 1.03);
-        g.fill();
-
-        g.fillColor = new Color(255, 103, 39, 255);
-        this.drawHeartPath(g, 0, 0, s);
-        g.fill();
-
-        g.fillColor = new Color(255, 156, 84, 72);
-        this.drawHeartPath(g, -8 * s, 7 * s, s * 0.74);
-        g.fill();
-
-        g.fillColor = new Color(255, 255, 255, 196);
-        g.ellipse(-20 * s, 20 * s, 8 * s, 16 * s);
-        g.fill();
-        g.fillColor = new Color(255, 255, 255, 92);
-        g.ellipse(-29 * s, 4 * s, 8 * s, 11 * s);
-        g.fill();
-
-        g.strokeColor = new Color(255, 203, 168, 104);
-        g.lineWidth = Math.max(2, 2.1 * s);
-        this.drawHeartPath(g, -1 * s, 1 * s, s * 0.98);
+        g.strokeColor = new Color(112, 69, 31, 255);
+        g.lineWidth = Math.max(3, 4.4 * s);
+        g.circle(0, 0, 44 * s);
+        g.stroke();
+        g.strokeColor = new Color(255, 241, 159, 255);
+        g.lineWidth = Math.max(2, 2.8 * s);
+        g.circle(0, 0, 36 * s);
         g.stroke();
 
-        g.fillColor = new Color(213, 59, 22, 255);
-        g.roundRect(-13 * s, -56 * s, 26 * s, 14 * s, 6 * s);
+        g.fillColor = new Color(45, 148, 196, 255);
+        g.roundRect(-28 * s, -16 * s, 56 * s, 39 * s, 8 * s);
         g.fill();
-        g.fillColor = new Color(255, 141, 73, 170);
-        g.ellipse(-4 * s, -51 * s, 6 * s, 3 * s);
-        g.fill();
-
-        g.strokeColor = new Color(255, 220, 197, 120);
-        g.lineWidth = Math.max(1.5, 1.4 * s);
-        g.moveTo(0, -64 * s);
-        g.bezierCurveTo(8 * s, -78 * s, -7 * s, -89 * s, 4 * s, -103 * s);
+        g.strokeColor = new Color(22, 77, 124, 255);
+        g.lineWidth = Math.max(2, 2.6 * s);
+        g.roundRect(-28 * s, -16 * s, 56 * s, 39 * s, 8 * s);
         g.stroke();
+
+        g.fillColor = new Color(255, 225, 139, 255);
+        g.roundRect(-18 * s, -31 * s, 36 * s, 13 * s, 6 * s);
+        g.fill();
+        g.strokeColor = new Color(103, 67, 33, 255);
+        g.lineWidth = Math.max(1.5, 2 * s);
+        g.roundRect(-18 * s, -31 * s, 36 * s, 13 * s, 6 * s);
+        g.stroke();
+
+        g.fillColor = new Color(235, 249, 253, 255);
+        g.roundRect(-21 * s, -4 * s, 20 * s, 22 * s, 3 * s);
+        g.fill();
+        g.roundRect(6 * s, 0, 22 * s, 5 * s, 2 * s);
+        g.fill();
+        g.roundRect(6 * s, 10 * s, 18 * s, 5 * s, 2 * s);
+        g.fill();
         return node;
     }
 

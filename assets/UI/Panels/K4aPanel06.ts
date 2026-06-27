@@ -11,16 +11,16 @@ import {
 
 const { ccclass } = _decorator;
 
-const SETTING_PANEL_BG = new Color(255, 247, 233, 255);
-const SETTING_PANEL_LINE = new Color(227, 182, 118, 225);
-const SETTING_PANEL_SHADOW = new Color(118, 77, 31, 44);
-const SETTING_ROW_BG = new Color(255, 252, 245, 240);
-const SETTING_ROW_LINE = new Color(233, 201, 159, 188);
-const SETTING_TEXT = new Color(118, 76, 42, 255);
-const SETTING_MUTED = new Color(160, 118, 74, 255);
-const SETTING_TOGGLE_ON = new Color(241, 152, 67, 255);
-const SETTING_TOGGLE_OFF = new Color(216, 198, 173, 255);
-const SETTING_ICON_BG = new Color(255, 238, 208, 255);
+const SETTING_PANEL_BG = new Color(255, 249, 236, 255);
+const SETTING_PANEL_LINE = new Color(33, 133, 190, 230);
+const SETTING_PANEL_SHADOW = new Color(18, 54, 80, 48);
+const SETTING_ROW_BG = new Color(255, 253, 247, 242);
+const SETTING_ROW_LINE = new Color(113, 181, 208, 170);
+const SETTING_TEXT = new Color(35, 76, 106, 255);
+const SETTING_MUTED = new Color(95, 132, 148, 255);
+const SETTING_TOGGLE_ON = new Color(45, 168, 178, 255);
+const SETTING_TOGGLE_OFF = new Color(192, 211, 216, 255);
+const SETTING_ICON_BG = new Color(236, 250, 247, 255);
 
 @ccclass('SettingPanel')
 export default class SettingPanel extends Component {
@@ -106,7 +106,7 @@ export default class SettingPanel extends Component {
             const backH = 56;
             backUt.setContentSize(new Size(backW, backH));
             const backG = backNode.addComponent(Graphics);
-            backG.fillColor = new Color(236, 129, 72, 245);
+            backG.fillColor = new Color(44, 145, 193, 245);
             backG.roundRect(-backW / 2, -backH / 2, backW, backH, 18);
             backG.fill();
             createLabel('backLabel', backNode, '退出本局', 22, COLOR_WHITE, true);
@@ -120,10 +120,10 @@ export default class SettingPanel extends Component {
         const closeUt = closeNode.getComponent(UITransform)!;
         closeUt.setContentSize(new Size(64, 64));
         const closeG = closeNode.addComponent(Graphics);
-        closeG.fillColor = new Color(244, 153, 73, 255);
+        closeG.fillColor = new Color(42, 144, 196, 255);
         closeG.circle(0, 0, 32);
         closeG.fill();
-        closeG.strokeColor = new Color(255, 242, 221, 255);
+        closeG.strokeColor = new Color(255, 238, 189, 255);
         closeG.lineWidth = 3;
         closeG.circle(0, 0, 29);
         closeG.stroke();
@@ -377,7 +377,7 @@ export default class SettingPanel extends Component {
         const cardH = 560;
         card.getComponent(UITransform)!.setContentSize(new Size(cardW, cardH));
         const cardG = card.addComponent(Graphics);
-        cardG.fillColor = new Color(130, 85, 42, 34);
+        cardG.fillColor = new Color(18, 54, 80, 40);
         cardG.roundRect(-cardW / 2 + 8, -cardH / 2 - 10, cardW - 16, cardH, 44);
         cardG.fill();
         cardG.fillColor = SETTING_PANEL_BG;
@@ -393,7 +393,7 @@ export default class SettingPanel extends Component {
         messageBox.setPosition(0, 62, 0);
         messageBox.getComponent(UITransform)!.setContentSize(new Size(messageW, messageH));
         const messageG = messageBox.addComponent(Graphics);
-        messageG.fillColor = new Color(255, 240, 218, 255);
+        messageG.fillColor = new Color(236, 250, 247, 255);
         messageG.roundRect(-messageW / 2, -messageH / 2, messageW, messageH, 28);
         messageG.fill();
 
@@ -401,7 +401,7 @@ export default class SettingPanel extends Component {
         question.node.getComponent(UITransform)!.setContentSize(new Size(messageW - 50, 44));
         question.node.setPosition(0, 26, 0);
 
-        const warning = createLabel('SurvivalExitWarning', messageBox, '主动退出会直接结算本次挑战！', 25, new Color(214, 100, 73, 255), true);
+        const warning = createLabel('SurvivalExitWarning', messageBox, '主动退出会直接结算本次挑战！', 25, new Color(207, 121, 35, 255), true);
         warning.node.getComponent(UITransform)!.setContentSize(new Size(messageW - 44, 46));
         warning.node.setPosition(0, -22, 0);
         warning.overflow = Label.Overflow.SHRINK;
@@ -412,10 +412,10 @@ export default class SettingPanel extends Component {
         const settleH = 76;
         settleBtn.getComponent(UITransform)!.setContentSize(new Size(settleW, settleH));
         const settleG = settleBtn.addComponent(Graphics);
-        settleG.fillColor = new Color(173, 109, 51, 62);
+        settleG.fillColor = new Color(20, 79, 111, 62);
         settleG.roundRect(-settleW / 2 + 3, -settleH / 2 - 6, settleW - 6, settleH, 30);
         settleG.fill();
-        settleG.fillColor = new Color(237, 141, 64, 255);
+        settleG.fillColor = new Color(42, 144, 196, 255);
         settleG.roundRect(-settleW / 2, -settleH / 2, settleW, settleH, 30);
         settleG.fill();
         createLabel('SurvivalExitSettleLabel', settleBtn, '结算', 32, COLOR_WHITE, true);
@@ -426,7 +426,7 @@ export default class SettingPanel extends Component {
         closeNode.setPosition(0, -330, 0);
         closeNode.getComponent(UITransform)!.setContentSize(new Size(72, 72));
         const closeG = closeNode.addComponent(Graphics);
-        closeG.fillColor = new Color(123, 85, 50, 188);
+        closeG.fillColor = new Color(48, 103, 132, 188);
         closeG.circle(0, 0, 34);
         closeG.fill();
         closeG.strokeColor = new Color(255, 255, 255, 245);

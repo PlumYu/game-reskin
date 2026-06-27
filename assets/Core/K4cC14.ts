@@ -53,7 +53,7 @@ export const THEME_HIDDEN_CHALLENGES: readonly ThemeHiddenChallengeConfig[] = [
 export const THEME_RULE_CARD_TEXTS = {
     left: '每种工位\n藏1名目标',
     middle: '每行每列\n各1名',
-    right: '目标之间\n不相邻',
+    right: '目标间\n不相邻',
 } as const;
 
 export const THEME_RULE_LABEL_MATCH = {

@@ -45,8 +45,8 @@ const GAMEPLAY_HEART_CONTAINER_SCALE = 1.16;
 const GAMEPLAY_RULE_BOX_SHIFT_Y = 18;
 const RULE_BOX_WIDTH = 716;
 const RULE_BOX_HEIGHT = 128;
-const RULE_SIDE_COLUMN_WIDTH = 218;
-const RULE_MIDDLE_COLUMN_WIDTH = 280;
+const RULE_SIDE_COLUMN_WIDTH = 240;
+const RULE_MIDDLE_COLUMN_WIDTH = 236;
 const RULE_VIOLATION_FLASH_HEIGHT = 108;
 
 export function installK4bM04(target: any): void {
@@ -695,11 +695,11 @@ export function installK4bM04(target: any): void {
         bg.setPosition(0, 0, 0);
         const bgGraphics = bg.getComponent(Graphics) || bg.addComponent(Graphics);
         bgGraphics.clear();
-        bgGraphics.fillColor = new Color(255, 255, 255, 252);
+        bgGraphics.fillColor = new Color(255, 250, 238, 252);
         bgGraphics.roundRect(-boxWidth / 2, -boxHeight / 2, boxWidth, boxHeight, 48);
         bgGraphics.fill();
-        bgGraphics.strokeColor = new Color(220, 226, 236, 210);
-        bgGraphics.lineWidth = 2;
+        bgGraphics.strokeColor = new Color(33, 133, 190, 230);
+        bgGraphics.lineWidth = 3;
         bgGraphics.roundRect(-boxWidth / 2 + 1, -boxHeight / 2 + 1, boxWidth - 2, boxHeight - 2, 47);
         bgGraphics.stroke();
 
@@ -709,17 +709,17 @@ export function installK4bM04(target: any): void {
         const labelConfigs = [
             { label: this.ruleLeftLabel, x: leftX, width: sideColumnWidth },
             { label: this.ruleMiddleLabel, x: 0, width: middleColumnWidth },
-            { label: this.ruleRightLabel, x: rightX, width: sideColumnWidth },
+            { label: this.ruleRightLabel, x: rightX, width: sideColumnWidth + 18 },
         ];
         labelConfigs.forEach(({ label, x, width }) => {
             const labelNode = label.node;
             labelNode.setSiblingIndex(parent.children.length - 1);
             labelNode.setPosition(x, 0, labelNode.position.z);
-            labelNode.getComponent(CcUITransform)?.setContentSize(width - 18, 82);
-            const longestLine = label.string.split('\n').reduce((max: number, line: string) => Math.max(max, line.length), 0);
-            label.fontSize = longestLine >= 6 ? 24 : 27;
-            label.lineHeight = 32;
-            label.overflow = Label.Overflow.SHRINK;
+            labelNode.getComponent(CcUITransform)?.setContentSize(width - 8, 68);
+            label.fontSize = 22;
+            label.lineHeight = 29;
+            label.spacingX = 0;
+            label.overflow = Label.Overflow.NONE;
             label.enableWrapText = false;
             label.color = textColor;
             label.isBold = false;
@@ -852,14 +852,14 @@ export function installK4bM04(target: any): void {
         burstRoot.setSiblingIndex(heartNode.getSiblingIndex() + 1);
 
         const pieces = [
-            { x: -28, y: 22, r: -42, s: 15, c: new Color(255, 71, 92, 255), d: 0 },
-            { x: -20, y: -24, r: -95, s: 12, c: new Color(218, 34, 62, 255), d: 0.02 },
-            { x: 0, y: 30, r: 28, s: 10, c: new Color(255, 126, 145, 255), d: 0.01 },
-            { x: 22, y: 20, r: 64, s: 14, c: new Color(255, 72, 96, 255), d: 0.03 },
-            { x: 28, y: -18, r: 116, s: 11, c: new Color(190, 28, 56, 255), d: 0.04 },
-            { x: -7, y: -32, r: 176, s: 13, c: new Color(255, 92, 112, 255), d: 0.02 },
-            { x: -36, y: 0, r: -135, s: 8, c: new Color(255, 184, 190, 255), d: 0.05 },
-            { x: 36, y: 2, r: 142, s: 8, c: new Color(255, 184, 190, 255), d: 0.05 }
+            { x: -28, y: 22, r: -42, s: 15, c: new Color(42, 144, 196, 255), d: 0 },
+            { x: -20, y: -24, r: -95, s: 12, c: new Color(28, 93, 142, 255), d: 0.02 },
+            { x: 0, y: 30, r: 28, s: 10, c: new Color(255, 196, 82, 255), d: 0.01 },
+            { x: 22, y: 20, r: 64, s: 14, c: new Color(46, 168, 178, 255), d: 0.03 },
+            { x: 28, y: -18, r: 116, s: 11, c: new Color(19, 72, 111, 255), d: 0.04 },
+            { x: -7, y: -32, r: 176, s: 13, c: new Color(113, 181, 208, 255), d: 0.02 },
+            { x: -36, y: 0, r: -135, s: 8, c: new Color(255, 232, 142, 255), d: 0.05 },
+            { x: 36, y: 2, r: 142, s: 8, c: new Color(255, 232, 142, 255), d: 0.05 }
         ];
 
         for (let i = 0; i < pieces.length; i++) {
