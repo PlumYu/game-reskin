@@ -44,6 +44,8 @@ cache/
 *.log
 *.tmp
 *.temp
+/oss-upload/
+/.worktrees/
 
 # IDE and editor state
 .idea/
