@@ -23,9 +23,9 @@ type TargetFrameLayout = {
 };
 
 const ENABLE_EXCLUDE_HINT_PREVIEW_EFFECT = false;
-const HINT_PANEL_BACKGROUND_PATH = 'images/cat_hint_panel_banner';
-const HINT_PANEL_TARGET_ICON_PATH = 'images/cat_hint_find_button';
-const HINT_PANEL_EXCLUDE_ICON_PATH = 'images/cat_hint_exclude_button';
+const HINT_PANEL_BACKGROUND_PATH = 'images/fxxrz_hint_panel_banner';
+const HINT_PANEL_TARGET_ICON_PATH = 'images/fxxrz_hint_find_button';
+const HINT_PANEL_EXCLUDE_ICON_PATH = 'images/fxxrz_hint_exclude_button';
 const HINT_PANEL_CARD_WIDTH = 628;
 const HINT_PANEL_CARD_HEIGHT = 154;
 const HINT_PANEL_CARD_Y = 342;

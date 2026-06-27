@@ -103,7 +103,7 @@ export function installK4bM09(target: any): void {
         }
         const requiredCount = this.getGuideRequiredMarkCount();
         if (this.checkGuideIndex.length >= requiredCount) {
-            this.showHideoutToast('不错！', v3(0, 260, 0), new Color(255, 238, 92, 255));
+            this.showFxxrzToast('不错！', v3(0, 260, 0), new Color(255, 238, 92, 255));
             this.scheduleOnce(() => this.showGuide(this.guideStep + 1), 0.18);
         } else {
             const remaining = this.getIncompleteGuideCells();
@@ -245,7 +245,7 @@ export function installK4bM09(target: any): void {
             this._isSwipeGuideMode = false;
             GameApp.user.firstGame = 2;
             GameApp.user.save();
-            this.showHideoutToast('滑动排除已学会', v3(0, 260, 0), new Color(255, 238, 92, 255));
+            this.showFxxrzToast('滑动排除已学会', v3(0, 260, 0), new Color(255, 238, 92, 255));
             this.scheduleOnce(() => this.clearGuideOverlay(), 0.8);
         } else {
             this.showGuideFingerAt(remaining[0]);
@@ -611,7 +611,7 @@ export function installK4bM09(target: any): void {
         event.propagationStopped = true;
         SfxManager.instance.playUiClick();
         if (this.showGuideFinalTargetHint?.()) return;
-        this.showHideoutToast('这一步先自己想想', v3(0, 300, 0), new Color(180, 190, 205, 255));
+        this.showFxxrzToast('这一步先自己想想', v3(0, 300, 0), new Color(180, 190, 205, 255));
     },
     showGuideFinalTargetHint: function (): boolean {
         if (this.isGameOver) return false;
@@ -652,7 +652,7 @@ export function installK4bM09(target: any): void {
             this.guideOverlayNode.setSiblingIndex(Math.max(0, this.hintPanelNode.getSiblingIndex() - 1));
             this.hintPanelNode.setSiblingIndex(this.guideOverlayNode.getSiblingIndex() + 1);
         }
-        this.showHideoutToast(`连点这里找出${THEME_GAMEPLAY_COPY.target}`, v3(0, 300, 0), new Color(255, 238, 92, 255));
+        this.showFxxrzToast(`连点这里找出${THEME_GAMEPLAY_COPY.target}`, v3(0, 300, 0), new Color(255, 238, 92, 255));
         this.renderGrid();
         return true;
     },
@@ -700,7 +700,7 @@ export function installK4bM09(target: any): void {
                 this.guideOverlayNode.setSiblingIndex(Math.max(0, this.hintPanelNode.getSiblingIndex() - 1));
                 this.hintPanelNode.setSiblingIndex(this.guideOverlayNode.getSiblingIndex() + 1);
             }
-            this.showHideoutToast('这些格子可以先排除', v3(0, 300, 0), new Color(255, 238, 92, 255));
+            this.showFxxrzToast('这些格子可以先排除', v3(0, 300, 0), new Color(255, 238, 92, 255));
             this.renderGrid();
             return true;
         };
@@ -758,7 +758,7 @@ export function installK4bM09(target: any): void {
                 this.guideOverlayNode.setSiblingIndex(Math.max(0, this.hintPanelNode.getSiblingIndex() - 1));
                 this.hintPanelNode.setSiblingIndex(this.guideOverlayNode.getSiblingIndex() + 1);
             }
-            this.showHideoutToast(`这些格子里可能藏着${THEME_GAMEPLAY_COPY.target}，连点找出来`, v3(0, 300, 0), new Color(255, 238, 92, 255));
+            this.showFxxrzToast(`这些格子里可能藏着${THEME_GAMEPLAY_COPY.target}，连点找出来`, v3(0, 300, 0), new Color(255, 238, 92, 255));
             this.renderGrid();
             return true;
         }

@@ -300,7 +300,7 @@ export default class FailPanel extends Component {
             onLoaded(this.targetFrame);
             return;
         }
-        AssetService.loadSpriteFrame('characters/cat_menu_idle_static', frame => {
+        AssetService.loadSpriteFrame('characters/fxxrz_menu_idle_static', frame => {
             this.targetFrame = frame;
             onLoaded(frame);
         }, 'smooth');

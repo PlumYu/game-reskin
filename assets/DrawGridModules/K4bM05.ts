@@ -245,10 +245,10 @@ export function installK4bM05(target: any): void {
         this.toolbarContainer = container;
 
         const tools: { name: string; cost: number; size: number; iconSize: number; handler: () => void; spritePath: string }[] = [
-            { name: '清记录', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolClear.bind(this), spritePath: 'images/cat_clear_marks_button' },
-            { name: THEME_GAMEPLAY_COPY.targetTool, cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/cat_hint_find_button' },
-            { name: '排除线索', cost: EXCLUDE_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolHint.bind(this), spritePath: 'images/cat_hint_exclude_button' },
-            { name: '坐标线', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolCoordinate.bind(this), spritePath: 'images/cat_coordinate_toggle_button' },
+            { name: '清记录', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolClear.bind(this), spritePath: 'images/fxxrz_clear_marks_button' },
+            { name: THEME_GAMEPLAY_COPY.targetTool, cost: TARGET_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolReveal.bind(this), spritePath: 'images/fxxrz_hint_find_button' },
+            { name: '排除线索', cost: EXCLUDE_HINT_COIN_COST, size: cardSize, iconSize: 58, handler: this.onToolHint.bind(this), spritePath: 'images/fxxrz_hint_exclude_button' },
+            { name: '坐标线', cost: 0, size: largeCardSize, iconSize: largeIconSize, handler: this.onToolCoordinate.bind(this), spritePath: 'images/fxxrz_coordinate_toggle_button' },
         ];
 
         const gap = 16;
@@ -312,7 +312,7 @@ export function installK4bM05(target: any): void {
         this.markAnimationTokens = this.markAnimationTokens.map((token: number) => (token || 0) + 1);
         this.renderGrid();
         SfxManager.instance.playUiClick();
-        this.showHideoutToast('撤回排查记录', v3(0, 330, 0), new Color(255, 238, 92, 255));
+        this.showFxxrzToast('撤回排查记录', v3(0, 330, 0), new Color(255, 238, 92, 255));
     },
     onToolReveal: function (): void {
         if (this.isGameOver) return;
@@ -348,7 +348,7 @@ export function installK4bM05(target: any): void {
     buyHintCount: function (kind: HintKind): boolean {
         const cost = this.getHintCoinCost(kind);
         if (GameApp.user.coin < cost) {
-            this.showHideoutToast(THEME_CURRENCY_COPY.insufficient, v3(0, 330, 0), new Color(255, 95, 95, 255));
+            this.showFxxrzToast(THEME_CURRENCY_COPY.insufficient, v3(0, 330, 0), new Color(255, 95, 95, 255));
             this.refreshHintPurchasePanel?.();
             return false;
         }
@@ -382,7 +382,7 @@ export function installK4bM05(target: any): void {
 
         if (hiddenTargetIndices.length <= 0) {
             console.log("所有目标都已经找齐或翻开了！");
-            this.showHideoutToast(`所有${THEME_GAMEPLAY_COPY.target}都已经找齐了`, v3(0, 330, 0), new Color(180, 190, 205, 255));
+            this.showFxxrzToast(`所有${THEME_GAMEPLAY_COPY.target}都已经找齐了`, v3(0, 330, 0), new Color(180, 190, 205, 255));
             return;
         }
 
@@ -412,7 +412,7 @@ export function installK4bM05(target: any): void {
             label.string = `${cellName || '高亮格子'}被${THEME_GAMEPLAY_COPY.targetTool}锁定；点一键应用，把${THEME_GAMEPLAY_COPY.target}找出来。`;
         }
         this.setHintPanelShown?.(true);
-        this.showHideoutToast(`${THEME_GAMEPLAY_COPY.targetTool}已锁定目标`, v3(0, 330, 0), new Color(255, 238, 92, 255));
+        this.showFxxrzToast(`${THEME_GAMEPLAY_COPY.targetTool}已锁定目标`, v3(0, 330, 0), new Color(255, 238, 92, 255));
         this.renderGrid();
     },
     });

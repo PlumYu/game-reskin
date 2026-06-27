@@ -18,12 +18,12 @@ interface SkinDef {
 }
 
 const SKINS: SkinDef[] = [
-    { id: 1, name: '经典猫', cost: 0, color: new Color(232, 184, 75, 255) },
-    { id: 2, name: '火焰猫', cost: 300, color: new Color(220, 80, 50, 255) },
-    { id: 3, name: '冰霜猫', cost: 300, color: new Color(80, 180, 240, 255) },
-    { id: 4, name: '暗影猫', cost: 500, color: new Color(120, 60, 200, 255) },
-    { id: 5, name: '黄金猫', cost: 800, color: new Color(255, 215, 0, 255) },
-    { id: 6, name: '彩虹猫', cost: 1200, color: new Color(255, 100, 180, 255) },
+    { id: 1, name: '基础工牌', cost: 0, color: new Color(232, 184, 75, 255) },
+    { id: 2, name: '热血工牌', cost: 300, color: new Color(220, 80, 50, 255) },
+    { id: 3, name: '冰蓝工牌', cost: 300, color: new Color(80, 180, 240, 255) },
+    { id: 4, name: '夜色工牌', cost: 500, color: new Color(120, 60, 200, 255) },
+    { id: 5, name: '金色工牌', cost: 800, color: new Color(255, 215, 0, 255) },
+    { id: 6, name: '彩虹工牌', cost: 1200, color: new Color(255, 100, 180, 255) },
 ];
 
 @ccclass('SkinPanel')
@@ -58,7 +58,7 @@ export default class SkinPanel extends Component {
         // 标题
         createLabel('title', card, '皮肤商店', 30, COLOR_GOLD, true).node.setPosition(0, 230, 0);
 
-        // 金币显示
+        // 工牌币显示
         this.coinLabel = createLabel('coin', card, '', 20, COLOR_GOLD);
         this.coinLabel.node.setPosition(0, 195, 0);
         this.updateCoinDisplay();

@@ -75,7 +75,7 @@ export class DrawGrid extends Component {
     @property({ type: Node, tooltip: '存放3个爱心的底框节点' })
     public heartContainer: Node = null!;
 
-    @property({ type: Label, tooltip: '金币数量标签' })
+    @property({ type: Label, tooltip: '工牌币数量标签' })
     public coinLabel: Label = null!;
 
     @property({ type: Label, tooltip: '剩余目标数量标签' })
@@ -102,7 +102,7 @@ export class DrawGrid extends Component {
     private readonly TARGET_FOUND_ACTION_DURATION: number = 0.8;
     private readonly TARGET_IDLE_REST_DELAY: number = 0.34;
     private readonly TARGET_IDLE_ACTION_LOCK_PAD_MS: number = 150;
-    private readonly hideoutRoundTitles: string[] = [...THEME_ROUND_TITLES];
+    private readonly fxxrzRoundTitles: string[] = [...THEME_ROUND_TITLES];
     private readonly hiddenChallenges: readonly HiddenChallengeConfig[] = THEME_HIDDEN_CHALLENGES;
     private readonly ruleCardTexts = THEME_RULE_CARD_TEXTS;
 
@@ -272,8 +272,8 @@ export class DrawGrid extends Component {
     private hintUsedThisLevel: boolean = false;
     private lastHintBadgeTargetCount: number = -1;
     private lastHintBadgeExcludeCount: number = -1;
-    private hideoutFeedbackLastTime: number = 0;
-    private hideoutThemeVersion: number = 0;
+    private fxxrzFeedbackLastTime: number = 0;
+    private fxxrzThemeVersion: number = 0;
 
     // --- guide state ---
     private _isGuideMode: boolean = false;
@@ -406,10 +406,10 @@ export class DrawGrid extends Component {
         GameApp.isStartGame = true;
         this.setGameUIVisible(true);
 
-        if (params.gold !== undefined) {
-            GameApp.user.coin = params.gold;
+        if (params.coin !== undefined) {
+            GameApp.user.coin = params.coin;
             GameApp.user.save();
-            console.log('[DrawGrid] debug gold set to', params.gold);
+            console.log('[DrawGrid] debug coin set to', params.coin);
         }
 
         if (mode === 'survival') {
@@ -439,7 +439,7 @@ export class DrawGrid extends Component {
         return true;
     }
 
-    private getBrowserLaunchParams(): { mode: 'main' | 'survival' | 'daily_challenge'; stage: number; gold?: number } | null {
+    private getBrowserLaunchParams(): { mode: 'main' | 'survival' | 'daily_challenge'; stage: number; coin?: number } | null {
         const search = (globalThis as any)?.location?.search;
         if (typeof search !== 'string' || search.length <= 1) return null;
 
@@ -461,12 +461,12 @@ export class DrawGrid extends Component {
             : mode === 'daily_challenge' ? DAILY_CHALLENGE_LEVEL_COUNT : MAIN_LEVEL_COUNT;
         const stage = Math.min(maxStage, Math.max(1, parsedStage));
 
-        const result: { mode: 'main' | 'survival' | 'daily_challenge'; stage: number; gold?: number } = { mode, stage };
-        const rawGold = params.get('gold');
-        if (rawGold) {
-            const parsedGold = Math.floor(Number(rawGold));
-            if (Number.isFinite(parsedGold) && parsedGold >= 0) {
-                result.gold = parsedGold;
+        const result: { mode: 'main' | 'survival' | 'daily_challenge'; stage: number; coin?: number } = { mode, stage };
+        const rawCoin = params.get('coin');
+        if (rawCoin) {
+            const parsedCoin = Math.floor(Number(rawCoin));
+            if (Number.isFinite(parsedCoin) && parsedCoin >= 0) {
+                result.coin = parsedCoin;
             }
         }
         return result;

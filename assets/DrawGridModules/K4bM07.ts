@@ -305,7 +305,7 @@ export function installK4bM07(target: any): void {
             this.lastMarkFeedbackTime = now;
         }
         if (forceToast) {
-            this.showCellHideoutFeedback(
+            this.showCellFxxrzFeedback(
                 state ? '先排除' : '再看看',
                 index,
                 state ? new Color(120, 220, 255, 255) : new Color(255, 238, 92, 255),
@@ -479,7 +479,7 @@ export function installK4bM07(target: any): void {
             const remainingAfterReveal = Math.max(0, this.totalTargets - this.targetsFound);
             this.updateRemainingLabel();
             if (!this.hasBalloonNormalFrame(index)) {
-                SfxManager.instance.playCatFound();
+                SfxManager.instance.playBadgeFound();
             }
             SfxManager.instance.vibrateRevealCell();
             this.playJellyPressFeedback(index, 'success');
@@ -488,7 +488,7 @@ export function installK4bM07(target: any): void {
                 : remainingAfterReveal === 1
                     ? '就差最后一格'
                     : '锁定一个';
-            this.showCellHideoutFeedback(successText, index, new Color(255, 238, 92, 255), true);
+            this.showCellFxxrzFeedback(successText, index, new Color(255, 238, 92, 255), true);
 
             // 生存模式时间奖励要立即生效，避免等目标工牌出现动画结束才跳时间。
             if (GameApp.gameMode === GameMode.survival) {
@@ -527,7 +527,7 @@ export function installK4bM07(target: any): void {
             }
 
             // 未藏目标工牌的格子显示红 X
-            SfxManager.instance.playEmptyHideout();
+            SfxManager.instance.playEmptyOfficeTap();
             SfxManager.instance.vibrateRevealCell();
             this.playJellyPressFeedback(index, 'mistake');
             this.playMistakeFeedback(index);
@@ -566,7 +566,7 @@ export function installK4bM07(target: any): void {
                     }
                 }
             }
-            this.showCellHideoutFeedback(mistakeText, index, new Color(255, 95, 95, 255), true);
+            this.showCellFxxrzFeedback(mistakeText, index, new Color(255, 95, 95, 255), true);
             this.scheduleSceneHintGuidePrompt?.(2);
 
             const animState = { progress: 0 };
@@ -651,7 +651,7 @@ export function installK4bM07(target: any): void {
                 this.saveGameData();
                 this.syncProgressLabels();
                 if (hiddenChallengeResult) {
-                    this.showHideoutToast(hiddenChallengeResult, v3(0, 190, 0), new Color(255, 238, 92, 255));
+                    this.showFxxrzToast(hiddenChallengeResult, v3(0, 190, 0), new Color(255, 238, 92, 255));
                 }
             }
 

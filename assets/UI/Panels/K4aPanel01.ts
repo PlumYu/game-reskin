@@ -212,7 +212,7 @@ export default class MainPanel extends Component {
             return;
         }
 
-        const path = 'characters/cat_menu_idle';
+        const path = 'characters/fxxrz_menu_idle';
         this.loadMenuIdleFirstFrame(path);
         if (!this.menuIdleSequenceRequested) {
             this.menuIdleSequenceRequested = true;
@@ -250,7 +250,7 @@ export default class MainPanel extends Component {
 
     private loadMenuIdleFirstFrame(path: string): void {
         PerfDebug.begin('MainPanel.menuIdle first frame', { path });
-        AssetService.loadSpriteFrame('characters/cat_menu_idle_static', frame => {
+        AssetService.loadSpriteFrame('characters/fxxrz_menu_idle_static', frame => {
             PerfDebug.end('MainPanel.menuIdle first frame', { ok: !!frame });
             if (!frame || !this.node || !this.node.isValid || !this.menuIdleSprite || this.menuIdleFrames.length > 0) return;
             this.menuIdleSprite.spriteFrame = frame;
@@ -649,9 +649,9 @@ export default class MainPanel extends Component {
         const sprite = sparkle.addComponent(Sprite);
         sprite.sizeMode = Sprite.SizeMode.CUSTOM;
         sprite.trim = false;
-        AssetService.loadSpriteFrame('effects/cat_reward_sparkle', frame => {
+        AssetService.loadSpriteFrame('effects/fxxrz_reward_sparkle', frame => {
             if (!frame) {
-                console.error('[MainPanel] required sparkle sprite missing: effects/cat_reward_sparkle');
+                console.error('[MainPanel] required sparkle sprite missing: effects/fxxrz_reward_sparkle');
                 return;
             }
             if (!sparkle.isValid) return;

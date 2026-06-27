@@ -33,9 +33,9 @@ export function installK4bM01(target: any): void {
             PerfDebug.end('DrawGrid.remainingTargetIcon', { ok: !!frame });
         };
 
-        AssetService.loadSpriteFrame('characters/cat_menu_idle_static', frame => {
+        AssetService.loadSpriteFrame('characters/fxxrz_menu_idle_static', frame => {
             if (!frame) {
-                const message = '[DrawGrid] required remaining target icon missing: characters/cat_menu_idle_static';
+                const message = '[DrawGrid] required remaining target icon missing: characters/fxxrz_menu_idle_static';
                 console.error(message);
                 PerfDebug.end('DrawGrid.remainingTargetIcon', { ok: false });
                 throw new Error(message);
@@ -178,7 +178,7 @@ export function installK4bM01(target: any): void {
         this.loadMenuDanceFrames();
     },
     loadMenuDanceFrames: function (): void {
-        const path = 'characters/cat_menu_idle';
+        const path = 'characters/fxxrz_menu_idle';
         this.targetMenuDanceLoading = true;
         PerfDebug.begin('DrawGrid.menuDanceFrames', { path });
         AssetService.loadSpriteFrameDir(path, frames => {
@@ -423,7 +423,7 @@ export function installK4bM01(target: any): void {
         this.syncProgressLabels();
         this.updateRemainingLabel();
         this.resetHearts();
-        this.prepareLevelHideoutTheme();
+        this.prepareLevelFxxrzTheme();
         this.playRuleBoxIntro();
         this.playGridIntroAnimation();
         // Found targets now use the unified main-menu dance sprite, so color-specific

@@ -7,7 +7,7 @@ export const GAME_THEME_PROFILE = {
     },
     storage: {
         userData: 'fxxrz_user_data',
-        privacyAgreement: 'cat_hideout_privacy_agreed_v1',
+        privacyAgreement: 'fxxrz_privacy_agreed_v1',
     },
 } as const;
 

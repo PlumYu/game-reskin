@@ -65,7 +65,7 @@ export function installK4bM06(target: any): void {
             return;
         }
         this.hintUsedThisLevel = true;
-        this.showHideoutToast(
+        this.showFxxrzToast(
             shown ? '给你一条线索' : '这一步先自己想想',
             v3(0, 330, 0),
             shown ? new Color(255, 238, 92, 255) : new Color(180, 190, 205, 255)

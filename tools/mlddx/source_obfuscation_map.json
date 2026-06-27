@@ -2,6 +2,7 @@
   "version": 1,
   "scope": "mlddx source module rename batch 1",
   "entries": [
+    { "oldFile": "assets/GameBoard/CatHideoutBoard.ts", "newFile": "assets/GameBoard/FxxrzOfficeBoard.ts", "tokenRename": false },
     { "oldFile": "assets/UI/Panels/CatHomeMenuPanel.ts", "newFile": "assets/UI/Panels/K4aPanel01.ts" },
     { "oldFile": "assets/UI/Panels/CatLevelVictoryPanel.ts", "newFile": "assets/UI/Panels/K4aPanel02.ts" },
     { "oldFile": "assets/UI/Panels/CatLevelFailedPanel.ts", "newFile": "assets/UI/Panels/K4aPanel03.ts" },

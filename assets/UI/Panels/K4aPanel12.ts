@@ -158,7 +158,7 @@ export default class PrivacyPanel extends Component {
         wxApi?.exitMiniProgram?.();
 
         if (!wxApi) {
-            sys.localStorage.removeItem('cat_hideout_privacy_agreed_v1');
+            sys.localStorage.removeItem('fxxrz_privacy_agreed_v1');
         }
     }
 }

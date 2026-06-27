@@ -288,7 +288,7 @@ export function installK4bM04(target: any): void {
         if (!visible) {
             this.hideSceneHintGuidePrompt?.();
             this.ruleRevealVersion++;
-            this.hideoutThemeVersion++;
+            this.fxxrzThemeVersion++;
             this.setHintPanelShown(false);
             this.closeHintPurchasePanel?.();
             this.closeHintUnlockGuidePanel?.(false);
@@ -1258,7 +1258,7 @@ export function installK4bM04(target: any): void {
     clearMarkers: function () {
         if (this.isGameOver) return;
         SfxManager.instance.playUiClick(); // UI点击音效
-        this.showHideoutToast('撤回排查记录', v3(0, 330, 0), new Color(255, 238, 92, 255));
+        this.showFxxrzToast('撤回排查记录', v3(0, 330, 0), new Color(255, 238, 92, 255));
 
         for (let i = 0; i < this.clickedSquares.length; i++) {
             this.clickedSquares[i] = false;
@@ -1272,7 +1272,7 @@ export function installK4bM04(target: any): void {
     toggleCoordinates: function () {
         SfxManager.instance.playUiClick(); // UI点击音效
         this.showCoordinates = !this.showCoordinates;
-        this.showHideoutToast(
+        this.showFxxrzToast(
             this.showCoordinates ? '格子编号已开启' : '格子编号已关闭',
             v3(0, 330, 0),
             new Color(120, 220, 255, 255)
@@ -1498,10 +1498,10 @@ export function installK4bM04(target: any): void {
         const tips2 = splash.getChildByName('tips2');
         const clear = splash.getChildByName('clear');
         const point = splash.getChildByName('point');
-        this.applySceneButtonSprite(tips1, 'images/cat_hint_find_button');
-        this.applySceneButtonSprite(tips2, 'images/cat_hint_exclude_button');
-        this.applySceneButtonSprite(clear, 'images/cat_clear_marks_button');
-        this.applySceneButtonSprite(point, 'images/cat_coordinate_toggle_button');
+        this.applySceneButtonSprite(tips1, 'images/fxxrz_hint_find_button');
+        this.applySceneButtonSprite(tips2, 'images/fxxrz_hint_exclude_button');
+        this.applySceneButtonSprite(clear, 'images/fxxrz_clear_marks_button');
+        this.applySceneButtonSprite(point, 'images/fxxrz_coordinate_toggle_button');
         this.syncSceneHintButtonSize(tips1);
         this.syncSceneHintButtonSize(tips2);
     },
@@ -1701,7 +1701,7 @@ export function installK4bM04(target: any): void {
         iconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
         iconSprite.trim = false;
         iconSprite.color = COLOR_WHITE;
-        const path = kind === 'target' ? 'images/cat_hint_find_button' : 'images/cat_hint_exclude_button';
+        const path = kind === 'target' ? 'images/fxxrz_hint_find_button' : 'images/fxxrz_hint_exclude_button';
         AssetService.loadSpriteFrame(path, frame => {
             if (!frame) {
                 console.error(`[DrawGrid] required hint purchase icon missing: ${path}`);
@@ -1950,7 +1950,7 @@ export function installK4bM04(target: any): void {
             }
             const hintName = typeof this.getHintKindTitle === 'function' ? this.getHintKindTitle(kind) : '提示';
             this.closeHintPurchasePanel?.();
-            this.showHideoutToast?.(`${hintName} +1`, v3(0, 330, 0), new Color(255, 238, 92, 255));
+            this.showFxxrzToast?.(`${hintName} +1`, v3(0, 330, 0), new Color(255, 238, 92, 255));
         });
     },
     closeHintPurchasePanel: function (): void {
@@ -2020,7 +2020,7 @@ export function installK4bM04(target: any): void {
         const iconSprite = iconNode.addComponent(Sprite);
         iconSprite.sizeMode = Sprite.SizeMode.CUSTOM;
         iconSprite.trim = false;
-        const iconPath = kind === 'target' ? 'images/cat_hint_find_button' : 'images/cat_hint_exclude_button';
+        const iconPath = kind === 'target' ? 'images/fxxrz_hint_find_button' : 'images/fxxrz_hint_exclude_button';
         AssetService.loadSpriteFrame(iconPath, (frame: SpriteFrame | null) => {
             if (!frame) {
                 console.error(`[DrawGrid] required hint unlock icon missing: ${iconPath}`);
@@ -2237,7 +2237,7 @@ export function installK4bM04(target: any): void {
             GameApp.user.save();
         }
         this.refreshSceneHintCountBadges?.();
-        this.showHideoutToast?.(`${this.getHintKindTitle(kind)} +1`, v3(0, 330, 0), new Color(255, 238, 92, 255));
+        this.showFxxrzToast?.(`${this.getHintKindTitle(kind)} +1`, v3(0, 330, 0), new Color(255, 238, 92, 255));
     },
     configureGlobalGameplayHud: function (splash: Node): void {
         const canvas = splash.parent;

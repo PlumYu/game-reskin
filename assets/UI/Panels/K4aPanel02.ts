@@ -540,7 +540,7 @@ export class WinPanel extends Component {
         }
 
         this.celebrationMenuIdleLoading = true;
-        const path = 'characters/cat_menu_idle';
+        const path = 'characters/fxxrz_menu_idle';
         AssetService.loadSpriteFrameDir(path, frames => {
             if (frames.length === 0) {
                 console.warn('[WinPanel] Menu idle frames not loaded: ' + path);

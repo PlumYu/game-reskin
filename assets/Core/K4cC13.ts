@@ -4,7 +4,7 @@ import PerfDebug from '../Utils/K4cU03';
 
 declare const wx: any;
 
-type SfxKey = 'mark' | 'unmark' | 'catFound' | 'emptyHideout' | 'ruleViolation' | 'levelWin' | 'levelFail' | 'coinGain' | 'uiClick' | 'ruleIntro';
+type SfxKey = 'mark' | 'unmark' | 'badgeFound' | 'emptyOfficeTap' | 'ruleViolation' | 'levelWin' | 'levelFail' | 'coinGain' | 'uiClick' | 'ruleIntro';
 
 class SfxManager {
   private static _instance: SfxManager | null = null;
@@ -17,23 +17,23 @@ class SfxManager {
   }
 
   private readonly clipPaths: Record<SfxKey, string> = {
-    mark: 'audio/cat_grid_mark_place',
-    unmark: 'audio/cat_grid_mark_remove',
-    catFound: 'audio/cat_found_reward',
-    emptyHideout: 'audio/empty_hideout_tap',
-    ruleViolation: 'audio/cat_rule_warning',
-    levelWin: 'audio/cat_result_level_clear',
-    levelFail: 'audio/cat_result_level_failed',
-    coinGain: 'audio/cat_reward_coin_gain',
-    uiClick: 'audio/cat_ui_button_tap',
-    ruleIntro: 'audio/cat_rules_panel_intro',
+    mark: 'audio/fxxrz_grid_mark_place',
+    unmark: 'audio/fxxrz_grid_mark_remove',
+    badgeFound: 'audio/fxxrz_badge_found_reward',
+    emptyOfficeTap: 'audio/fxxrz_empty_office_tap',
+    ruleViolation: 'audio/fxxrz_rule_warning',
+    levelWin: 'audio/fxxrz_result_level_clear',
+    levelFail: 'audio/fxxrz_result_level_failed',
+    coinGain: 'audio/fxxrz_reward_coin_gain',
+    uiClick: 'audio/fxxrz_ui_button_tap',
+    ruleIntro: 'audio/fxxrz_rules_panel_intro',
   };
 
   private readonly volumes: Record<SfxKey, number> = {
     mark: 0.8,
     unmark: 0.6,
-    catFound: 0.65,
-    emptyHideout: 0.55,
+    badgeFound: 0.65,
+    emptyOfficeTap: 0.55,
     ruleViolation: 0.7,
     levelWin: 0.7,
     levelFail: 0.65,
@@ -55,8 +55,8 @@ class SfxManager {
   private bgmEnabled: boolean = true;
   private sfxEnabled: boolean = true;
   private vibrateEnabled: boolean = true;
-  private readonly menuBgmPath = 'audio/cat_hideout_acoustic_loop';
-  private readonly levelBgmPath = 'audio/cat_hideout_acoustic_loop';
+  private readonly menuBgmPath = 'audio/fxxrz_office_acoustic_loop';
+  private readonly levelBgmPath = 'audio/fxxrz_office_acoustic_loop';
   private audioUnlocked: boolean = false;
   private warmupRequested: boolean = false;
   private menuBgmLoaded: boolean = false;
@@ -66,9 +66,9 @@ class SfxManager {
   private globalUnlockBound: boolean = false;
   private miniGameShowBound: boolean = false;
   private bgmRetryToken: number = 0;
-  private readonly bgmStorageKey = 'cat_hideout_bgm_enabled';
-  private readonly sfxStorageKey = 'cat_hideout_sfx_enabled';
-  private readonly vibrateStorageKey = 'cat_hideout_vibrate_enabled';
+  private readonly bgmStorageKey = 'fxxrz_bgm_enabled';
+  private readonly sfxStorageKey = 'fxxrz_sfx_enabled';
+  private readonly vibrateStorageKey = 'fxxrz_vibrate_enabled';
 
   private constructor() {
     this.bgmEnabled = this.readBool(this.bgmStorageKey, true);
@@ -145,8 +145,8 @@ class SfxManager {
       'ruleIntro',
       'mark',
       'unmark',
-      'catFound',
-      'emptyHideout',
+      'badgeFound',
+      'emptyOfficeTap',
       'ruleViolation',
       'levelWin',
       'coinGain',
@@ -356,14 +356,14 @@ class SfxManager {
     this.play('unmark', 30);
   }
 
-  public playCatFound() {
+  public playBadgeFound() {
     if (!this.sfxEnabled) return;
-    this.play('catFound', 100);
+    this.play('badgeFound', 100);
   }
 
-  public playEmptyHideout() {
+  public playEmptyOfficeTap() {
     if (!this.sfxEnabled) return;
-    this.play('emptyHideout', 150);
+    this.play('emptyOfficeTap', 150);
   }
 
   public playRuleViolation() {

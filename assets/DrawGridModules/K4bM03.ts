@@ -26,8 +26,8 @@ type TargetFrameLayout = {
 };
 export function installK4bM03(target: any): void {
     Object.assign(target.prototype, {
-    prepareLevelHideoutTheme: function () {
-        const version = ++this.hideoutThemeVersion;
+    prepareLevelFxxrzTheme: function () {
+        const version = ++this.fxxrzThemeVersion;
         this.levelStartTime = Date.now();
         this.hintUsedThisLevel = false;
         const challenge = this.getHiddenChallenge(this.currentLevel);
@@ -36,8 +36,8 @@ export function installK4bM03(target: any): void {
 
         if (GameApp.gameMode !== GameMode.survival && GameApp.isStartGame) {
             this.scheduleOnce(() => {
-                if (version === this.hideoutThemeVersion && GameApp.isStartGame && !this.isGameOver) {
-                    this.showHideoutToast(
+                if (version === this.fxxrzThemeVersion && GameApp.isStartGame && !this.isGameOver) {
+                    this.showFxxrzToast(
                         `这关提醒：${this.currentHiddenChallengeText}`,
                         v3(0, 365, 0),
                         new Color(255, 238, 92, 255),
@@ -47,9 +47,9 @@ export function installK4bM03(target: any): void {
             }, 0.55);
         }
     },
-    getHideoutRoundTitle: function (level: number): string {
-        const index = Math.max(0, level - 1) % this.hideoutRoundTitles.length;
-        return this.hideoutRoundTitles[index];
+    getFxxrzRoundTitle: function (level: number): string {
+        const index = Math.max(0, level - 1) % this.fxxrzRoundTitles.length;
+        return this.fxxrzRoundTitles[index];
     },
     getHiddenChallenge: function (level: number): HiddenChallengeConfig {
         const index = Math.max(0, level - 1) % this.hiddenChallenges.length;
@@ -108,14 +108,14 @@ export function installK4bM03(target: any): void {
             0
         );
     },
-    showCellHideoutFeedback: function (text: string, index: number, color: Color, force: boolean = false) {
+    showCellFxxrzFeedback: function (text: string, index: number, color: Color, force: boolean = false) {
         return;
     },
-    showHideoutToast: function (text: string, position: Vec3, textColor: Color, delay: number = 0) {
+    showFxxrzToast: function (text: string, position: Vec3, textColor: Color, delay: number = 0) {
         return;
         if (!this.node || !this.node.isValid) return;
 
-        const toast = new Node('HideoutToast');
+        const toast = new Node('FxxrzToast');
         this.setUILayer(toast);
         toast.parent = this.node;
         toast.setPosition(position);
@@ -138,7 +138,7 @@ export function installK4bM03(target: any): void {
         bg.roundRect(-width / 2, -height / 2, width, height, 20);
         bg.stroke();
 
-        const labelNode = new Node('HideoutToastLabel');
+        const labelNode = new Node('FxxrzToastLabel');
         this.setUILayer(labelNode);
         labelNode.parent = toast;
         labelNode.addComponent(CcUITransform).setContentSize(width - 24, height);
@@ -684,7 +684,7 @@ export function installK4bM03(target: any): void {
         if (hasColorBalloon) {
             this.scheduleOnce(() => {
                 if (!this.isTargetRevealTokenValid(index, revealToken)) return;
-                SfxManager.instance.playCatFound();
+                SfxManager.instance.playBadgeFound();
                 // SfxManager.instance.vibrateShort(15);
                 this.playTargetEntranceSpark(index);
             }, revealDelay);
@@ -861,7 +861,7 @@ export function installK4bM03(target: any): void {
         if (justRevealedHasBalloon) {
             this.scheduleOnce(() => {
                 if (!this.isTargetRevealTokenValid(justRevealedIndex, revealTokens[justRevealedIndex])) return;
-                SfxManager.instance.playCatFound();
+                SfxManager.instance.playBadgeFound();
                 this.playTargetEntranceSpark(justRevealedIndex);
             }, revealDelay);
 

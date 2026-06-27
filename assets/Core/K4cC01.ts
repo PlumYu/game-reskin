@@ -12,13 +12,13 @@ const BOOTSTRAP_ASSET_PATHS = new Set<string>([
     'images/hud_setting',
     'images/hud_coin',
     'images/menu_level_button',
-    'characters/cat_menu_idle_static',
+    'characters/fxxrz_menu_idle_static',
     'guide/guide_finger',
     'configs/main/001',
-    'audio/cat_ui_button_tap',
-    'audio/cat_grid_mark_place',
-    'audio/cat_grid_mark_remove',
-    'audio/empty_hideout_tap',
+    'audio/fxxrz_ui_button_tap',
+    'audio/fxxrz_grid_mark_place',
+    'audio/fxxrz_grid_mark_remove',
+    'audio/fxxrz_empty_office_tap',
 ]);
 const BOOTSTRAP_DIR_PATHS = new Set<string>([
     'balloon_atlas',
