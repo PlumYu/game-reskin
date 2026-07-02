@@ -23,7 +23,7 @@ import { addButtonFeedback } from '../../Utils/K4cU07';
 import { getAdaptiveLayout } from '../../Utils/K4cU02';
 
 const { ccclass } = _decorator;
-const COLOR_STAMINA_COUNTDOWN = new Color(36, 40, 48, 255);
+const COLOR_STAMINA_COUNTDOWN = new Color(52, 82, 112, 255);
 const HUD_SURFACE = new Color(244, 248, 255, 246);
 const HUD_SURFACE_EDGE = new Color(214, 232, 253, 218);
 const HUD_SURFACE_INNER_EDGE = new Color(255, 255, 255, 190);
@@ -50,9 +50,9 @@ const HUD_TEXT = new Color(255, 255, 255, 255);
 const HUD_TEXT_SHADOW = new Color(92, 100, 116, 205);
 const HUD_NUMBER_TEXT = new Color(248, 252, 255, 255);
 const HUD_NUMBER_SHADOW = new Color(46, 74, 116, 205);
-const HUD_STAMINA_CURRENT_TEXT = new Color(52, 78, 60, 255);
+const HUD_STAMINA_CURRENT_TEXT = new Color(52, 82, 112, 255);
 const HUD_STAMINA_MAX_TEXT = new Color(36, 40, 48, 255);
-const HUD_STAMINA_SLASH_TEXT = new Color(138, 160, 143, 235);
+const HUD_STAMINA_SLASH_TEXT = new Color(118, 151, 176, 235);
 
 export enum GlobalHudMode {
     Home = 'home',

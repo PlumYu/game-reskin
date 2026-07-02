@@ -10,16 +10,16 @@ import {
 
 const { ccclass } = _decorator;
 
-const SETTING_PANEL_BG = new Color(255, 244, 222, 255);
-const SETTING_PANEL_LINE = new Color(190, 118, 55, 232);
-const SETTING_PANEL_SHADOW = new Color(116, 62, 28, 48);
-const SETTING_ROW_BG = new Color(255, 250, 236, 244);
-const SETTING_ROW_LINE = new Color(219, 168, 110, 210);
-const SETTING_TEXT = new Color(112, 66, 36, 255);
-const SETTING_MUTED = new Color(142, 93, 55, 255);
-const SETTING_TOGGLE_ON = new Color(226, 128, 50, 255);
-const SETTING_TOGGLE_OFF = new Color(210, 178, 140, 255);
-const SETTING_ICON_BG = new Color(255, 232, 194, 255);
+const SETTING_PANEL_BG = new Color(241, 248, 255, 255);
+const SETTING_PANEL_LINE = new Color(58, 139, 205, 232);
+const SETTING_PANEL_SHADOW = new Color(38, 80, 122, 48);
+const SETTING_ROW_BG = new Color(255, 253, 242, 246);
+const SETTING_ROW_LINE = new Color(132, 186, 226, 210);
+const SETTING_TEXT = new Color(52, 82, 112, 255);
+const SETTING_MUTED = new Color(94, 121, 146, 255);
+const SETTING_TOGGLE_ON = new Color(239, 139, 62, 255);
+const SETTING_TOGGLE_OFF = new Color(145, 174, 198, 255);
+const SETTING_ICON_BG = new Color(226, 243, 255, 255);
 
 @ccclass('SettingPanel')
 export default class SettingPanel extends Component {
@@ -77,10 +77,10 @@ export default class SettingPanel extends Component {
         cardG.lineWidth = 3;
         cardG.roundRect(-cardW / 2 + 1, -cardH / 2 + 1, cardW - 2, cardH - 2, 29);
         cardG.stroke();
-        cardG.fillColor = new Color(226, 128, 50, 255);
+        cardG.fillColor = new Color(58, 139, 205, 255);
         cardG.roundRect(-74, cardH / 2 - 34, 148, 24, 12);
         cardG.fill();
-        cardG.fillColor = new Color(255, 219, 130, 255);
+        cardG.fillColor = new Color(255, 186, 76, 255);
         cardG.roundRect(-38, cardH / 2 - 28, 76, 8, 4);
         cardG.fill();
 
@@ -111,7 +111,7 @@ export default class SettingPanel extends Component {
             const backH = 56;
             backUt.setContentSize(new Size(backW, backH));
             const backG = backNode.addComponent(Graphics);
-            backG.fillColor = new Color(226, 128, 50, 245);
+            backG.fillColor = new Color(58, 139, 205, 245);
             backG.roundRect(-backW / 2, -backH / 2, backW, backH, 18);
             backG.fill();
             createLabel('backLabel', backNode, '退出本局', 22, COLOR_WHITE, true);
@@ -125,7 +125,7 @@ export default class SettingPanel extends Component {
         const closeUt = closeNode.getComponent(UITransform)!;
         closeUt.setContentSize(new Size(64, 64));
         const closeG = closeNode.addComponent(Graphics);
-        closeG.fillColor = new Color(226, 128, 50, 255);
+        closeG.fillColor = new Color(239, 139, 62, 255);
         closeG.circle(0, 0, 32);
         closeG.fill();
         closeG.strokeColor = new Color(255, 238, 202, 255);

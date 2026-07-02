@@ -16,18 +16,18 @@ const CARD_HEIGHT = 700;
 const DIALOG_HEIGHT = 850;
 const SHARE_DAILY_LIMIT = 3;
 
-const CARD_BG = new Color(255, 255, 255, 255);
-const CARD_SHADOW = new Color(0, 0, 0, 44);
-const TITLE_COLOR = new Color(70, 105, 132, 255);
-const SUBTITLE_COLOR = new Color(152, 169, 180, 255);
-const REWARD_ORANGE = new Color(255, 166, 18, 255);
-const REWARD_ORANGE_DARK = new Color(248, 145, 8, 255);
-const REWARD_BLUE = new Color(45, 170, 237, 255);
-const REWARD_BLUE_DARK = new Color(23, 111, 224, 255);
-const ACTION_BLUE = new Color(59, 145, 232, 255);
-const ACTION_GREEN = new Color(91, 202, 65, 255);
-const COUNT_TEXT = new Color(126, 151, 168, 255);
-const CLOSE_STROKE = new Color(71, 96, 121, 255);
+const CARD_BG = new Color(241, 248, 255, 255);
+const CARD_SHADOW = new Color(38, 80, 122, 46);
+const TITLE_COLOR = new Color(52, 82, 112, 255);
+const SUBTITLE_COLOR = new Color(94, 121, 146, 255);
+const REWARD_ORANGE = new Color(255, 181, 70, 255);
+const REWARD_ORANGE_DARK = new Color(232, 126, 51, 255);
+const REWARD_BLUE = new Color(78, 157, 220, 255);
+const REWARD_BLUE_DARK = new Color(46, 111, 176, 255);
+const ACTION_BLUE = new Color(58, 139, 205, 255);
+const ACTION_GREEN = new Color(85, 181, 149, 255);
+const COUNT_TEXT = new Color(94, 121, 146, 255);
+const CLOSE_STROKE = new Color(52, 82, 112, 255);
 
 @ccclass('PowerPanel')
 export default class PowerPanel extends Component {
